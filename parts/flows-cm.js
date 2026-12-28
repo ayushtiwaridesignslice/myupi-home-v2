@@ -90,7 +90,7 @@ function cmSteps(c){
 function complaintScreen(m){
   const c=CMPS[CM.cur]||CMPS[0], t=TXN[c.tx], d=TXD[c.tx];
   return `${fTop(m)}<div class="f-body">
-   <div class="cmd-hd">${cmTag(c)}<h1>${t.n}</h1><p>Complaint #${c.id}</p></div>
+   <div class="cmd-hd"><div class="cmd-tr"><h1>${t.n}</h1>${cmTag(c)}</div><p>Complaint #${c.id}</p></div>
    <div class="cm-box"><div class="f-prs">${pair('Amount',t.v)}${pair('Paid on',cmWhen(d.when))}${pair('Debited from',d.acct[1],mark(d.acct[0],m))}${pair('UPI app',t.a,appMark(t.a,m))}${pair('Transaction ID',d.id)}</div></div>
    <div class="cm-box"><div class="f-prs">${pair('Reason',CMR[c.reason])}${pair('Raised on',c.at[0])}</div></div>
    <div class="f-sh cm-sth">Status</div>
