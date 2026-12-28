@@ -5,7 +5,7 @@ const AUTOPAY=[
   {sec:'Entertainment',n:'Apple',img:'brand-apple.jpg',fit:'apple',bank:'SBI',app:'Phonepe',v:'₹499',till:'03-05-2031',freq:'Monthly',ex:'14 times'},
   {sec:'Entertainment',n:'Spotify',img:'brand-spotify.png',bank:'SBI',app:'Cred',v:'₹359',till:'19-01-2030',freq:'Monthly',ex:'31 times'},
   {sec:'Entertainment',n:'Hotstar',img:'brand-hotstar.jpg',fit:'hotstar',bank:'HDFC',app:'Phonepe',v:'₹599',till:'27-09-2029',freq:'Yearly',ex:'2 times'},
-  {sec:'Investment',n:'Groww',img:'brand-groww.png',bank:'SBI',app:'slice',v:'₹16,500',till:'05-02-2036',freq:'Monthly',ex:'18 times'},
+  {sec:'Investment',n:'Groww',img:'brand-groww.png',bank:'SBI',app:'slice',v:'₹16,500',till:'05-02-2036',freq:'Monthly',ex:'18 times',paused:1},
 ];
 const APBANK={slice:['slice','slice credit card'],SBI:['blue','SBI'],HDFC:['hdfc','HDFC bank']};
 const brand=(a,cls)=>`<span class="f-br ${cls||''}"><img class="${a.fit||''}" src="${FA('light',a.img)}" alt=""></span>`;
@@ -19,10 +19,10 @@ function apSheet(a,m){
   const b=APBANK[a.bank];
   /* top section: exploration A (identity row + amount hero), approved 2026-12-28 */
   return `<div class="f-sb"><div class="f-stack"><div class="ap-top">
-    <div class="ap-id">${brand(a,'big')}<div class="ap-nm"><h2>${a.n}</h2><span>${a.sec}</span></div><span class="ap-tag">Active</span></div>
+    <div class="ap-id">${brand(a,'big')}<div class="ap-nm"><h2>${a.n}</h2><span>${a.sec}</span></div>${a.paused?'<span class="ap-tag ps">Paused</span>':'<span class="ap-tag">Active</span>'}</div>
     <div class="ap-hero"><b>${a.v}</b><span>Valid till ${a.till}</span></div></div>
    <div class="f-prs">${pair('Frequency',a.freq)}${pair('Executed',a.ex)}${pair('Linked bank',b[1],mark(b[0],m))}${pair('Active on',a.app,a.app==='slice'?mark('slice',m):appMark(a.app,m))}</div></div></div>
-   <div class="f-bg"><div class="f-btns two"><button class="f-btn o" data-act="pause">Pause</button><button class="f-btn p" data-act="cancel">Cancel</button></div></div>`;
+   <div class="f-bg"><div class="f-btns two">${a.paused?'<button class="f-btn o" data-act="resume">Resume</button>':'<button class="f-btn o" data-act="pause">Pause</button>'}<button class="f-btn p" data-act="cancel">Cancel</button></div></div>`;
 }
 
 /* ---------- Filters (Figma 78:55599): rail of categories, checkbox list; Show results filters the list ---------- */

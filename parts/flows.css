@@ -138,3 +138,4 @@
 .ap-hero{display:flex;flex-direction:column;gap:4px}
 .ap-hero b{font:500 32px/40px Rubik,sans-serif;color:var(--t1)}
 .ap-hero span{font-size:12px;line-height:16px;color:var(--t3)}
+.ap-tag.ps{background:var(--warnS);color:var(--warn)}
