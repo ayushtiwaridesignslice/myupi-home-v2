@@ -813,7 +813,7 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .ph.scr.dk{--infS:#081325;--inf:#5e8edb;--ter:#ffffff1a}
 
 /* side menu: side sheet over Home. White page, outline cards on Card BG, no shadows, icons on Text&Icons tertiary */
-.mn-scrim{position:absolute;inset:0;z-index:60;background:#0000004d;opacity:0;transition:opacity .38s cubic-bezier(.32,.72,0,1)}
+.mn-scrim{position:absolute;left:0;right:0;top:0;bottom:0;z-index:60;background:#0000004d;opacity:0;transition:opacity .38s cubic-bezier(.32,.72,0,1)}
 .ph.dk .mn-scrim{background:#ffffff4d}
 .mn-scrim.on{opacity:1}
 .mn-side{position:absolute;left:0;top:0;bottom:0;z-index:61;width:min(90%,352px);display:flex;flex-direction:column;background:var(--bg);border-radius:0 16px 16px 0;transform:translateX(-100%);transition:transform .38s cubic-bezier(.32,.72,0,1);touch-action:pan-y}
@@ -821,23 +821,23 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .mn-side.drag{transition:none}
 .mn-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:64px 24px 24px}
 .mn-hd .lock{min-width:0}
-.mn-bd{flex:1;min-height:0;overflow-y:auto;padding:0 0 40px;scrollbar-width:none}
-.mn-bd::-webkit-scrollbar{display:none}
+.mn-bd{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0 0 40px}
+.mn-more{margin-top:auto;padding-top:24px}
+.mn-more .mn-sh{padding-top:0}
 .mn-new{flex:none;display:flex;align-items:center;gap:4px;height:32px;padding:6px 12px;border:0;border-radius:100px;background:var(--cta);font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:#fff;cursor:pointer;white-space:nowrap}
 .ph.dk.h-navi .mn-new,.ph.dk.h-phonepe .mn-new{color:#090b0c}
 .mn-new svg{width:16px;height:16px}
 .mn-new:active{opacity:.7}
 .mn-card{margin:0 24px;padding:4px 0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .mn-sh{padding:32px 24px 8px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
-.mn-r{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:12px 16px;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+.mn-r{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 16px;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
 .mn-r:active{background:var(--sub)}
 .mn-r.st{cursor:default;min-height:48px;font-size:14px;line-height:20px;color:var(--t2)}
 .mn-r.st:active{background:none}
-.mn-i{width:24px;height:24px;flex:none;color:var(--t3)}
-.mn-r.st .mn-i{width:20px;height:20px}
+.mn-i{width:16px;height:16px;flex:none;color:var(--t3)}
 .mn-i svg,.mn-ch svg{width:100%;height:100%;display:block}
 .mn-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mn-ch{width:20px;height:20px;flex:none;color:var(--t3)}
+.mn-ch{width:16px;height:16px;flex:none;color:var(--t3)}
 .mn-side button:focus-visible{outline:2px solid var(--t1);outline-offset:-2px}
 
 /* DLS Tag · Subtle (4/8 pad, pill, Metadata 10/12 uppercase) */
@@ -1750,11 +1750,10 @@ const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}<
 function menuSheet(m){
   return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div><button class="mn-new" data-mn="new">${cmIcon('edit')}New chat</button></div>
    <div class="mn-bd">
-    <div class="mn-card">${mnRow('home','home','Home')}${mnRow('cmp','file','My complaints')}</div>
+    <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-sh">Recent chats</div>
     <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
-    <div class="mn-sh">More</div>
-    <div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div>
+    <div class="mn-more"><div class="mn-sh">More</div><div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div></div>
    </div>`;
 }
 function openSide(){
@@ -1762,6 +1761,12 @@ function openSide(){
   closeFlowSheet(true,true);
   ph.insertAdjacentHTML('beforeend',`<div class="mn-scrim"></div><div class="mn-side" role="dialog" aria-modal="true" aria-label="Menu">${menuSheet(st.m)}</div>`);
   const sh=ph.lastElementChild, sc=sh.previousElementSibling;
+  /* Home is taller than the screen: pin the sheet and scrim to the part of the page that is on screen */
+  const place=()=>{ if(!sh.isConnected) return removeEventListener('scroll',place);
+    const r=ph.getBoundingClientRect(), z=r.height/ph.offsetHeight||1;
+    const top=Math.max(0,-r.top)/z, h=(Math.min(innerHeight,r.bottom)-Math.max(0,r.top))/z;
+    for(const el of [sh,sc]){ el.style.top=top+'px'; el.style.height=h+'px'; el.style.bottom='auto'; } };
+  place(); addEventListener('scroll',place,{passive:true});
   fsheet={sc,sh}; /* shares the sheet slot: back, Esc and closeFlowSheet() all work */
   void sh.offsetWidth; sc.classList.add('on'); sh.classList.add('on');
   history.pushState({d:1,sh:1},'',location.href);

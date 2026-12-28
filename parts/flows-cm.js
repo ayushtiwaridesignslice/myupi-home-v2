@@ -35,11 +35,10 @@ const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}<
 function menuSheet(m){
   return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div><button class="mn-new" data-mn="new">${cmIcon('edit')}New chat</button></div>
    <div class="mn-bd">
-    <div class="mn-card">${mnRow('home','home','Home')}${mnRow('cmp','file','My complaints')}</div>
+    <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-sh">Recent chats</div>
     <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
-    <div class="mn-sh">More</div>
-    <div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div>
+    <div class="mn-more"><div class="mn-sh">More</div><div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div></div>
    </div>`;
 }
 function openSide(){
@@ -47,6 +46,12 @@ function openSide(){
   closeFlowSheet(true,true);
   ph.insertAdjacentHTML('beforeend',`<div class="mn-scrim"></div><div class="mn-side" role="dialog" aria-modal="true" aria-label="Menu">${menuSheet(st.m)}</div>`);
   const sh=ph.lastElementChild, sc=sh.previousElementSibling;
+  /* Home is taller than the screen: pin the sheet and scrim to the part of the page that is on screen */
+  const place=()=>{ if(!sh.isConnected) return removeEventListener('scroll',place);
+    const r=ph.getBoundingClientRect(), z=r.height/ph.offsetHeight||1;
+    const top=Math.max(0,-r.top)/z, h=(Math.min(innerHeight,r.bottom)-Math.max(0,r.top))/z;
+    for(const el of [sh,sc]){ el.style.top=top+'px'; el.style.height=h+'px'; el.style.bottom='auto'; } };
+  place(); addEventListener('scroll',place,{passive:true});
   fsheet={sc,sh}; /* shares the sheet slot: back, Esc and closeFlowSheet() all work */
   void sh.offsetWidth; sc.classList.add('on'); sh.classList.add('on');
   history.pushState({d:1,sh:1},'',location.href);
