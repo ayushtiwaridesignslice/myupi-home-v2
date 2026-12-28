@@ -12,7 +12,7 @@ const MARK={
 const mark=(k,m,cls='')=>{const x=MARK[k];return `<span class="f-mk ${cls}"${x.bg?` style="background:${x.bg}"`:''}><i style="inset:${x.ins}"><img src="${FA(x.th?m:'light',x.f)}" alt=""></i></span>`};
 /* UPI app shown in a sheet: Cred / Gpay are plain round images; the rest use the filter sheet's app logos */
 const APPI={Cred:'app-cred.png',Gpay:'app-gpay.png'};
-const appMark=(a,m)=>APPI[a]?`<img class="f-app" src="${FA(m,APPI[a])}" alt="">`:APPL[a]?`<img class="f-app" src="${FA(m,APPL[a])}" alt="">`:mark('others',m);
+const appMark=(a,m)=>a==='slice'?mark('slice',m):APPI[a]?`<img class="f-app" src="${FA(m,APPI[a])}" alt="">`:APPL[a]?`<img class="f-app" src="${FA(m,APPL[a])}" alt="">`:mark('others',m);
 
 /* transactions, verbatim from the Figma list; st: ok / failed / pending, dir: out / in */
 const TXN=[
