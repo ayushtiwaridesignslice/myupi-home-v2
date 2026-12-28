@@ -28,10 +28,19 @@ const SPMON=[
  {n:'November', v:[7420,4210,18950,2860,3389,12091]},
  {n:'December', v:[7907,5648,25981,565,3389,12990]},
 ];
+/* money moved between the user's own accounts: left out of every total */
+const SPSELF=[1240,980,1520,2100,1380,1621];
+const SPDAY=27, SPDAYS=31; /* December is in progress: day 27 of 31 */
 const SPMAX=Math.max(...SPMON.flatMap(x=>x.v));
 const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
 const spTot=mi=>SPMON[mi].v.reduce((a,b)=>a+b,0);
 let SP={mi:5,sel:-1};
+const spLive=mi=>mi===SPMON.length-1;
+/* what the previous month had reached by the same day (whole month when this month is over) */
+const spPrevSame=mi=>{ const p=spTot(mi-1); return spLive(mi)?Math.round(p*SPDAY/30):p; };
+/* DLS 2.0 icons: Profile/Self transfer (Line), Status/Info; fill = currentColor */
+const SPSELFI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.3852 10.2881H11.365C9.03133 10.2782 7.14022 8.41339 7.14022 6.14403C7.15028 3.85493 9.05145 1.99997 11.3852 1.99997C13.7189 1.99997 15.62 3.87466 15.62 6.14403C15.62 7.23924 15.1875 8.28513 14.3828 9.07447C13.578 9.86382 12.5218 10.298 11.3852 10.298V10.2881ZM11.3852 7.82139C11.8479 7.82139 12.2704 7.64378 12.6023 7.32805C12.9343 7.01231 13.1053 6.58804 13.1053 6.14403C13.1053 5.21655 12.3307 4.4568 11.3852 4.4568C10.4396 4.4568 9.66506 5.21655 9.655 6.14403C9.655 7.06164 10.4295 7.81152 11.3751 7.82139H11.3852Z"/><path d="M11.1337 21.9802C11.013 21.9802 10.9023 21.9802 10.7917 21.9802C8.06565 21.8914 5.42011 21.033 3.53906 19.6221C2.63374 18.9511 2.08049 17.9349 2.01008 16.8495C1.93967 15.7642 2.36215 14.6985 3.17693 13.9289C5.15858 12.0542 8.25678 11.2156 12.1496 11.5017C12.8437 11.551 13.3668 12.143 13.3165 12.8238C13.2662 13.5047 12.6828 14.0079 11.9686 13.9684C8.81003 13.7316 6.36567 14.3433 4.92722 15.7148C4.64556 15.9812 4.50474 16.3364 4.52485 16.7114C4.54497 17.0863 4.73609 17.4317 5.05799 17.6783C6.53667 18.7834 8.65914 19.4543 10.8822 19.5333C11.8278 19.5727 13.0449 19.3853 13.055 19.3853C13.749 19.2866 14.3828 19.7405 14.4934 20.4114C14.6041 21.0824 14.1313 21.7138 13.4473 21.8224C13.397 21.8224 12.2402 22 11.1437 22L11.1337 21.9802Z"/><path d="M21.8064 13.771C21.9171 13.8105 21.9975 13.919 21.9975 14.0374C21.9975 14.1558 21.9271 14.2643 21.8165 14.3137L20.1366 15.0339C20.8709 17.4809 19.6437 20.0759 17.2597 21.1119C17.0786 21.1908 16.8875 21.2599 16.6964 21.3092C16.5757 21.3487 16.4349 21.3092 16.3645 21.2007L16.3343 21.1514C16.294 21.0527 16.3041 20.9442 16.3645 20.8554C17.31 19.5727 17.5011 17.9052 16.8573 16.4449L15.2077 17.1553C15.097 17.2046 14.9662 17.175 14.8757 17.0961C14.7852 17.0172 14.755 16.8889 14.8053 16.7804L16.4248 12.656C16.6059 12.1923 17.139 11.9654 17.6017 12.143L21.8064 13.7611V13.771Z"/></svg>';
+const SPINFO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11C12.69 11 13.25 11.56 13.25 12.25V15.5801C13.25 16.27 12.69 16.8301 12 16.8301C11.31 16.8301 10.75 16.27 10.75 15.5801V12.25C10.75 11.56 11.31 11 12 11Z"/><path d="M12 7.42969C12.6899 7.42969 13.2499 7.9898 13.25 8.67969C13.25 9.36969 12.69 9.92969 12 9.92969C11.31 9.92969 10.75 9.36969 10.75 8.67969C10.7501 7.9898 11.3101 7.42969 12 7.42969Z"/><path fill-rule="evenodd" d="M12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2ZM12 4.5C7.86 4.5 4.5 7.86 4.5 12C4.5 16.14 7.86 19.5 12 19.5C16.14 19.5 19.5 16.14 19.5 12C19.5 7.86 16.14 4.5 12 4.5Z"/></svg>';
 
 /* merchants inside a category for a month: fixed amounts first (autopays), the rest split by weight; always sums to the bar */
 function spMerch(ci,mi){
@@ -55,6 +64,7 @@ function spendsScreen(m){
      <div class="sp-mn" aria-live="polite"><span>${SPMON[mi].n} 2026</span></div>
      <button class="sp-arr next" aria-label="Next month"><img src="${A(m,'imgInterfaceChevron')}" alt=""></button></div>
    <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1><div class="sp-cmp"></div></div>
+   <div class="sp-pc"></div>
    <button class="sp-ins" style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</button>
    <div class="sp-read" aria-live="polite"><b></b><span></span></div>
    <div class="sp-bars" role="group" aria-label="Spends by category. Press and slide to compare">${cols}</div>
@@ -83,7 +93,7 @@ function spUpdate(root,first){
   root.querySelector('.prev').disabled=mi===0; root.querySelector('.next').disabled=mi===SPMON.length-1;
   tweenNum(root.querySelector('.sp-tot'),tot);
   const cmp=root.querySelector('.sp-cmp');
-  if(prev){ const d=tot-spTot(mi-1); cmp.innerHTML=`<span class="${d>0?'up':'dn'}">${inr(Math.abs(d))} ${d>0?'more':'less'} than ${prev.n}</span>`; } else cmp.innerHTML=`<span>First month on MyUPI</span>`;
+  if(prev){ const d=tot-spPrevSame(mi); cmp.innerHTML=`<span class="${d>0?'up':'dn'}">${inr(Math.abs(d))} ${d>0?'more':'less'} than the same period in ${prev.n}</span>`; } else cmp.innerHTML=`<span>First month on MyUPI</span>`;
   /* bars */
   root.querySelector('.sp-bars').classList.toggle('has',sel>=0);
   root.querySelectorAll('.sp-col').forEach((col,i)=>{
@@ -97,7 +107,23 @@ function spUpdate(root,first){
   const r=root.querySelector('.sp-read b'), rs=root.querySelector('.sp-read span');
   if(sel<0){ cancelAnimationFrame(r._raf); r.dataset.v=''; r.textContent='6 categories'; rs.textContent=`· ${spCount(mi,-1)} merchants`; }
   else { tweenNum(r,mon.v[sel],240); rs.textContent=`on ${SPCAT[sel].n} · ${Math.round(mon.v[sel]/tot*100)}%`; }
-  spList(root); spPaid(root);
+  spPace(root); spList(root); spPaid(root);
+}
+/* spent so far vs where last month was by the same day (month in progress only), and the self transfers left out */
+function spPace(root){
+  const mi=SP.mi, prev=SPMON[mi-1], tot=spTot(mi), el=root.querySelector('.sp-pc');
+  let pace='';
+  if(spLive(mi)&&prev){ const usual=spPrevSame(mi), scale=Math.max(tot,spTot(mi-1))*1.08, over=tot>usual;
+    pace=`<div class="sp-pace${over?' over':''}"><div class="sp-pt"><span>Spent so far<b>${inr(tot)}</b></span><span>Usual by day ${SPDAY}<b>${inr(usual)}</b></span></div>
+     <div class="sp-ptr" role="img" aria-label="${inr(tot)} spent so far, ${prev.n} was at ${inr(usual)} by day ${SPDAY}"><i class="f" style="width:${(tot/scale*100).toFixed(1)}%"></i><i class="mk" style="left:${(usual/scale*100).toFixed(1)}%"></i></div>
+     <p>Day ${SPDAY} of ${SPDAYS} · the marker shows ${prev.n}'s pace at this point</p></div>`; }
+  el.innerHTML=`${pace}<button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means"><span class="sp-si">${SPSELFI}</span><span>Excludes <b>${inr(SPSELF[mi])}</b> in self transfers</span><span class="sp-in">${SPINFO}</span></button>`;
+}
+function spSelfSheet(){
+  const mi=SP.mi;
+  return `<div class="f-sb"><div class="f-txt"><h2>Self transfers aren't counted</h2>
+   <p>Money you move between your own bank accounts isn't spending, so it's left out of your totals. In ${SPMON[mi].n} that was ${inr(SPSELF[mi])}.</p></div></div>
+   <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="done">Okay</button></div></div>`;
 }
 function spList(root){
   const mi=SP.mi, sel=SP.sel, mon=SPMON[mi], prev=SPMON[mi-1], tot=spTot(mi), m=st.m;
@@ -118,7 +144,6 @@ function spList(root){
 function spPaid(root){
   const mi=SP.mi, sel=SP.sel, tot=sel<0?spTot(mi):SPMON[mi].v[sel], cr=spCredit(mi,sel), bk=tot-cr, pc=v=>(v/tot*100).toFixed(1).replace('.0','');
   root.querySelector('.sp-paid').innerHTML=`<div class="f-sh">How you paid</div>
-   <p class="sp-ps">${sel<0?'Bank account and credit':SPCAT[sel].n+' · by payment mode'}</p>
    <div class="sp-pbar"><i style="flex:${bk} 0 0"></i>${cr?`<i class="cr" style="flex:${cr} 0 0"></i>`:''}</div>
    <div class="sp-pr"><i></i><span>Bank account</span><b>${pc(bk)}% · ${inr(bk)}</b></div>
    <div class="sp-pr cr"><i></i><span>Credit</span><b>${cr?pc(cr)+'% · '+inr(cr):'Not used'}</b></div>`;
@@ -154,6 +179,7 @@ function spWire(root){
     const row=e.target.closest('.sp-row[data-ci]'); if(row){ SP.sel=+row.dataset.ci; spUpdate(root,false); root.querySelector('.sp-read').scrollIntoView({behavior:CALMSP.matches?'auto':'smooth',block:'center'}); return; }
     if(e.target.closest('.sp-clr')){ SP.sel=-1; spUpdate(root,false); return; }
     if(e.target.closest('.sp-ins')) openFlowSheet(spInsights());
+    if(e.target.closest('.sp-self')) openFlowSheet(spSelfSheet());
   });
 }
 

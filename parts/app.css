@@ -63,7 +63,7 @@ img{display:block;-webkit-user-drag:none}
 @media (prefers-reduced-motion:reduce){.sheet,.scrim,.hint{transition-duration:.01s}}
 
 /* ---------- motion ported from v49: rotating spends legend (v31) + autopay stack-then-fan (v33/v34) ---------- */
-.bar .k.rot{display:block;position:relative;width:128px;height:16px;overflow:hidden}
+.bar .k.rot{display:block;position:relative;width:100%;height:16px;overflow:hidden}
 .k.rot>.ri{position:absolute;inset:0;display:flex;gap:6px;align-items:center;white-space:nowrap;opacity:0;transform:translateY(100%);
   transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .4s cubic-bezier(.32,.72,0,1)}
 .k.rot>.ri.on{opacity:1;transform:none}

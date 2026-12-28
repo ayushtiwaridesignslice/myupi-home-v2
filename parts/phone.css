@@ -121,3 +121,4 @@
 .v2 .lst{display:flex;flex-direction:column;align-items:center;width:100%}
 .v2 .man{position:static}
 button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+.bar .k .ri span,.bar .k>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
