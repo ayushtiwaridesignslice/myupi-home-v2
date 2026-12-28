@@ -20,7 +20,7 @@ function upi(m){
 }
 /* v2 cards (Figma 131:7605): same header block and the same footer block (infographic + one caption line) on both, so they line up */
 const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
-const APS=[['brand-netflix.png',''],['brand-spotify.png',''],['brand-apple.jpg','apple']];
+const APS=[['brand-netflix.png','nf'],['brand-spotify.png',''],['brand-apple.jpg','apple']];
 const APN=5; /* the five autopays on the Autopay screen */
 function cards(m){
   return `<div class="cards">

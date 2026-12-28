@@ -84,6 +84,7 @@ var d=document.documentElement,c=m==='dark'?'#090b0c':'#fff';d.style.backgroundC
 .ac{position:relative;width:24px;height:24px;border-radius:50%;overflow:hidden;flex:none;background:none;box-shadow:0 0 0 1.5px var(--ring)}
 .ac+.ac{margin-left:-8px}
 .ac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ac img.nf{left:-4%;top:-4%;width:108%;height:108%} /* crop the light ring baked into the exported PNG */
 .ac img.apple{left:-1.45%;top:-1.74%}
 .ac.more{display:grid;place-items:center;background:var(--more);font:500 10px/12px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
 .xc .apc{font-size:12px;line-height:16px;color:var(--t3);letter-spacing:.02em}
@@ -811,23 +812,31 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .ph.scr{--infS:#e6edf9;--inf:#2b6acf}
 .ph.scr.dk{--infS:#081325;--inf:#5e8edb}
 
-/* side menu */
-@keyframes f-drawer{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
-.ph.drawer{animation:f-drawer .32s cubic-bezier(.32,.72,0,1) both}
-.mn-x svg{width:24px;height:24px;color:var(--t1)}
-.mn-lock{padding:8px 24px 24px}
-.mn-lock .lock{cursor:pointer}
-.mn-card{margin:0 24px;padding:4px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.f-menu .f-sh{padding:32px 24px 8px}
-.mn-r{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:12px 20px;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+/* side menu: side sheet over Home. White page, outline cards on Card BG, no shadows, icons on Text&Icons tertiary */
+.mn-scrim{position:absolute;inset:0;z-index:60;background:#0000004d;opacity:0;transition:opacity .38s cubic-bezier(.32,.72,0,1)}
+.ph.dk .mn-scrim{background:#ffffff4d}
+.mn-scrim.on{opacity:1}
+.mn-side{position:absolute;left:0;top:0;bottom:0;z-index:61;width:min(85%,320px);display:flex;flex-direction:column;background:var(--bg);border-radius:0 16px 16px 0;transform:translateX(-100%);transition:transform .38s cubic-bezier(.32,.72,0,1);touch-action:pan-y}
+.mn-side.on{transform:none}
+.mn-side.drag{transition:none}
+.mn-hd{flex:none;padding:64px 24px 24px}
+.mn-bd{flex:1;min-height:0;overflow-y:auto;padding:0 0 40px;scrollbar-width:none}
+.mn-bd::-webkit-scrollbar{display:none}
+.mn-new{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 48px);height:48px;margin:0 24px 24px;padding:0 24px;border:1px solid var(--lineB);border-radius:100px;background:none;font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer}
+.mn-new:active{background:var(--sub)}
+.mn-new .mn-i{width:20px;height:20px}
+.mn-card{margin:0 24px;padding:4px 0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.mn-sh{padding:32px 24px 8px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+.mn-r{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:12px 16px;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
 .mn-r:active{background:var(--sub)}
-.mn-r.st{cursor:default;font-size:14px;line-height:20px;min-height:48px}
+.mn-r.st{cursor:default;min-height:48px;font-size:14px;line-height:20px;color:var(--t2)}
 .mn-r.st:active{background:none}
-.mn-i{width:24px;height:24px;flex:none;color:var(--t2)}
-.mn-r.st .mn-i{width:20px;height:20px;color:var(--t3)}
+.mn-i{width:24px;height:24px;flex:none;color:var(--t3)}
+.mn-r.st .mn-i{width:20px;height:20px}
 .mn-i svg,.mn-ch svg{width:100%;height:100%;display:block}
 .mn-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mn-ch{width:20px;height:20px;flex:none;color:var(--t3)}
+.mn-side button:focus-visible{outline:2px solid var(--t1);outline-offset:-2px}
 
 /* DLS Tag · Subtle (4/8 pad, pill, Metadata 10/12 uppercase) */
 .cm-tag{flex:none;align-self:flex-start;padding:4px 8px;border-radius:100px;font:400 10px/12px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase}
@@ -844,17 +853,21 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 /* complaint cards */
 .cm-list{display:flex;flex-direction:column;gap:12px;padding:0 24px}
 .cm-list.in{animation:ss-in .24s cubic-bezier(.32,.72,0,1) both}
-.cm-card{display:flex;flex-direction:column;gap:12px;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:inherit;letter-spacing:.02em;color:inherit;text-align:left;cursor:pointer}
+/* hierarchy: name primary 16 medium · values primary 14 · reason secondary 14 · labels and ID tertiary 12 */
+.cm-card{display:flex;flex-direction:column;gap:16px;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:inherit;letter-spacing:.02em;color:inherit;text-align:left;cursor:pointer}
 .cm-card:active{background:var(--sub)}
-.cm-top{display:flex;align-items:center;gap:12px}
-.cm-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--sub);color:var(--t2)}
+.cm-hd{display:flex;align-items:center;gap:12px}
+.cm-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--sub);color:var(--t3)}
 .cm-av svg{width:20px;height:20px}
 .cm-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.cm-nm b{font:400 16px/24px Rubik,sans-serif;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-nm b{font:500 16px/24px Rubik,sans-serif;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cm-nm span{font-size:12px;line-height:16px;color:var(--t3)}
-.cm-ln{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:16px;color:var(--t3)}
-.cm-ln b{font:500 14px/20px Rubik,sans-serif;color:var(--t1)}
-.cm-rs{font-size:12px;line-height:16px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-kv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cm-kv>span,.cm-rs{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cm-kv i,.cm-rs i{font-style:normal;font-size:12px;line-height:16px;color:var(--t3)}
+.cm-kv b{font:400 14px/20px Rubik,sans-serif;color:var(--t1)}
+.cm-rs{padding:12px;border-radius:12px;background:var(--sub)}
+.cm-rs>span{font-size:14px;line-height:20px;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cm-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:48px 0;text-align:center;letter-spacing:.02em}
 .cm-empty b{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
 .cm-empty span{font-size:14px;line-height:20px;color:var(--t3)}
@@ -891,7 +904,7 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .cm-sq{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;letter-spacing:.02em}
 .cm-sq p{font-size:14px;line-height:20px;color:var(--t3)}
 .f-sheet .f-btn.p.cm-go:has(.ss-dots){background:var(--btn);color:var(--btnT)}
-@media (prefers-reduced-motion:reduce){.ph.drawer,.cm-list.in{animation:none}}
+@media (prefers-reduced-motion:reduce){.cm-list.in{animation:none}.mn-side,.mn-scrim{transition-duration:.01s}}
 
 </style>
 </head>
@@ -933,7 +946,7 @@ function upi(m){
 }
 /* v2 cards (Figma 131:7605): same header block and the same footer block (infographic + one caption line) on both, so they line up */
 const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
-const APS=[['brand-netflix.png',''],['brand-spotify.png',''],['brand-apple.jpg','apple']];
+const APS=[['brand-netflix.png','nf'],['brand-spotify.png',''],['brand-apple.jpg','apple']];
 const APN=5; /* the five autopays on the Autopay screen */
 function cards(m){
   return `<div class="cards">
@@ -1028,7 +1041,7 @@ function txRowF(t,i,m){
    <span class="f-v"><b class="${pos?'pos':''}">${t.v}</b>${t.st==='failed'?'<em>Failed</em>':t.st==='pending'?'<em>Pending</em>':mark(t.mk,m)}</span></button>`;
 }
 function flow(s,m){
-  const inner=s==='menu'?menuScreen(m):s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):autopayScreen(m);
+  const inner=s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):autopayScreen(m);
   return `<div class="ph scr f-${s} h-${st.h} ${m==='dark'?'dk':''}">${inner}</div>`;
 }
 
@@ -1701,8 +1714,9 @@ function ssOtpMount(ph){
    Home ☰ → menu (white page, outline cards on Card BG, no shadows) → My complaints (DLS pill tabs: All / Under review / Resolved)
    → complaint detail (details card, your complaint, status timeline). Raise a complaint: pick a payment → reason sheet (DLS radio)
    → raised. Entry points: menu, My complaints footer, Home's UPI Safety row, a payment's "Raise a complaint" button.
-   icons: DLS 2.0 Buildings/House, Documents/File filled, Messaging/Message, Profile/Profile, General/Star, Status/Info (fill = currentColor) */
+   icons: DLS 2.0 Buildings/House, Documents/File filled, Messaging/Message, Profile/Profile, General/Star, Status/Info, Status/Add (fill = currentColor) */
 const CMI={
+ add:'<path d="M14.6939 3H9.30605C5.82511 3 3 5.82511 3 9.30605V14.6939C3 18.1749 5.82511 21 9.30605 21H14.6939C18.1749 21 21 18.1749 21 14.6939V9.30605C21 5.82511 18.1749 3 14.6939 3ZM18.4776 14.6939C18.4776 16.7825 16.7825 18.4776 14.6939 18.4776H9.30605C7.21749 18.4776 5.52242 16.7825 5.52242 14.6939V9.30605C5.52242 7.21749 7.21749 5.52242 9.30605 5.52242H14.6939C16.7825 5.52242 18.4776 7.21749 18.4776 9.30605V14.6939Z"/><path d="M14.6637 10.8901H13.0998V9.32623C13.0998 8.71076 12.6054 8.21637 11.9899 8.21637C11.3744 8.21637 10.88 8.71076 10.88 9.32623V10.8901H9.31614C8.70067 10.8901 8.20628 11.3845 8.20628 12C8.20628 12.6155 8.70067 13.1099 9.31614 13.1099H10.88V14.6738C10.88 15.2892 11.3744 15.7836 11.9899 15.7836C12.6054 15.7836 13.0998 15.2892 13.0998 14.6738V13.1099H14.6637C15.2791 13.1099 15.7735 12.6155 15.7735 12C15.7735 11.3845 15.2791 10.8901 14.6637 10.8901Z"/>',
  home:'<path d="M18.4084 12.2469C17.5841 12.2469 16.9187 12.9016 16.9187 13.7128V17.1821C16.9187 18.218 16.0547 19.0682 15.0021 19.0682H8.84487C7.79219 19.0682 6.9282 18.218 6.9282 17.1821V13.7128C6.9282 12.9016 6.26282 12.2469 5.43856 12.2469C4.61429 12.2469 3.94891 12.9016 3.94891 13.7128V17.1821C3.94891 19.8403 6.14365 22.0001 8.84487 22.0001H15.0021C17.7033 22.0001 19.898 19.8403 19.898 17.1821V13.7128C19.898 12.9016 19.2326 12.2469 18.4084 12.2469Z"/><path d="M21.4273 8.16176L14.6147 2.92356C13.0059 1.68242 10.7615 1.69219 9.16259 2.95288L2.55851 8.17153C1.91299 8.67971 1.81369 9.59835 2.33009 10.2336C2.8465 10.8688 3.78001 10.9665 4.42552 10.4584L11.0395 5.2397C11.5559 4.83902 12.271 4.82925 12.7874 5.22993L19.6 10.4681C19.8681 10.6734 20.1959 10.7809 20.5137 10.7809C20.9606 10.7809 21.3975 10.5854 21.6855 10.214C22.192 9.57881 22.0728 8.65039 21.4273 8.15198V8.16176Z"/><path d="M12.2512 12.1393H11.7448C10.9933 12.1393 10.3842 12.7387 10.3842 13.4782V15.98C10.3842 16.7194 10.9933 17.3188 11.7448 17.3188H12.2512C13.0026 17.3188 13.6118 16.7194 13.6118 15.98V13.4782C13.6118 12.7387 13.0026 12.1393 12.2512 12.1393Z"/>',
  file:'<path d="M19.1231 6.68293L15.4744 2.90732C14.9087 2.32195 14.1544 2 13.353 2H9.89274C6.63994 2 3.99999 4.73171 3.99999 8.09756V15.9024C3.99999 19.2683 6.63994 22 9.89274 22H14.1072C17.36 22 20 19.2683 20 15.9024V8.87805C20 8.04878 19.6889 7.26829 19.1231 6.68293ZM17.6429 15.9024C17.6429 17.922 16.0589 19.561 14.1072 19.561H9.89274C7.94106 19.561 6.35709 17.922 6.35709 15.9024V8.09756C6.35709 6.07805 7.94106 4.43902 9.89274 4.43902H13.353C13.353 4.43902 13.4284 4.45854 13.4661 4.45854V7.20976C13.4661 8.04878 14.1167 8.72195 14.9275 8.72195H17.6146C17.624 8.77073 17.6429 8.81951 17.6429 8.87805V15.9024Z"/><path d="M14.2155 10.9858H9.76513C9.09319 10.9858 8.54784 11.5481 8.54784 12.2409C8.54784 12.9336 9.09319 13.4959 9.76513 13.4959H14.2155C14.8875 13.4959 15.4328 12.9336 15.4328 12.2409C15.4328 11.5481 14.8875 10.9858 14.2155 10.9858Z"/><path d="M12.0926 14.6606H9.76513C9.09319 14.6606 8.54784 15.2229 8.54784 15.9157C8.54784 16.6084 9.09319 17.1707 9.76513 17.1707H12.0926C12.7645 17.1707 13.3099 16.6084 13.3099 15.9157C13.3099 15.2229 12.7645 14.6606 12.0926 14.6606Z"/>',
  msg:'<path fill-rule="evenodd" d="M15 5.5H9C7.067 5.5 5.5 7.067 5.5 9V17.2404L6.91961 16.6449C7.96072 16.2082 9.07839 15.9833 10.2074 15.9833H15C16.933 15.9833 18.5 14.4163 18.5 12.4833V9C18.5 7.067 16.933 5.5 15 5.5ZM7.8866 18.9503C8.6215 18.6421 9.41045 18.4833 10.2074 18.4833H15C18.3137 18.4833 21 15.797 21 12.4833V9C21 5.68629 18.3137 3 15 3H9C5.68629 3 3 5.68629 3 9V21L7.8866 18.9503Z"/>',
@@ -1726,29 +1740,38 @@ const cmDay=s=>s.split(',')[0];
 const cmWhen=s=>s.replace(/ ([A-Z]{3}) /,(m,x)=>' '+x[0]+x.slice(1).toLowerCase()+' ');
 function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${h<12?'AM':'PM'}`; }
 
-/* ---------- side menu ---------- */
-const mnRow=(k,ic,label,go)=>`<button class="mn-r" data-mn="${k}"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span>${go?`<span class="mn-ch">${ssIcon('chev')}</span>`:''}</button>`;
+/* ---------- side menu: a side sheet over Home (scrim tap, drag left, back or Esc closes); icons on Text&Icons tertiary ---------- */
+const mnRow=(k,ic,label)=>`<button class="mn-r" data-mn="${k}"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span><span class="mn-ch">${ssIcon('chev')}</span></button>`;
 const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span></div>`;
-function menuScreen(m){
-  return `<div class="f-top"><div class="sb"><span class="tm">9:41</span><img class="st" src="${A(m,'imgStatusPro')}" alt=""></div>
-   <div class="f-ab"><button class="f-back mn-x" aria-label="Close menu">${ssIcon('cross')}</button></div></div>
-  <div class="f-body mn">
-   <div class="mn-lock"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div></div>
-   <div class="mn-card">${mnRow('home','home','Home',1)}${mnRow('cmp','file','My complaints',1)}</div>
-   <div class="f-sh">Recent chats</div>
-   <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
-   <div class="f-sh">More</div>
-   <div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div>
-  </div>`;
+function menuSheet(m){
+  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div></div>
+   <div class="mn-bd">
+    <button class="mn-new" data-mn="new"><span class="mn-i">${cmIcon('add')}</span>New chat</button>
+    <div class="mn-card">${mnRow('home','home','Home')}${mnRow('cmp','file','My complaints')}</div>
+    <div class="mn-sh">Recent chats</div>
+    <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
+    <div class="mn-sh">More</div>
+    <div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div>
+   </div>`;
+}
+function openSide(){
+  const ph=stage.querySelector('.ph'); if(!ph) return;
+  closeFlowSheet(true,true);
+  ph.insertAdjacentHTML('beforeend',`<div class="mn-scrim"></div><div class="mn-side" role="dialog" aria-modal="true" aria-label="Menu">${menuSheet(st.m)}</div>`);
+  const sh=ph.lastElementChild, sc=sh.previousElementSibling;
+  fsheet={sc,sh}; /* shares the sheet slot: back, Esc and closeFlowSheet() all work */
+  void sh.offsetWidth; sc.classList.add('on'); sh.classList.add('on');
+  history.pushState({d:1,sh:1},'',location.href);
+  sh.querySelector('button')?.focus({preventScroll:true});
 }
 
 /* ---------- My complaints ---------- */
 function cmCard(c,i){
   const t=TXN[c.tx];
   return `<button class="cm-card" data-cm="${i}">
-   <span class="cm-top"><span class="cm-av">${cmIcon('file')}</span><span class="cm-nm"><b>${t.n}</b><span>#${c.id}</span></span>${cmTag(c)}</span>
-   <span class="cm-ln"><b>${t.v}</b><span>Raised ${cmDay(c.at[0])}</span></span>
-   <span class="cm-rs">${CMR[c.reason]}</span></button>`;
+   <span class="cm-hd"><span class="cm-av">${cmIcon('file')}</span><span class="cm-nm"><b>${t.n}</b><span>ID ${c.id}</span></span>${cmTag(c)}</span>
+   <span class="cm-kv"><span><i>Amount</i><b>${t.v}</b></span><span><i>Raised on</i><b>${cmDay(c.at[0])}</b></span></span>
+   <span class="cm-rs"><i>Reason</i><span>${CMR[c.reason]}</span></span></button>`;
 }
 function cmList(){
   const rows=CMPS.map((c,i)=>({c,i})).filter(({c})=>CM.tab==='all'||(CM.tab==='done')===(c.st==='done'));
@@ -1828,7 +1851,6 @@ function cmMount(ph){
   if(st.s==='rc'&&CM.pre!==null){ const ti=CM.pre; CM.pre=null; setTimeout(()=>{ if(st.s==='rc') cmOpenReason(ti); },CALM.matches?0:260); }
   ph.addEventListener('click',e=>{
     const t=e.target;
-    const mn=t.closest('[data-mn]'); if(mn){ if(mn.dataset.mn==='home') return back(); return go(mn.dataset.mn); }
     const tab=t.closest('.cm-tabs [data-tab]'); if(tab){ CM.tab=tab.dataset.tab;
       ph.querySelectorAll('.cm-tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===tab));
       const L=ph.querySelector('.cm-list'); L.innerHTML=cmList(); L.classList.remove('in'); void L.offsetWidth; L.classList.add('in'); return; }
@@ -1840,11 +1862,30 @@ function cmMount(ph){
 /* entry points outside these screens: Home ☰ and UPI Safety row; remember which payment's sheet is open */
 function cmInit(){
   stage.addEventListener('click',e=>{
-    const row=e.target.closest('.scr [data-tx]'); if(row) CM.lastTx=+row.dataset.tx;
+    const t=e.target;
+    const row=t.closest('.scr [data-tx]'); if(row) CM.lastTx=+row.dataset.tx;
     if(st.s!=='home') return;
-    const to=e.target.closest('.ph .ab .ib[aria-label="Menu"]')?'menu':e.target.closest('.ph .mr.rc')?'rc':null;
-    if(to){ e.stopPropagation(); go(to); }
+    if(t.closest('.mn-scrim')){ e.stopPropagation(); return closeFlowSheet(); }
+    const mn=t.closest('.mn-side [data-mn]');
+    if(mn){ e.stopPropagation(); const k=mn.dataset.mn;
+      if(k==='cmp'){ CM.tab='all'; return afterSheet(()=>go('cmp')); }
+      return closeFlowSheet(); } /* Home, New chat: back to Home */
+    if(t.closest('.mn-side')){ e.stopPropagation(); return; }
+    if(t.closest('.ph .ab .ib[aria-label="Menu"]')){ e.stopPropagation(); return openSide(); }
+    if(t.closest('.ph .mr.rc')){ e.stopPropagation(); return go('rc'); }
   },true);
+  /* drag the side sheet left to close */
+  let x0=null,dx=0,t0=0,el=null;
+  stage.addEventListener('pointerdown',e=>{ const sh=e.target.closest('.mn-side'); if(!sh) return;
+    el=sh; x0=e.clientX; dx=0; t0=performance.now(); });
+  stage.addEventListener('pointermove',e=>{ if(x0===null) return;
+    const d=(e.clientX-x0)/(parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1);
+    if(!el.classList.contains('drag')){ if(d>-6) return; el.classList.add('drag'); el.setPointerCapture(e.pointerId); }
+    dx=Math.min(0,d); el.style.transform=`translateX(${dx}px)`; });
+  const end=()=>{ if(x0===null) return; x0=null; if(!el.classList.contains('drag')) return;
+    el.classList.remove('drag'); const v=-dx/Math.max(1,performance.now()-t0);
+    if(-dx>el.offsetWidth*.3||v>.6){ el.addEventListener('click',ev=>ev.stopPropagation(),{once:true,capture:true}); closeFlowSheet(); } else el.style.transform=''; };
+  stage.addEventListener('pointerup',end); stage.addEventListener('pointercancel',end);
 }
 
 /* ---------- Autopay + Transactions: interaction (sheets, back, filters) ---------- */
@@ -1898,7 +1939,7 @@ function flowsInit(){
 /* ---------- playable app ---------- */
 const TINT={slice:['#FAF3F8','#130611'],paytm:['#F1F8FC','#00101A'],navi:['#F6F3F8','#0D0612'],phonepe:['#F6F2FA','#0D0618'],bhim:['#FCF5EE','#140A03']};
 const CTA={slice:['#D30AD7','#D30AD7'],paytm:['#00B9F1','#00B9F1'],navi:['#7A2E9E','#C08AD8'],phonepe:['#5F259F','#A77BE0'],bhim:['#F47920','#F47920']};
-const OK={h:HOSTS.map(x=>x.k),v:['v1','v2'],m:['light','dark'],s:['home','txn','autopay','spends','verify','safety','sotp','menu','cmp','cmpd','rc']};
+const OK={h:HOSTS.map(x=>x.k),v:['v1','v2'],m:['light','dark'],s:['home','txn','autopay','spends','verify','safety','sotp','cmp','cmpd','rc']};
 const CALM=matchMedia('(prefers-reduced-motion: reduce)');
 const KEY='myupi-home-state';
 const root=document.documentElement;
@@ -1957,8 +1998,8 @@ function render(){
   if(prev==='sotp'&&st.s!=='sotp') ssStop();
   if(st.s==='safety') ssMount(ph);
   if(st.s==='sotp') ssOtpMount(ph);
-  if(['menu','cmp','cmpd','rc'].includes(st.s)) cmMount(ph);
-  if(prev&&prev!==st.s&&!CALM.matches) ph.classList.add(st.s==='menu'&&prev==='home'?'drawer':st.s==='home'||(prev==='sotp'&&st.s==='safety')?'pop':'push');
+  if(['cmp','cmpd','rc'].includes(st.s)) cmMount(ph);
+  if(prev&&prev!==st.s&&!CALM.matches) ph.classList.add(st.s==='home'||(prev==='sotp'&&st.s==='safety')?'pop':'push');
   tickTime();
   if(st.s==='home'){
     const lk=ph.querySelector('.lock');
