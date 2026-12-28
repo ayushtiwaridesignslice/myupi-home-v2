@@ -77,20 +77,24 @@
 .vp-toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* result sheet */
-.vp-res{display:flex;flex-direction:column;align-items:center;text-align:center;letter-spacing:.02em;padding-top:8px}
-.vp-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--btn) 14%,var(--sbg));color:var(--btn);font:500 22px/1 Rubik,sans-serif}
+.vp-res{display:flex;flex-direction:column;align-items:center;text-align:center;letter-spacing:.02em}
+.vp-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--btnT);font:500 24px/1 Rubik,sans-serif}
+.vp-nm{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;margin-top:16px}
 .vp-st{width:48px;height:48px}
-.vp-ok{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;line-height:20px;color:var(--pos)}
+.vp-ok{display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:20px;color:var(--pos)}
 .vp-ok svg{width:16px;height:16px}
-.vp-res h2{margin-top:4px;font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
+.vp-res h2{font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
 .vp-st+h2{margin-top:16px}
-.vp-res>p{font-size:14px;line-height:20px;color:var(--t3);word-break:break-all}
-.vp-rows{width:100%;margin-top:24px;border-top:1px solid var(--line)}
+.vp-nm>p{font-size:14px;line-height:20px;color:var(--t3);word-break:break-all}
+.vp-rows{width:100%;margin-top:24px;padding-top:8px;border-top:1px solid var(--line)}
 .vp-rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font-size:14px;line-height:20px}
 .vp-rows span{color:var(--t3)}
 .vp-rows b{font-weight:400;color:var(--t1);text-align:right}
-.vp-note{margin-top:16px;font-size:12px;line-height:16px;color:var(--t3)}
-.vp-st~.vp-note{margin-top:12px;font-size:14px;line-height:20px}
+.vp-note{margin-top:24px;font-size:10px;line-height:12px;color:var(--t3)}
+.vp-nf{display:flex;flex-direction:column;align-items:flex-start;gap:12px;letter-spacing:.02em}
+.vp-nft{display:flex;flex-direction:column;gap:8px}
+.vp-nft h2{font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
+.vp-nft p{font-size:16px;line-height:24px;color:var(--t2);word-break:break-word}
 @media (prefers-reduced-motion:reduce){.vp-line{animation:none}.vp-bot,.vp-kb,.vp-cut,.vp-acts{transition:none}}
 .f-verify .sb .tm{color:#fff}
 .vp-pw{height:28px}

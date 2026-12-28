@@ -127,7 +127,7 @@ var d=document.documentElement,c=m==='dark'?'#090b0c':'#fff';d.style.backgroundC
 .mr .ma>div>i{position:absolute;left:-1px;top:-1px;width:40px;height:40px;border-radius:100px;background:var(--slate)}
 .mr .ma.or{background:var(--orS)}.mr .ma.or>div>i{background:var(--orS)}
 .mr .ma.bl>div>i{background:var(--blS)}
-.mr .ma.sf{border:0}
+.mr .ma.sf{border:0;background:var(--sub);box-shadow:inset 0 0 0 1px var(--line);--icc:var(--t3)}
 .mr .ma.sf i{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:var(--icc);-webkit-mask:var(--ic) center/20px 20px no-repeat;mask:var(--ic) center/20px 20px no-repeat}
 .mr .ma.gr{background:var(--sGr);--icc:var(--iGr)}.mr .ma.va{background:var(--sVa);--icc:var(--iVa)}.mr .ma.sf.or{background:var(--orS);--icc:#ff8100}.mr .ma.sf.bl{background:var(--blS);--icc:var(--iBl)}
 .mr .ma img{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%)}
@@ -658,20 +658,24 @@ img{display:block;-webkit-user-drag:none}
 .vp-toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* result sheet */
-.vp-res{display:flex;flex-direction:column;align-items:center;text-align:center;letter-spacing:.02em;padding-top:8px}
-.vp-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--btn) 14%,var(--sbg));color:var(--btn);font:500 22px/1 Rubik,sans-serif}
+.vp-res{display:flex;flex-direction:column;align-items:center;text-align:center;letter-spacing:.02em}
+.vp-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--btnT);font:500 24px/1 Rubik,sans-serif}
+.vp-nm{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;margin-top:16px}
 .vp-st{width:48px;height:48px}
-.vp-ok{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;line-height:20px;color:var(--pos)}
+.vp-ok{display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:20px;color:var(--pos)}
 .vp-ok svg{width:16px;height:16px}
-.vp-res h2{margin-top:4px;font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
+.vp-res h2{font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
 .vp-st+h2{margin-top:16px}
-.vp-res>p{font-size:14px;line-height:20px;color:var(--t3);word-break:break-all}
-.vp-rows{width:100%;margin-top:24px;border-top:1px solid var(--line)}
+.vp-nm>p{font-size:14px;line-height:20px;color:var(--t3);word-break:break-all}
+.vp-rows{width:100%;margin-top:24px;padding-top:8px;border-top:1px solid var(--line)}
 .vp-rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font-size:14px;line-height:20px}
 .vp-rows span{color:var(--t3)}
 .vp-rows b{font-weight:400;color:var(--t1);text-align:right}
-.vp-note{margin-top:16px;font-size:12px;line-height:16px;color:var(--t3)}
-.vp-st~.vp-note{margin-top:12px;font-size:14px;line-height:20px}
+.vp-note{margin-top:24px;font-size:10px;line-height:12px;color:var(--t3)}
+.vp-nf{display:flex;flex-direction:column;align-items:flex-start;gap:12px;letter-spacing:.02em}
+.vp-nft{display:flex;flex-direction:column;gap:8px}
+.vp-nft h2{font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
+.vp-nft p{font-size:16px;line-height:24px;color:var(--t2);word-break:break-word}
 @media (prefers-reduced-motion:reduce){.vp-line{animation:none}.vp-bot,.vp-kb,.vp-cut,.vp-acts{transition:none}}
 .f-verify .sb .tm{color:#fff}
 .vp-pw{height:28px}
@@ -750,9 +754,10 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .ss-q h3{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
 .ss-q p{margin-top:4px;font-size:14px;line-height:20px;color:var(--t3)}
 .ss-ros{display:flex;flex-direction:column}
-.ss-ro{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+/* DLS List item/Control in sheets (Figma 193:24418 / 184:20838): 12 padding, 12 gap, 14/20 text, radio right-aligned in a 40px trailing slot */
+.ss-ro{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border:0;background:none;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
 .ss-ro>span{flex:1;min-width:0}
-.ss-rd{width:24px;height:24px;flex:none;fill:var(--t3)}
+.ss-rd{width:24px;height:24px;flex:none;margin-left:16px;fill:var(--t3)}
 .ss-rd.on{fill:var(--btn)}
 .ss-accs{display:flex;flex-direction:column}
 .ss-disc{margin-top:4px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
@@ -887,25 +892,27 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .cm-box .f-pr>b{white-space:normal}
 .cm-sth{padding-top:32px!important}
 .cm-tl{list-style:none;margin:0;padding:8px 24px 0}
+.cm-tl.fin .cm-s:last-child{padding-bottom:20px}
 .cm-s{position:relative;display:flex;gap:12px;padding-bottom:20px;letter-spacing:.02em}
 .cm-s:last-child{padding-bottom:0}
-.cm-s:not(:last-child)::before{content:"";position:absolute;left:7px;top:22px;bottom:2px;width:2px;border-radius:1px;background:var(--line)}
-.cm-s.done:not(:last-child)::before{background:var(--pos)}
+.cm-s:not(:last-child)::before{content:"";position:absolute;left:7.5px;top:22px;bottom:0;width:1px;background:var(--line)}
+.cm-tl.fin .cm-s:not(:last-child)::before{background:var(--pos)} /* lines turn green once actioned */
 .cm-dot{position:relative;width:16px;height:16px;margin-top:2px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--slate)}
 .cm-s.done .cm-dot{background:var(--pos);color:#fff}
 .cm-s.done .cm-dot svg{width:12px;height:12px}
 .cm-s.cur .cm-dot{background:var(--warnS)}
 .cm-s.cur .cm-dot i{width:6px;height:6px;border-radius:50%;background:var(--warn)}
-.cm-s>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cm-s>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .cm-s b{font:400 14px/20px Rubik,sans-serif;color:var(--t1)}
 .cm-s.next b{color:var(--t3)}
 .cm-s>div>span{font:400 12px/16px Rubik,sans-serif;color:var(--t3)}
-.cm-note{display:flex;gap:8px;margin-top:10px;padding:12px;border-radius:12px;background:var(--ter);font-size:12px;line-height:16px;color:var(--t2)}
-.cm-note>span:first-child{width:16px;height:16px;flex:none;color:var(--t3)}
-.cm-note svg{width:100%;height:100%;display:block}
+.cm-note{font-size:12px;line-height:16px;color:var(--warn)}
+.cm-ib{display:flex;gap:8px;align-items:flex-start;margin:0 24px;padding:16px;border-radius:16px;background:var(--ter);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--t2)}
+.cm-ib>span:first-child{width:20px;height:20px;flex:none;color:var(--t3)}
+.cm-ib svg{width:100%;height:100%;display:block}
 
 /* raise a complaint: reason sheet */
-.cm-sq{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;letter-spacing:.02em}
+.cm-sq{display:flex;flex-direction:column;gap:4px;margin-bottom:4px;letter-spacing:.02em}
 .cm-sq p{font-size:14px;line-height:20px;color:var(--t3)}
 .f-sheet .f-btn.p.cm-go:has(.ss-dots){background:var(--btn);color:var(--btnT)}
 @media (prefers-reduced-motion:reduce){.cm-list.in{animation:none}.mn-side,.mn-scrim{transition-duration:.01s}}
@@ -975,7 +982,8 @@ const txRow=(t,m)=>`<button class="tx"><span class="av"><img ${t[4]?`class="in" 
   <span class="d"><b>${t[0]}</b><span class="sub">${t[1]}<img src="${A(m,'imgDot')}" alt="">${t[2]}</span></span>
   <span class="v"><b${t[4]?' class="pos"':''}>${t[3]}</b>${app(t[5],m)}</span></button>`;
 /* UPI Safety (Figma 131:7698): the quick actions moved here as DLS List item/Standard rows */
-const SAFE=[['verify','Verify payee','gr','vf'],['upi-number','UPI number','va',''],['complaint','Raise a complaint','or','rc'],['switch','Safety switch','bl','ss']];
+/* monochrome tiles (Figma Home v2 193:27058): Background/Secondary + Outline subtle ring, icon Text&Icons tertiary */
+const SAFE=[['verify','Verify payee','','vf'],['upi-number','UPI number','',''],['complaint','Raise a complaint','','rc'],['switch','Safety switch','','ss']];
 const safety=m=>`<div class="man"><div class="shd">UPI Safety</div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
 
 function phone(h,m,v){
@@ -1505,13 +1513,14 @@ function vpVerify(id,src,qrName){
 }
 
 function vpSheet(r,id,src){
-  if(!r) return `<div class="f-sb"><div class="vp-res"><img class="vp-st" src="${FA(st.m,'status-failed-48.svg')}" alt="">
-     <h2>No payee found</h2><p>${id}</p><span class="vp-note">This ${vpKind(id)==='mobile'?'mobile number':'UPI ID'} isn’t linked to any bank account. Check it with the person before you pay.</span></div></div>
+  /* Figma 178:15178: left-aligned, 48 status icon, 12 gap, title + subtext (8 gap) */
+  if(!r) return `<div class="f-sb"><div class="vp-nf"><img class="vp-st" src="${FA(st.m,'status-failed-48.svg')}" alt="">
+     <div class="vp-nft"><h2>No payee found</h2><p>We couldn’t find any user or bank account with “${id}”</p></div></div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="vpretry">Try again</button></div></div>`;
+  /* Figma 178:13899: payee block (48 avatar, 16 gap, name block 4 gap) · 24 · details · 24 · note */
   return `<div class="f-sb"><div class="vp-res">
     <span class="vp-av">${vpInit(r.name)}</span>
-    <span class="vp-ok">${vpIcon('verified')}Verified payee</span>
-    <h2>${r.name}</h2><p>${id}</p>
+    <span class="vp-nm"><span class="vp-ok">${vpIcon('verified')}Verified payee</span><h2>${r.name}</h2><p>${id}</p></span>
     <div class="vp-rows"><div><span>Name as per bank</span><b>${r.name}</b></div><div><span>Bank</span><b>${r.bank}</b></div><div><span>Checked by</span><b>${src==='qr'?'Scanning QR':'UPI ID'} · NPCI</b></div></div>
     <span class="vp-note">Make sure this is the person you want to pay.</span></div></div>
    <div class="f-bg"><div class="f-btns two"><button class="f-btn o" data-act="vpagain">Verify another</button><button class="f-btn p" data-act="vpdone">Done</button></div></div>`;
@@ -1736,7 +1745,7 @@ const CMSTEP=['Complaint raised','Your bank’s review','Receiver’s bank revie
 /* st: raised (with your bank) · review (with the receiver's bank) · done; at = time each finished step was reached */
 let CMPS=[
   {tx:0,id:'UPI26122481878',reason:2,st:'review',at:['24 Dec 2026, 3:21 PM','24 Dec 2026, 5:12 PM'],note:'Your bank has passed it to the receiver’s bank to check.'},
-  {tx:3,id:'UPI26121281102',reason:1,st:'done',at:['13 Dec 2026, 10:04 AM','13 Dec 2026, 4:40 PM','15 Dec 2026, 11:15 AM','16 Dec 2026, 9:30 AM'],note:'₹734 refunded to SBI on 16 Dec 2026.'},
+  {tx:3,id:'UPI26121281102',reason:1,st:'done',at:['13 Dec 2026, 10:04 AM','13 Dec 2026, 4:40 PM','15 Dec 2026, 11:15 AM','16 Dec 2026, 9:30 AM'],note:'₹734 refunded to SBI on 16th Dec 2026.'},
 ];
 const CM={tab:'all',cur:0,pick:null,reason:null,pre:null,lastTx:null};
 const CMTABS=[['all','All'],['open','Under review'],['done','Actioned']];
@@ -1797,8 +1806,9 @@ function complaintsScreen(m){
 /* ---------- complaint detail ---------- */
 function cmSteps(c){
   const done=c.st==='done'?4:c.st==='review'?2:1; /* finished steps; the next one is in progress */
+  /* Figma 165:4446 / 193:24064: an open complaint's note is warning text under "In progress"; an actioned one gets an Info box below the timeline */
   return CMSTEP.map((s,i)=>{ const k=i<done?'done':i===done?'cur':'next';
-    const note=(k==='cur'||(c.st==='done'&&i===3))?`<p class="cm-note"><span>${cmIcon('info')}</span><span>${c.st==='raised'?'We’ve shared your complaint with your bank to review.':c.note}</span></p>`:'';
+    const note=k==='cur'?`<p class="cm-note">${c.st==='raised'?'We’ve shared your complaint with your bank to review.':c.note}</p>`:'';
     return `<li class="cm-s ${k}"><span class="cm-dot">${k==='done'?ssIcon('tick'):k==='cur'?'<i></i>':''}</span>
      <div><b>${s}</b>${c.at[i]?`<span>${c.at[i]}</span>`:k==='cur'?'<span>In progress</span>':''}${note}</div></li>`; }).join('');
 }
@@ -1809,7 +1819,7 @@ function complaintScreen(m){
    <div class="cm-box"><div class="f-prs">${pair('Amount',t.v)}${pair('Paid on',cmWhen(d.when))}${pair('Debited from',d.acct[1],mark(d.acct[0],m))}${pair('UPI app',t.a,appMark(t.a,m))}${pair('Transaction ID',d.id)}</div></div>
    <div class="cm-box"><div class="f-prs">${pair('Reason',CMR[c.reason])}${pair('Raised on',c.at[0])}</div></div>
    <div class="f-sh cm-sth">Status</div>
-   <ol class="cm-tl">${cmSteps(c)}</ol></div>`;
+   <ol class="cm-tl${c.st==='done'?' fin':''}">${cmSteps(c)}</ol>${c.st==='done'?`<div class="cm-ib"><span>${cmIcon('info')}</span><span>${c.note}</span></div>`:''}</div>`;
 }
 
 /* ---------- raise a complaint ---------- */

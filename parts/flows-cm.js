@@ -20,7 +20,7 @@ const CMSTEP=['Complaint raised','Your bank’s review','Receiver’s bank revie
 /* st: raised (with your bank) · review (with the receiver's bank) · done; at = time each finished step was reached */
 let CMPS=[
   {tx:0,id:'UPI26122481878',reason:2,st:'review',at:['24 Dec 2026, 3:21 PM','24 Dec 2026, 5:12 PM'],note:'Your bank has passed it to the receiver’s bank to check.'},
-  {tx:3,id:'UPI26121281102',reason:1,st:'done',at:['13 Dec 2026, 10:04 AM','13 Dec 2026, 4:40 PM','15 Dec 2026, 11:15 AM','16 Dec 2026, 9:30 AM'],note:'₹734 refunded to SBI on 16 Dec 2026.'},
+  {tx:3,id:'UPI26121281102',reason:1,st:'done',at:['13 Dec 2026, 10:04 AM','13 Dec 2026, 4:40 PM','15 Dec 2026, 11:15 AM','16 Dec 2026, 9:30 AM'],note:'₹734 refunded to SBI on 16th Dec 2026.'},
 ];
 const CM={tab:'all',cur:0,pick:null,reason:null,pre:null,lastTx:null};
 const CMTABS=[['all','All'],['open','Under review'],['done','Actioned']];
@@ -81,8 +81,9 @@ function complaintsScreen(m){
 /* ---------- complaint detail ---------- */
 function cmSteps(c){
   const done=c.st==='done'?4:c.st==='review'?2:1; /* finished steps; the next one is in progress */
+  /* Figma 165:4446 / 193:24064: an open complaint's note is warning text under "In progress"; an actioned one gets an Info box below the timeline */
   return CMSTEP.map((s,i)=>{ const k=i<done?'done':i===done?'cur':'next';
-    const note=(k==='cur'||(c.st==='done'&&i===3))?`<p class="cm-note"><span>${cmIcon('info')}</span><span>${c.st==='raised'?'We’ve shared your complaint with your bank to review.':c.note}</span></p>`:'';
+    const note=k==='cur'?`<p class="cm-note">${c.st==='raised'?'We’ve shared your complaint with your bank to review.':c.note}</p>`:'';
     return `<li class="cm-s ${k}"><span class="cm-dot">${k==='done'?ssIcon('tick'):k==='cur'?'<i></i>':''}</span>
      <div><b>${s}</b>${c.at[i]?`<span>${c.at[i]}</span>`:k==='cur'?'<span>In progress</span>':''}${note}</div></li>`; }).join('');
 }
@@ -93,7 +94,7 @@ function complaintScreen(m){
    <div class="cm-box"><div class="f-prs">${pair('Amount',t.v)}${pair('Paid on',cmWhen(d.when))}${pair('Debited from',d.acct[1],mark(d.acct[0],m))}${pair('UPI app',t.a,appMark(t.a,m))}${pair('Transaction ID',d.id)}</div></div>
    <div class="cm-box"><div class="f-prs">${pair('Reason',CMR[c.reason])}${pair('Raised on',c.at[0])}</div></div>
    <div class="f-sh cm-sth">Status</div>
-   <ol class="cm-tl">${cmSteps(c)}</ol></div>`;
+   <ol class="cm-tl${c.st==='done'?' fin':''}">${cmSteps(c)}</ol>${c.st==='done'?`<div class="cm-ib"><span>${cmIcon('info')}</span><span>${c.note}</span></div>`:''}</div>`;
 }
 
 /* ---------- raise a complaint ---------- */

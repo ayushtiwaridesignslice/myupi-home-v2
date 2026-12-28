@@ -103,7 +103,7 @@
 .mr .ma>div>i{position:absolute;left:-1px;top:-1px;width:40px;height:40px;border-radius:100px;background:var(--slate)}
 .mr .ma.or{background:var(--orS)}.mr .ma.or>div>i{background:var(--orS)}
 .mr .ma.bl>div>i{background:var(--blS)}
-.mr .ma.sf{border:0}
+.mr .ma.sf{border:0;background:var(--sub);box-shadow:inset 0 0 0 1px var(--line);--icc:var(--t3)}
 .mr .ma.sf i{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:var(--icc);-webkit-mask:var(--ic) center/20px 20px no-repeat;mask:var(--ic) center/20px 20px no-repeat}
 .mr .ma.gr{background:var(--sGr);--icc:var(--iGr)}.mr .ma.va{background:var(--sVa);--icc:var(--iVa)}.mr .ma.sf.or{background:var(--orS);--icc:#ff8100}.mr .ma.sf.bl{background:var(--blS);--icc:var(--iBl)}
 .mr .ma img{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%)}

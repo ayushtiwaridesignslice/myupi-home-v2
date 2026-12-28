@@ -61,9 +61,10 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .ss-q h3{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
 .ss-q p{margin-top:4px;font-size:14px;line-height:20px;color:var(--t3)}
 .ss-ros{display:flex;flex-direction:column}
-.ss-ro{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+/* DLS List item/Control in sheets (Figma 193:24418 / 184:20838): 12 padding, 12 gap, 14/20 text, radio right-aligned in a 40px trailing slot */
+.ss-ro{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border:0;background:none;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
 .ss-ro>span{flex:1;min-width:0}
-.ss-rd{width:24px;height:24px;flex:none;fill:var(--t3)}
+.ss-rd{width:24px;height:24px;flex:none;margin-left:16px;fill:var(--t3)}
 .ss-rd.on{fill:var(--btn)}
 .ss-accs{display:flex;flex-direction:column}
 .ss-disc{margin-top:4px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}

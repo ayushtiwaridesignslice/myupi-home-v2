@@ -145,13 +145,14 @@ function vpVerify(id,src,qrName){
 }
 
 function vpSheet(r,id,src){
-  if(!r) return `<div class="f-sb"><div class="vp-res"><img class="vp-st" src="${FA(st.m,'status-failed-48.svg')}" alt="">
-     <h2>No payee found</h2><p>${id}</p><span class="vp-note">This ${vpKind(id)==='mobile'?'mobile number':'UPI ID'} isn’t linked to any bank account. Check it with the person before you pay.</span></div></div>
+  /* Figma 178:15178: left-aligned, 48 status icon, 12 gap, title + subtext (8 gap) */
+  if(!r) return `<div class="f-sb"><div class="vp-nf"><img class="vp-st" src="${FA(st.m,'status-failed-48.svg')}" alt="">
+     <div class="vp-nft"><h2>No payee found</h2><p>We couldn’t find any user or bank account with “${id}”</p></div></div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="vpretry">Try again</button></div></div>`;
+  /* Figma 178:13899: payee block (48 avatar, 16 gap, name block 4 gap) · 24 · details · 24 · note */
   return `<div class="f-sb"><div class="vp-res">
     <span class="vp-av">${vpInit(r.name)}</span>
-    <span class="vp-ok">${vpIcon('verified')}Verified payee</span>
-    <h2>${r.name}</h2><p>${id}</p>
+    <span class="vp-nm"><span class="vp-ok">${vpIcon('verified')}Verified payee</span><h2>${r.name}</h2><p>${id}</p></span>
     <div class="vp-rows"><div><span>Name as per bank</span><b>${r.name}</b></div><div><span>Bank</span><b>${r.bank}</b></div><div><span>Checked by</span><b>${src==='qr'?'Scanning QR':'UPI ID'} · NPCI</b></div></div>
     <span class="vp-note">Make sure this is the person you want to pay.</span></div></div>
    <div class="f-bg"><div class="f-btns two"><button class="f-btn o" data-act="vpagain">Verify another</button><button class="f-btn p" data-act="vpdone">Done</button></div></div>`;
