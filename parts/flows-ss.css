@@ -1,0 +1,120 @@
+/* ---------- Safety switch (Figma 127:7013) — DLS 2.0 type: H2 24/32 · H3 20/24 · H4 16/20 · Body 16/24 · Body Small 14/20 · Caption 12/16 · Metadata 10/12 ---------- */
+.f-safety .f-body,.f-sotp .f-body{padding-bottom:32px}
+.scr .f-mk.l40{width:40px;height:40px;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* know-this card: outline card like Spends' How you paid (1px line, 16 radius, 24 inset) */
+.ss-know{margin:0 24px;padding:24px 24px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.ss-know h2{font:500 16px/20px Rubik,sans-serif;color:var(--t1);margin-bottom:8px}
+.ss-pt{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.ss-n{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--sub);font:500 16px/1 Rubik,sans-serif;color:var(--t2)}
+.ss-pt>span:last-child{display:flex;flex-direction:column;gap:4px;min-width:0;padding-top:6px}
+.ss-pt b{font:500 14px/20px Rubik,sans-serif;color:var(--t1)}
+.ss-pt b+span{font-size:12px;line-height:16px;color:var(--t2)}
+.ss-more{display:flex;align-items:center;gap:4px;height:48px;margin-left:44px;padding:0;border:0;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--btn);cursor:pointer}
+.ss-more svg{width:16px;height:16px}
+
+/* account list */
+.ss-sh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:40px 24px 8px}
+.ss-sh h2{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
+.ss-sh p{margin-top:4px;font-size:12px;line-height:16px;color:var(--t3)}
+.ss-all{flex:none;height:32px;margin-top:-6px;padding:0;border:0;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--btn);cursor:pointer}
+.ss-ac,.ss-acr{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:16px 24px;border:0;background:none;font:inherit;letter-spacing:.02em;color:inherit;text-align:left;cursor:pointer}
+.ss-acr{padding:12px 0;min-height:0;cursor:default}
+.ss-acd{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ss-acd b{font-weight:400;font-size:16px;line-height:24px;color:var(--t1)}
+.ss-acd span{font-size:12px;line-height:16px;color:var(--t2)}
+.ss-ac .fl-ck{margin-left:0}
+/* DLS Tag · Warning · Subtle (4/8 pad, pill, Metadata 10/12 uppercase) */
+.ss-tag{flex:none;padding:4px 8px;border-radius:100px;background:var(--warnS);color:var(--warn);font-size:10px;line-height:12px;letter-spacing:.04em;text-transform:uppercase}
+
+/* footer: DLS Button group, 1 button + header line; lifts with the scroll shadow when the list runs under it */
+.ss-ft{flex:none;position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;padding:16px 24px;background:var(--bg);transition:box-shadow .2s}
+.ss-ft.lift{box-shadow:0 -6px 8px #0000000d}
+.ph.scr.dk .ss-ft.lift{box-shadow:0 -6px 8px #00000066}
+.ss-ftx{text-align:center;font-size:12px;line-height:16px;color:var(--t2)}
+.ss-ftx.nudge{animation:ss-nudge .36s cubic-bezier(.36,.07,.19,.97)}
+@keyframes ss-nudge{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.ss-ft .f-btn{flex:none;width:100%}
+/* DLS 2.0 Button · State=Disabled: Primary fill = Background/Disabled, label = Text&Icons/Default/Disabled (no opacity dim); Text type = disabled label only */
+.f-safety,.f-sotp,.f-sheet{--ssDisBg:#eaebed;--ssDisT:#0000004d}
+.ph.scr.dk.f-safety,.ph.scr.dk.f-sotp,.ph.scr.dk .f-sheet{--ssDisBg:#ffffff0d;--ssDisT:#ffffff4d}
+.f-safety .f-btn.p[aria-disabled="true"],.f-sotp .f-btn.p[aria-disabled="true"],.f-sheet .f-btn.p[aria-disabled="true"]{background:var(--ssDisBg);color:var(--ssDisT);cursor:default}
+.f-safety .f-btn[aria-disabled="true"]:active,.f-sotp .f-btn[aria-disabled="true"]:active,.f-sheet .f-btn[aria-disabled="true"]:active{opacity:1}
+a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+
+/* sheets */
+.f-sheet .ss-sc{touch-action:pan-y}
+.f-sheet.ss-sw .f-sb,.f-sheet.ss-sw .f-bg{animation:ss-in .28s cubic-bezier(.32,.72,0,1) both}
+@keyframes ss-in{from{opacity:0;transform:translateY(8px)}}
+.ss-hi{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--warnS);color:var(--warn);flex:none}
+.ss-hi svg{width:24px;height:24px}
+.f-txt p b{font-weight:500;color:var(--t1)}
+.ss-st{font:500 20px/24px Rubik,sans-serif;color:var(--t1)}
+.ss-pts{margin-top:4px}
+.ss-grp{margin-top:12px}
+.ss-grp h3{padding:8px 0;font-size:10px;line-height:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+.ss-grp li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;list-style:none;font-size:14px;line-height:20px;color:var(--t1)}
+.ss-grp li svg{width:20px;height:20px;flex:none;margin:0}
+.ss-grp li svg.cross{color:var(--neg)}
+.ss-grp li svg.tick{color:var(--pos)}
+.ss-q{margin-top:8px}
+.ss-q h3{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
+.ss-q p{margin-top:4px;font-size:14px;line-height:20px;color:var(--t3)}
+.ss-ros{display:flex;flex-direction:column}
+.ss-ro{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+.ss-ro>span{flex:1;min-width:0}
+.ss-rd{width:24px;height:24px;flex:none;fill:var(--t3)}
+.ss-rd.on{fill:var(--btn)}
+.ss-accs{display:flex;flex-direction:column}
+.ss-disc{margin-top:4px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.ss-disc h3{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
+.ss-disc ol{margin:8px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:8px}
+.ss-disc li{font-size:12px;line-height:16px;color:var(--t2);padding-left:4px}
+.ss-disc p{margin-top:12px;font-size:12px;line-height:16px;color:var(--t3)}
+.ss-disc u{color:var(--btn);text-underline-offset:2px}
+.ss-agree{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border:0;background:none;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+.ss-agree .fl-ck{margin:0}
+/* DLS Info box: subtle fill, 16 pad, 8 gap, 16 radius, 20 info icon, Caption */
+.ss-ib{display:flex;gap:8px;padding:16px;border-radius:16px;background:var(--sub);font-size:12px;line-height:16px;color:var(--t2)}
+.ss-ib>svg{width:20px;height:20px;flex:none;color:var(--t3)}
+.ss-ib b{font-weight:500;color:var(--t1)}
+.ss-ib a{display:flex;align-items:center;gap:4px;margin-top:8px;font-weight:500;color:var(--btn);text-decoration:none}
+.ss-ib a svg{width:16px;height:16px}
+
+/* OTP: DLS PIN field — circular slots, 2px outline-bold idle, host colour on focus, dot once entered (the digit shows for a moment first) */
+.ss-pin{position:relative;display:block;margin:8px 24px 0}
+.ss-sl{display:flex;justify-content:space-between}
+.ss-sl i{width:42px;height:42px;border-radius:50%;border:2px solid var(--olB);display:grid;place-items:center;font:500 20px/1 Rubik,sans-serif;font-style:normal;color:var(--t1);transition:border-color .15s}
+.ss-sl i.ss-o,.ss-sl i.ss-f{border-color:var(--btn)}
+.ss-sl i.ss-f:empty::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--btn)}
+.ss-sl i.ss-e{border-color:var(--neg)}
+.ss-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;font-size:16px;color:transparent;caret-color:transparent;background:none;cursor:pointer}
+.ss-msg{margin:8px 24px 0;min-height:16px;font-size:12px;line-height:16px;color:var(--t3)}
+.ss-msg.err{color:var(--neg)}
+.ss-pin.er~.ss-msg{animation:ss-nudge .36s cubic-bezier(.36,.07,.19,.97)}
+.ss-rs{display:flex;align-items:center;justify-content:space-between;margin:4px 24px 0}
+.ss-tm{font-size:12px;line-height:16px;color:var(--t3)}
+.ss-rb{height:48px;padding:0;border:0;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--btn);cursor:pointer}
+.ss-rb:disabled{color:var(--ssDisT);cursor:default}
+.ss-gw{margin:16px 24px 0}
+.ss-gw .f-btn{width:100%}
+/* DLS button loading: three-dot pulse in place of the label */
+.ss-dots{display:inline-flex;gap:6px;vertical-align:middle}
+.ss-dots i{width:6px;height:6px;border-radius:50%;background:var(--btnT);animation:ss-dot 1s ease-in-out infinite}
+.ss-dots i:nth-child(2){animation-delay:.15s}
+.ss-dots i:nth-child(3){animation-delay:.3s}
+@keyframes ss-dot{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:none}}
+/* DLS Button · State=Loading keeps the Primary fill */
+.f-sotp .f-btn.p.ss-go:has(.ss-dots){background:var(--btn);color:var(--btnT)}
+
+/* desktop frame only: stand-in number pad (phones use their own keyboard) */
+.ss-kp{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 6px 28px;background:#d4d6dc;user-select:none;-webkit-user-select:none}
+.ph.scr.dk .ss-kp{background:#1d1e21}
+.mob .ss-kp{display:none}
+.ss-kp i{height:46px;border-radius:6px;background:#fff;box-shadow:0 1px 0 #0000004d;display:grid;place-items:center;font:400 22px/1 Rubik,sans-serif;font-style:normal;color:#000;cursor:pointer;transition:background-color .1s}
+.ph.scr.dk .ss-kp i{background:#47484c;color:#fff;box-shadow:none}
+.ss-kp i.dn{background:#b3b6bd}
+.ph.scr.dk .ss-kp i.dn{background:#6d6e72}
+.ss-kp i.no{visibility:hidden}
+.ss-kp i[data-k="⌫"]{background:transparent;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.ss-dots i,.ss-ftx.nudge,.ss-pin.er~.ss-msg{animation:none}}

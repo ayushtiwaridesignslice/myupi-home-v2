@@ -1,0 +1,129 @@
+/* ---------- Transactions list (Figma 78:52136) ---------- */
+.scr .f-tx{display:flex;gap:16px;align-items:center;width:100%;padding:16px 24px 16px 16px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:.02em}
+.scr .f-av{width:44px;height:44px;border-radius:22px;background:var(--sub);display:grid;place-items:center;flex:none}
+.scr .f-av img{width:16px;height:16px}
+.scr .f-av img.in{transform:rotate(180deg)}
+.scr .f-d{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.scr .f-d b{font-size:14px;line-height:20px;font-weight:400;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scr .f-sub{display:flex;gap:4px;align-items:center;font-size:12px;line-height:16px;color:var(--t2);white-space:nowrap}
+.scr .f-sub img{width:2px;height:2px}
+.scr .f-v{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:none;min-height:46px}
+.scr .f-v b{font-size:14px;line-height:20px;font-weight:400;color:var(--t1);white-space:nowrap}
+.scr .f-v b.pos{color:var(--pos)}
+.f-mk{position:relative;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 .375px #00000033;overflow:hidden;flex:none;display:block}
+.f-mk i{position:absolute;display:block}
+.f-mk i img{width:100%;height:100%}
+.scr .f-tx.failed .f-av{background:var(--negS)}
+.scr .f-tx.pending .f-av{background:var(--warnS)}
+.scr .f-tx.failed .f-v b,.scr .f-tx.pending .f-v b{color:var(--dis2)}
+.scr .f-v em{font-style:normal;font-size:12px;line-height:16px;color:var(--neg)}
+.scr .f-tx.pending .f-v em{color:var(--warn)}
+
+/* screen tokens (light; dark overrides below) */
+.ph.scr{--ov:#0000004d;--t4:#00000066;--dis2:#0000004d;--negS:#f9e4e5;--warnS:#fff0e0;--neg:#ce1d26;--warn:#ff8100;--olB:#00000033;--btn:#d30ad7;--btnT:#fff;--okC:#2bab3f;--sbg:var(--bg)}
+
+/* ---------- bottom sheets (Figma 78:52592 etc.) ---------- */
+.f-scrim{position:absolute;inset:0;z-index:5;background:var(--ov);opacity:0;transition:opacity .3s cubic-bezier(.32,.72,0,1)}
+.f-scrim.on{opacity:1}
+.f-sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:calc(100% - 64px);display:flex;flex-direction:column;background:var(--sbg);border-radius:16px 16px 0 0;padding-top:20px;
+  transform:translateY(100%);transition:transform .38s cubic-bezier(.32,.72,0,1);touch-action:none;letter-spacing:.02em;color:var(--t1)}
+.f-sheet.on{transform:none}
+.f-sheet.drag{transition:none}
+.f-sb{padding:16px 24px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:0}
+.f-stack{display:flex;flex-direction:column;gap:16px}
+.f-hero{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.f-st{width:48px;height:48px;display:block}
+.f-st.ok{border-radius:24px;background:var(--okC);padding:6px}
+.f-st.ok img{width:36px;height:36px}
+.f-txt{display:flex;flex-direction:column;gap:8px}
+.f-txt h2{font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
+.f-txt p{font-size:16px;line-height:24px;color:var(--t2)}
+.f-txt small{font-size:12px;line-height:16px;color:var(--t4)}
+.f-prs{display:flex;flex-direction:column;gap:8px}
+.f-pr{padding:8px 0;display:flex;flex-direction:column;gap:8px}
+.f-pr>span{font-size:12px;line-height:16px;color:var(--t3)}
+.f-pr>b{font-weight:400;font-size:14px;line-height:20px;color:var(--t1);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.f-app{width:20px;height:20px;border-radius:50%;flex:none}
+.f-bg{padding:16px 24px 0;flex:none}
+.f-btns{padding-bottom:16px;display:flex;gap:16px}
+.f-btn{flex:1 0 0;height:48px;padding:12px 24px;border-radius:100px;font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:opacity .12s}
+.f-btn:active{opacity:.7}
+.f-btn.o{background:transparent;border:1px solid var(--olB);color:var(--btn)}
+.f-btn.p{background:var(--btn);border:0;color:var(--btnT)}
+.f-home{flex:none;padding:8px 0;display:flex;justify-content:center}
+.f-home::before{content:"";width:128px;height:4px;border-radius:40px;background:var(--dis2)}
+/* on a real phone the system draws its own home indicator: keep the space, drop the fake bar */
+.mob .f-home{padding:0;height:calc(4px + env(safe-area-inset-bottom))}
+.mob .f-home::before{display:none}
+.f-sheet button:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.f-sheet,.f-scrim{transition-duration:.01s}}
+
+/* ---------- Autopay list (78:53446) + sheet (78:53494) ---------- */
+.scr .f-ap{display:flex;gap:12px;align-items:flex-start;width:100%;padding:16px 24px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:.02em}
+.scr .f-apl{flex:1;min-width:0;display:flex;gap:12px;align-items:center}
+.f-br{position:relative;width:40px;height:40px;border-radius:64px;border:1px solid var(--olS);overflow:hidden;flex:none;display:block;background:#fff}
+.f-br img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f-br img.apple{left:-1.45%;top:-1.74%}
+.f-br img.hotstar{width:146.62%;height:146.62%;left:-23.98%;top:1.81%;object-fit:fill}
+.f-br.big{width:48px;height:48px;border-width:1.2px;border-radius:76.8px}
+.scr .f-apd{display:flex;flex-direction:column;gap:4px;min-width:0}
+.scr .f-apd b{font-size:16px;line-height:24px;font-weight:400;color:var(--t1)}
+.scr .f-apd span{font-size:12px;line-height:16px;color:var(--t2);white-space:nowrap}
+.scr .f-apv{font-size:16px;line-height:24px;font-weight:400;color:var(--t1);text-align:right;flex:none}
+.f-amt{display:flex;gap:8px;align-items:center;color:var(--t2);white-space:nowrap;height:24px}
+.f-amt b{font:500 20px/24px Rubik,sans-serif}
+.f-amt i{font-style:normal;font-size:14px;line-height:20px;font-weight:500}
+.f-amt span{font-size:12px;line-height:16px}
+
+/* ---------- Filters sheet (78:55599) ---------- */
+.f-sheet:has(.fl){height:calc(100% - 42px);max-height:none;padding-top:20px;box-shadow:0 -4px 20px #0000001a}
+.fl{flex:1;min-height:0;display:flex;flex-direction:column}
+.fl-t{padding:12px 24px;font:500 20px/24px Rubik,sans-serif;color:var(--t1);flex:none}
+.fl-cols{flex:1;min-height:0;display:flex;margin-top:0}
+.fl-rail{width:116px;flex:none;background:var(--sub);overflow-y:auto;scrollbar-width:none}
+.fl-tab{position:relative;display:flex;align-items:center;width:100%;height:72px;padding:16px 24px;border:0;border-right:1px solid var(--line);background:var(--sub);font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3);text-align:left;cursor:pointer}
+.fl-tab span{width:68px}
+.fl-tab.on{background:var(--sbg);border-right:0;font-weight:500;color:var(--t1)}
+.fl-tab i{position:absolute;left:97px;top:33px;width:6px;height:6px;border-radius:100px;background:var(--redDot)}
+.fl-list{flex:1;min-width:0;padding-top:24px;overflow-y:auto;scrollbar-width:none}
+.fl-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:16px 24px;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+.fl-opt>span{flex:1;min-width:0}
+.fl-ck{width:24px;height:24px;flex:none;margin-left:16px}
+.f-l40,.fl-opt .f-l40{width:40px;height:40px;border-radius:50%;flex:none;display:block;position:relative;overflow:hidden}
+.f-l40.sl{background:#d30ad7}
+.f-l40.sl i{position:absolute;inset:37.5% 18.54% 40.41% 18.75%}
+.f-l40.sl img{width:100%;height:100%}
+.f-l40.ot{background:var(--card2);border:1px solid var(--line);display:grid;place-items:center}
+.f-l40.ot img{width:20px;height:20px}
+.fl-ft{flex:none;display:flex;gap:16px;padding:16px 24px 24px;background:var(--sbg)}
+.f-sheet:has(.fl) .f-home::before{width:127.33px;height:4.58px;border-radius:91.6px;background:var(--t1)}
+.scr .f-filter{position:relative}
+.scr .f-filter.on::after{content:"";position:absolute;top:11px;right:11px;width:6px;height:6px;border-radius:50%;background:var(--redDot)}
+.scr .f-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:64px 24px;text-align:center;letter-spacing:.02em}
+.scr .f-empty b{font:500 16px/24px Rubik,sans-serif;color:var(--t1)}
+.scr .f-empty span{font-size:14px;line-height:20px;color:var(--t3);margin-bottom:20px}
+.scr .f-empty .f-btn{flex:none;width:auto}
+.scr [hidden]{display:none!important}
+.ph.scr{--olS:#eef2f5;--redDot:#e73842;--card2:#fff}
+
+/* preview sheet: 3-way segment */
+.seg2.three{grid-template-columns:1fr 1fr 1fr}
+
+/* ---------- Dark tokens (Figma dark frames 78:53956… / 78:55901) ---------- */
+.ph.scr.dk{--ov:#ffffff4d;--t4:#ffffff66;--dis2:#ffffff4d;--negS:#250507;--warnS:#2e1700;--neg:#da535a;--warn:#ff9f3d;--olB:#ffffff1a;--btn:#d30ad7;--btnT:#fff;--okC:#2bab3f;--sbg:#090b0c;--olS:#23272b;--redDot:#e73842;--card2:#ffffff0d}
+
+/* Host colour on these screens' buttons + checkboxes (user choice 2026-12-26). Pastel dark-mode hosts get dark text for contrast. */
+.ph.scr,.ph.scr.dk{--btn:var(--cta)}
+.ph.scr.dk.h-navi,.ph.scr.dk.h-phonepe{--btnT:#090b0c}
+.fl-ck.on rect{fill:var(--btn)}
+.fl-ck.on path{fill:none;stroke:var(--btnT);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ph.scr.dk .fl-ck.on path{stroke:#000}
+
+/* fixes 2026-12-26 */
+/* side-by-side buttons: always equal halves (Figma flex 1 0 0); long labels use the side padding instead of widening one button */
+.f-btn{box-sizing:border-box} /* outline border inside the 48px, so outline and filled buttons match */
+.f-btns.two .f-btn{min-width:0;padding-left:8px;padding-right:8px}
+.f-btns.two .f-btn.p{border:1px solid transparent}
+/* installed full screen: these screens are pinned to the top of the screen, so nothing (page scroll, viewport settling) can push the bar up under the camera */
+.fs.mob .ph.scr{position:fixed;top:0;left:0}
+.mob.sub,.mob.sub body{overflow:hidden}

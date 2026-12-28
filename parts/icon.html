@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><base href="../"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>.my{display:flex;align-items:center;gap:1.8px}
+.my b{position:relative;top:-.9px;font:italic 700 18px/21.6px Roboto,sans-serif;letter-spacing:-.54px;color:var(--my);width:22.5px}
+.upi{position:relative;width:39.92px;height:20px}
+.upi>i{position:absolute;display:block}
+.upi>i img{width:100%;height:100%}
+.upi>i.f img{transform:scaleY(-1)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:512px;height:512px;overflow:hidden}
+body{background:BG;display:grid;place-items:center}img{display:block}.my{transform:scale(ZOOM)}.my b{color:#000000e6}</style></head>
+<body><span class="my"><b>My</b><span id="u"></span></span>
+<script>const UPI={"p": [["89.98% 95.37% 0.13% 0", "imgG30"], ["89.6% 90.15% 0.01% 4.53%", "imgG34"], ["89.98% 88.31% 0.39% 9.79%", "imgG38"], ["89.98% 84.62% 0.39% 11.64%", "imgG42"], ["89.98% 83.02% 0.39% 15.07%", "imgG38"], ["89.98% 79.33% 0.39% 16.92%", "imgG50"], ["89.98% 74.98% 0.39% 20.39%", "imgG54"], ["89.98% 69.15% 0.39% 27.19%", "imgG58"], ["89.6% 65.81% 0.39% 29.67%", "imgG62"], ["89.98% 61.22% 0.39% 34.85%", "imgG66"], ["89.57% 56.77% 0 37.69%", "imgG70"], ["89.98% 52.48% 0.39% 43.77%", "imgG74"], ["89.6% 47.44% 0.01% 47.24%", "imgG78"], ["89.98% 43.63% 0.39% 52.98%", "imgG82"], ["89.76% 40.61% 0.13% 55.76%", "imgG86"], ["89.98% 36.73% 0.39% 61.37%", "imgG90"], ["89.6% 31.47% 0.01% 63.21%", "imgG94"], ["89.98% 27.66% 0.39% 68.95%", "imgG98"], ["89.98% 24.48% 0.39% 71.77%", "imgG102"], ["89.98% 21.21% 0.39% 75.25%", "imgG106"], ["89.98% 17.35% 0.39% 78.9%", "imgG110"], ["89.6% 14.03% 0.39% 81.46%", "imgG114"], ["89.75% 8.86% 0.13% 86.58%", "imgG118"], ["89.98% 5.27% 0.39% 90.98%", "imgG122"], ["28.92% 15.6% 18.41% 71.94%", "imgG126"], ["29.08% 25.22% 18.18% 36.85%", "imgG130"], ["29.07% 59.39% 18.16% 2.64%", "imgG134"], ["29.01% 0 18.18% 86.13%", "imgG138"], ["29.01% 4.63% 18.18% 81.49%", "imgG142"]], "g": ["0 12.81% 82.42% 13.33%", "imgGroup"]};
+const HOSTS=[
+ {k:'slice',n:'slice'},{k:'paytm',n:'Paytm'},{k:'phonepe',n:'PhonePe'},{k:'navi',n:'Navi'},{k:'bhim',n:'BHIM'}];
+const A=(m,f)=>`assets/${m}/${f}.svg`;
+function upi(m){
+  const ins=s=>s.split(' ').map(v=>v==='0'?'0':v);
+  let o=UPI.p.map(([s,f])=>{const [t,r,b,l]=ins(s);return `<i class="f" style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,f)}" alt=""></i>`}).join('');
+  const [t,r,b,l]=ins(UPI.g[0]);
+  return `<span class="upi" role="img" aria-label="UPI">${o}<i style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,UPI.g[1])}" alt=""></i></span>`;
+}
+document.getElementById('u').outerHTML=upi('light');</script></body></html>

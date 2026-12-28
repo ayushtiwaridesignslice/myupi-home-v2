@@ -1,0 +1,105 @@
+/* ---------- app shell (playable build) ---------- */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--page,#fff);overscroll-behavior:none;transition:background-color .2s}
+body{font-family:Rubik,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+img{display:block;-webkit-user-drag:none}
+#stage{display:flex;flex-direction:column;align-items:center}
+.ph{zoom:var(--z,1)}
+.ph button,.ph .lock{transition:opacity .12s}
+.ph button:active,.ph .lock:active{opacity:.55}
+.ph .lock{position:relative;cursor:pointer;border-radius:8px}
+.ph .lock::after{content:"";position:absolute;inset:-12px -10px}
+.ph .lock:focus-visible{outline:2px solid var(--cta);outline-offset:4px}
+.ph .srch{cursor:text}
+
+/* phone: edge to edge, real status bar replaces the mock one */
+/* the phone's own status bar replaces the 44px mock one: pull the frame up and pad only by the real safe area */
+.mob #stage{padding-top:env(safe-area-inset-top);background:var(--stint)}
+.mob .ph{margin-top:-44px}
+.mob .ph{border-radius:0;box-shadow:none}
+.mob .sb .tm,.mob .sb .st{visibility:hidden}
+.foot{display:none}
+.mob .foot{display:block;width:100%;height:env(safe-area-inset-bottom);background:var(--pbg)}
+
+/* wide screens: framed preview */
+.cap{display:none}
+.desk #stage{padding:40px 16px 80px}
+.desk .cap{display:block;text-align:center;margin-bottom:24px;color:var(--capc)}
+.cap b{display:block;font-size:18px;line-height:24px;font-weight:500}
+.cap span{display:block;font-size:14px;line-height:20px;opacity:.65;margin-top:4px}
+
+/* ---------- switcher sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s cubic-bezier(.32,.72,0,1)}
+.sheet{--sbg:#fff;--s1:#000000e6;--s2:#000000b3;--s3:#00000080;--sl:#0000001a;--sseg:#0000000a;--ssel:#fff;
+  position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--sbg);color:var(--s1);
+  border-radius:24px 24px 0 0;padding:8px 24px calc(24px + env(safe-area-inset-bottom));letter-spacing:.02em;
+  transform:translateY(105%);transition:transform .38s cubic-bezier(.32,.72,0,1);touch-action:none;visibility:hidden}
+.sheet.dk{--sbg:#151718;--s1:#fff;--s2:#ffffffb3;--s3:#ffffff80;--sl:#ffffff1a;--sseg:#ffffff0d;--ssel:#ffffff24}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .sheet{transform:none;visibility:visible}
+.sheet.drag{transition:none}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--sl);margin:0 auto 20px}
+.sheet h2{font-size:18px;line-height:24px;font-weight:500}
+.sheet .sd{font-size:14px;line-height:20px;color:var(--s2);margin:4px 0 24px}
+.gl{font-size:12px;line-height:16px;color:var(--s3);margin-bottom:8px}
+.grp{margin-bottom:24px}
+.hosts{display:flex;flex-wrap:wrap;gap:8px}
+.hc{flex:1 1 28%;height:56px;border-radius:16px;border:1px solid var(--sl);background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s}
+.hc:active{transform:scale(.97)}
+.hc[aria-pressed=true]{border:2px solid var(--s1)}
+.hc .lock{pointer-events:none}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--sseg);border-radius:100px;padding:4px}
+.seg2 button{height:40px;border:0;background:none;border-radius:100px;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--s2);cursor:pointer;transition:background-color .2s,color .2s}
+.seg2 button[aria-pressed=true]{background:var(--ssel);color:var(--s1);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.done{width:100%;height:48px;border:0;border-radius:100px;background:var(--dbg);color:var(--dfg);font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;cursor:pointer;transition:opacity .12s}
+.done:active{opacity:.7}
+.sheet button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+
+/* one-time hint */
+.hint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:15;transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  background:rgba(18,20,22,.94);color:#fff;font-size:13px;line-height:18px;letter-spacing:.02em;padding:10px 16px;border-radius:100px;white-space:nowrap;
+  transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.hint.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim,.hint{transition-duration:.01s}}
+
+/* ---------- motion ported from v49: rotating spends legend (v31) + autopay stack-then-fan (v33/v34) ---------- */
+.bar .k.rot{display:block;position:relative;width:132px;height:16px;overflow:hidden}
+.k.rot>.ri{position:absolute;inset:0;display:flex;gap:6px;align-items:center;white-space:nowrap;opacity:0;transform:translateY(100%);
+  transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .4s cubic-bezier(.32,.72,0,1)}
+.k.rot>.ri.on{opacity:1;transform:none}
+.k.rot>.ri.off{opacity:0;transform:translateY(-100%)}
+.xc.ap{cursor:pointer}
+
+/* exact v49 deal33: stack below the card edge, rise, then fan to the tilted spot (per-tile --x/--y/--r, z-order 1-4) */
+@keyframes deal33{
+  0%  {transform:translate(var(--x),64px) rotate(0deg)}
+  42% {transform:translate(var(--x),var(--y)) rotate(0deg)}
+  100%{transform:translate(0,var(--y)) rotate(var(--r))}
+}
+.xc.ap .tile.dl{transform:translate(0,var(--y)) rotate(var(--r))}
+@media (prefers-reduced-motion:no-preference){
+  .xc.ap.go .tile.dl{animation:deal33 1s cubic-bezier(.32,.72,0,1) both}
+}
+
+/* only change vs the restored version: the fade layer is as tall as the fade, so dark mode (fade ends at 265px) is no longer cut off at 220px */
+.grad{height:max(220px,var(--g1))}
+
+/* gesture-bar area: a fixed strip in the theme's page colour (white / #090b0c). iOS samples fixed elements at the
+   screen edge to colour the home-indicator area, so this wins over the slice/Paytm tint and the hidden sheet. */
+.gbar{display:none}
+.mob .gbar{display:block;position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:var(--pbg);z-index:14;pointer-events:none}
+.sheet:not(.shown){display:none}
+
+/* slice tint matched to the other hosts (same OKLCH lightness + chroma as their average, slice hue kept) */
+.h-slice{--tl:#FAF3F8;--td:#130611}
+
+/* gesture-bar band: installed app fills the full screen height (iOS otherwise leaves a band it paints with the html colour) */
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{min-height:100vh}}
+
+/* installed full screen: no system status bar, so keep the mock's own bar (real time) instead of pulling the frame up */
+.fs.mob #stage{padding-top:0}
+.fs.mob .ph{margin-top:0}
+.fs.mob .sb .tm,.fs.mob .sb .st{visibility:visible}
+
+/* autopay deal waits (stacked out of sight) until the card is on screen, then plays once per Home landing */
+.xc.ap.arm:not(.go) .tile.dl{transform:translate(var(--x),64px) rotate(0deg)}

@@ -1,0 +1,22 @@
+/* ---------- Autopay + Transactions screens: same for every host, no top tint ---------- */
+/* the screen is a fixed-height viewport (scrolling inside) so bottom sheets sit on the visible bottom edge */
+.ph.scr{height:780px;display:flex;flex-direction:column;background:var(--bg)}
+.mob .ph.scr{height:calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / var(--z) + 44px)}
+.fs.mob .ph.scr{height:calc((100dvh - env(safe-area-inset-bottom)) / var(--z))}
+.scr .f-top{flex:none;background:var(--bg);position:relative;z-index:2}
+.scr .f-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:24px}
+.scr .f-body::-webkit-scrollbar{display:none}
+/* app bar: 8px top pad + 36px status, then 12px side pad, 8px vertical, 48px icon targets */
+.scr .f-ab{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:64px}
+.scr .f-ab button{width:48px;height:48px;padding:12px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.scr .f-ab img{width:24px;height:24px}
+.scr .f-hd{display:flex;flex-direction:column;gap:6px;padding:8px 24px 24px;letter-spacing:.02em}
+.scr .f-hd h1{font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
+.scr .f-hd p{font-size:14px;line-height:20px;color:var(--t3)}
+.scr .f-sh{padding:8px 24px;font-size:10px;line-height:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+
+/* push / pop between Home and these screens */
+@keyframes f-push{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes f-pop{from{transform:translateX(-28px);opacity:0}to{transform:none;opacity:1}}
+.ph.push{animation:f-push .32s cubic-bezier(.32,.72,0,1) both}
+.ph.pop{animation:f-pop .32s cubic-bezier(.32,.72,0,1) both}

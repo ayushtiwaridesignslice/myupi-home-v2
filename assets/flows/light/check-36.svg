@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Check">
+<g id="Icon">
+<use xlink:href="#stroke0_0_306" fill="white"/>
+<mask id="stroke1_0_306" maskUnits="userSpaceOnUse" x="3.5" y="8" width="29" height="20" fill="black">
+<rect fill="white" x="3.5" y="8" width="29" height="20"/>
+<use xlink:href="#stroke0_0_306"/>
+</mask>
+<path d="M31.0255 11.7113C31.6582 11.091 31.6582 10.0854 31.0255 9.46518C30.3929 8.84494 29.3671 8.84494 28.7345 9.46518L14.76 23.1657L7.26551 15.8181C6.63286 15.1979 5.60714 15.1979 4.97449 15.8181C4.34184 16.4384 4.34184 17.444 4.97449 18.0642L13.6145 26.5348C14.2471 27.1551 15.2729 27.1551 15.9055 26.5348L31.0255 11.7113Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="white" mask="url(#stroke1_0_306)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_306" d="M31.0255 9.46518C31.6582 10.0854 31.6582 11.091 31.0255 11.7113L15.9055 26.5348C15.2729 27.1551 14.2471 27.1551 13.6145 26.5348L4.97449 18.0642C4.34184 17.444 4.34184 16.4384 4.97449 15.8181C5.60714 15.1979 6.63286 15.1979 7.26551 15.8181L14.76 23.1657L28.7345 9.46518C29.3671 8.84494 30.3929 8.84494 31.0255 9.46518Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>
