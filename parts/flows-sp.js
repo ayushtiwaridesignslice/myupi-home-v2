@@ -93,7 +93,7 @@ function spUpdate(root,first){
   root.querySelector('.prev').disabled=mi===0; root.querySelector('.next').disabled=mi===SPMON.length-1;
   tweenNum(root.querySelector('.sp-tot'),tot);
   const cmp=root.querySelector('.sp-cmp');
-  if(prev){ const d=tot-spPrevSame(mi); cmp.innerHTML=`<span class="${d>0?'up':'dn'}">${inr(Math.abs(d))} ${d>0?'more':'less'} than the same period in ${prev.n}</span>`; } else cmp.innerHTML=`<span>First month on MyUPI</span>`;
+  if(prev){ const d=tot-spPrevSame(mi); cmp.innerHTML=`<span class="${d>0?'up':'dn'}">${inr(Math.abs(d))} ${d>0?'more':'less'} than ${spLive(mi)?'this time last month':prev.n}</span>`; } else cmp.innerHTML=`<span>First month on MyUPI</span>`;
   /* bars */
   root.querySelector('.sp-bars').classList.toggle('has',sel>=0);
   root.querySelectorAll('.sp-col').forEach((col,i)=>{

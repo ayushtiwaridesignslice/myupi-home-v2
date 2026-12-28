@@ -1,7 +1,7 @@
 /* ---------- playable app ---------- */
 const TINT={slice:['#FAF3F8','#130611'],paytm:['#F1F8FC','#00101A'],navi:['#F6F3F8','#0D0612'],phonepe:['#F6F2FA','#0D0618'],bhim:['#FCF5EE','#140A03']};
 const CTA={slice:['#D30AD7','#D30AD7'],paytm:['#00B9F1','#00B9F1'],navi:['#7A2E9E','#C08AD8'],phonepe:['#5F259F','#A77BE0'],bhim:['#F47920','#F47920']};
-const OK={h:HOSTS.map(x=>x.k),v:['v1','v2'],m:['light','dark'],s:['home','txn','autopay','spends','verify','safety','sotp']};
+const OK={h:HOSTS.map(x=>x.k),v:['v1','v2'],m:['light','dark'],s:['home','txn','autopay','spends','verify','safety','sotp','menu','cmp','cmpd','rc']};
 const CALM=matchMedia('(prefers-reduced-motion: reduce)');
 const KEY='myupi-home-state';
 const root=document.documentElement;
@@ -60,7 +60,8 @@ function render(){
   if(prev==='sotp'&&st.s!=='sotp') ssStop();
   if(st.s==='safety') ssMount(ph);
   if(st.s==='sotp') ssOtpMount(ph);
-  if(prev&&prev!==st.s&&!CALM.matches) ph.classList.add(st.s==='home'||(prev==='sotp'&&st.s==='safety')?'pop':'push');
+  if(['menu','cmp','cmpd','rc'].includes(st.s)) cmMount(ph);
+  if(prev&&prev!==st.s&&!CALM.matches) ph.classList.add(st.s==='menu'&&prev==='home'?'drawer':st.s==='home'||(prev==='sotp'&&st.s==='safety')?'pop':'push');
   tickTime();
   if(st.s==='home'){
     const lk=ph.querySelector('.lock');
@@ -183,4 +184,4 @@ function motion(){
   requestAnimationFrame(()=>requestAnimationFrame(check)); setTimeout(()=>apIO&&check(),150); /* timer too: rAF can be paused while the page is still coming up */
 }
 const _render=render; render=function(){ _render(); motion(); };
-motion(); flowsInit();
+motion(); flowsInit(); cmInit();

@@ -10,7 +10,7 @@
 .scr .f-v{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:none;min-height:46px}
 .scr .f-v b{font-size:14px;line-height:20px;font-weight:400;color:var(--t1);white-space:nowrap}
 .scr .f-v b.pos{color:var(--pos)}
-.f-mk{position:relative;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 .375px #00000033;overflow:hidden;flex:none;display:block}
+.f-mk{position:relative;width:20px;height:20px;border-radius:50%;background:#fff;overflow:hidden;flex:none;display:block}
 .f-mk i{position:absolute;display:block}
 .f-mk i img{width:100%;height:100%}
 .scr .f-tx.failed .f-av{background:var(--negS)}
@@ -61,11 +61,12 @@
 /* ---------- Autopay list (78:53446) + sheet (78:53494) ---------- */
 .scr .f-ap{display:flex;gap:12px;align-items:flex-start;width:100%;padding:16px 24px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:.02em}
 .scr .f-apl{flex:1;min-width:0;display:flex;gap:12px;align-items:center}
-.f-br{position:relative;width:40px;height:40px;border-radius:64px;border:1px solid var(--olS);overflow:hidden;flex:none;display:block;background:#fff}
+.f-br{position:relative;width:40px;height:40px;border-radius:64px;overflow:hidden;flex:none;display:block;background:none}
 .f-br img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f-br img.nf{left:-4%;top:-4%;width:108%;height:108%} /* crop the light ring baked into the exported PNG */
 .f-br img.apple{left:-1.45%;top:-1.74%}
 .f-br img.hotstar{width:146.62%;height:146.62%;left:-23.98%;top:1.81%;object-fit:fill}
-.f-br.big{width:48px;height:48px;border-width:1.2px;border-radius:76.8px}
+.f-br.big{width:48px;height:48px;border-radius:76.8px}
 .scr .f-apd{display:flex;flex-direction:column;gap:4px;min-width:0}
 .scr .f-apd b{font-size:16px;line-height:24px;font-weight:400;color:var(--t1)}
 .scr .f-apd span{font-size:12px;line-height:16px;color:var(--t2);white-space:nowrap}

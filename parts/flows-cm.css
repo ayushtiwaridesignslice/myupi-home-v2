@@ -1,0 +1,85 @@
+/* ---------- Side menu + My complaints (slice DLS 2.0): white page, outline cards on Card BG, no shadows ---------- */
+.ph.scr{--infS:#e6edf9;--inf:#2b6acf}
+.ph.scr.dk{--infS:#081325;--inf:#5e8edb}
+
+/* side menu */
+@keyframes f-drawer{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
+.ph.drawer{animation:f-drawer .32s cubic-bezier(.32,.72,0,1) both}
+.mn-x svg{width:24px;height:24px;color:var(--t1)}
+.mn-lock{padding:8px 24px 24px}
+.mn-lock .lock{cursor:pointer}
+.mn-card{margin:0 24px;padding:4px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.f-menu .f-sh{padding:32px 24px 8px}
+.mn-r{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:12px 20px;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+.mn-r:active{background:var(--sub)}
+.mn-r.st{cursor:default;font-size:14px;line-height:20px;min-height:48px}
+.mn-r.st:active{background:none}
+.mn-i{width:24px;height:24px;flex:none;color:var(--t2)}
+.mn-r.st .mn-i{width:20px;height:20px;color:var(--t3)}
+.mn-i svg,.mn-ch svg{width:100%;height:100%;display:block}
+.mn-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-ch{width:20px;height:20px;flex:none;color:var(--t3)}
+
+/* DLS Tag · Subtle (4/8 pad, pill, Metadata 10/12 uppercase) */
+.cm-tag{flex:none;align-self:flex-start;padding:4px 8px;border-radius:100px;font:400 10px/12px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.cm-tag.wr{background:var(--warnS);color:var(--warn)}
+.cm-tag.inf{background:var(--infS);color:var(--inf)}
+.cm-tag.ok{background:var(--sGr);color:var(--iGr)}
+
+/* DLS Tabs (pill): 8/24 container, 32 high, 8/16 pad, selected = Background/Secondary + primary text, unselected = tertiary */
+.cm-tabs{display:flex;gap:8px;padding:0 24px 16px}
+.cm-tabs button{height:32px;padding:6px 16px;border:0;border-radius:100px;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.cm-tabs button[aria-selected="true"]{background:var(--sub);color:var(--t1)}
+.cm-tabs button:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+
+/* complaint cards */
+.cm-list{display:flex;flex-direction:column;gap:12px;padding:0 24px}
+.cm-list.in{animation:ss-in .24s cubic-bezier(.32,.72,0,1) both}
+.cm-card{display:flex;flex-direction:column;gap:12px;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:inherit;letter-spacing:.02em;color:inherit;text-align:left;cursor:pointer}
+.cm-card:active{background:var(--sub)}
+.cm-top{display:flex;align-items:center;gap:12px}
+.cm-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--sub);color:var(--t2)}
+.cm-av svg{width:20px;height:20px}
+.cm-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cm-nm b{font:400 16px/24px Rubik,sans-serif;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-nm span{font-size:12px;line-height:16px;color:var(--t3)}
+.cm-ln{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:16px;color:var(--t3)}
+.cm-ln b{font:500 14px/20px Rubik,sans-serif;color:var(--t1)}
+.cm-rs{font-size:12px;line-height:16px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:48px 0;text-align:center;letter-spacing:.02em}
+.cm-empty b{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
+.cm-empty span{font-size:14px;line-height:20px;color:var(--t3)}
+.cm-ft{flex:none;padding:16px 24px;background:var(--bg);display:flex}
+
+/* complaint detail */
+.cmd-hd{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:8px 24px 24px;letter-spacing:.02em}
+.cmd-hd h1{font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
+.cmd-hd p{margin-top:-4px;font-size:14px;line-height:20px;color:var(--t3)}
+.cm-box{margin:0 24px;padding:8px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.cm-box+.cm-box{margin-top:12px}
+.cm-box .f-prs{gap:0}
+.cm-box .f-pr>b{white-space:normal}
+.cm-sth{padding-top:32px!important}
+.cm-tl{list-style:none;margin:0;padding:8px 24px 0}
+.cm-s{position:relative;display:flex;gap:16px;padding-bottom:24px;letter-spacing:.02em}
+.cm-s:last-child{padding-bottom:0}
+.cm-s:not(:last-child)::before{content:"";position:absolute;left:11px;top:28px;bottom:4px;width:2px;border-radius:1px;background:var(--line)}
+.cm-s.done:not(:last-child)::before{background:var(--pos)}
+.cm-dot{position:relative;width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--sub)}
+.cm-s.done .cm-dot{background:var(--pos);color:#fff}
+.cm-s.done .cm-dot svg{width:20px;height:20px}
+.cm-s.cur .cm-dot{background:var(--warnS)}
+.cm-s.cur .cm-dot i{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.cm-s>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:2px}
+.cm-s b{font:400 16px/20px Rubik,sans-serif;color:var(--t1)}
+.cm-s.next b{color:var(--t3)}
+.cm-s>div>span{font-size:12px;line-height:16px;color:var(--t3)}
+.cm-note{display:flex;gap:8px;margin-top:8px;padding:12px;border-radius:12px;background:var(--sub);font-size:12px;line-height:16px;color:var(--t2)}
+.cm-note>span:first-child{width:16px;height:16px;flex:none;color:var(--t3)}
+.cm-note svg{width:100%;height:100%;display:block}
+
+/* raise a complaint: reason sheet */
+.cm-sq{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;letter-spacing:.02em}
+.cm-sq p{font-size:14px;line-height:20px;color:var(--t3)}
+.f-sheet .f-btn.p.cm-go:has(.ss-dots){background:var(--btn);color:var(--btnT)}
+@media (prefers-reduced-motion:reduce){.ph.drawer,.cm-list.in{animation:none}}

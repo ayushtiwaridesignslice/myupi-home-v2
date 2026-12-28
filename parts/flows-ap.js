@@ -1,7 +1,7 @@
 /* ---------- Autopay (Figma 78:53446 / 78:53494) ---------- */
 /* Netflix is Figma's sheet verbatim; the other mandates follow its pattern using their list subtitles (bank · app) */
 const AUTOPAY=[
-  {sec:'Entertainment',n:'Netflix',img:'brand-netflix.png',bank:'slice',app:'Cred',v:'₹980',till:'12-08-2034',freq:'Custom',ex:'22 times'},
+  {sec:'Entertainment',n:'Netflix',img:'brand-netflix.png',fit:'nf',bank:'slice',app:'Cred',v:'₹980',till:'12-08-2034',freq:'Custom',ex:'22 times'},
   {sec:'Entertainment',n:'Apple',img:'brand-apple.jpg',fit:'apple',bank:'SBI',app:'Phonepe',v:'₹499',till:'03-05-2031',freq:'Monthly',ex:'14 times'},
   {sec:'Entertainment',n:'Spotify',img:'brand-spotify.png',bank:'SBI',app:'Cred',v:'₹359',till:'19-01-2030',freq:'Monthly',ex:'31 times'},
   {sec:'Entertainment',n:'Hotstar',img:'brand-hotstar.jpg',fit:'hotstar',bank:'HDFC',app:'Phonepe',v:'₹599',till:'27-09-2029',freq:'Yearly',ex:'2 times'},
@@ -76,6 +76,7 @@ function sheetAction(b){
   const a=b.dataset.act;
   if(vpSheetAction(a)) return;
   if(ssSheetAction(b)) return;
+  if(cmSheetAction(b)) return;
   if(a==='fclear'){ fDraft={}; redrawFilter(); return; }
   if(a==='fapply'){ FSEL=JSON.parse(JSON.stringify(fDraft)); applyFilters(); }
   closeFlowSheet();

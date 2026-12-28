@@ -1,6 +1,6 @@
 /* ---------- Safety switch (Figma 127:7013) — DLS 2.0 type: H2 24/32 · H3 20/24 · H4 16/20 · Body 16/24 · Body Small 14/20 · Caption 12/16 · Metadata 10/12 ---------- */
 .f-safety .f-body,.f-sotp .f-body{padding-bottom:32px}
-.scr .f-mk.l40{width:40px;height:40px;box-shadow:inset 0 0 0 1px var(--line)}
+.scr .f-mk.l40{width:40px;height:40px}
 
 /* know-this card: outline card like Spends' How you paid (1px line, 16 radius, 24 inset) */
 .ss-know{margin:0 24px;padding:24px 24px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card)}

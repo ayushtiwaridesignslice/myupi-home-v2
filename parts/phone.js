@@ -45,7 +45,7 @@ const txRow=(t,m)=>`<button class="tx"><span class="av"><img ${t[4]?`class="in" 
   <span class="d"><b>${t[0]}</b><span class="sub">${t[1]}<img src="${A(m,'imgDot')}" alt="">${t[2]}</span></span>
   <span class="v"><b${t[4]?' class="pos"':''}>${t[3]}</b>${app(t[5],m)}</span></button>`;
 /* UPI Safety (Figma 131:7698): the quick actions moved here as DLS List item/Standard rows */
-const SAFE=[['verify','Verify payee','gr','vf'],['upi-number','UPI number','va',''],['complaint','Raise a complaint','or',''],['switch','Safety switch','bl','ss']];
+const SAFE=[['verify','Verify payee','gr','vf'],['upi-number','UPI number','va',''],['complaint','Raise a complaint','or','rc'],['switch','Safety switch','bl','ss']];
 const safety=m=>`<div class="man"><div class="shd">UPI Safety</div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
 
 function phone(h,m,v){

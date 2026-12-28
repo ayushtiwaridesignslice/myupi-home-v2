@@ -1,0 +1,149 @@
+/* ---------- Side menu + My complaints + Raise a complaint (NPCI's flow redrawn in slice DLS 2.0) ----------
+   Home ☰ → menu (white page, outline cards on Card BG, no shadows) → My complaints (DLS pill tabs: All / Under review / Resolved)
+   → complaint detail (details card, your complaint, status timeline). Raise a complaint: pick a payment → reason sheet (DLS radio)
+   → raised. Entry points: menu, My complaints footer, Home's UPI Safety row, a payment's "Raise a complaint" button.
+   icons: DLS 2.0 Buildings/House, Documents/File filled, Messaging/Message, Profile/Profile, General/Star, Status/Info (fill = currentColor) */
+const CMI={
+ home:'<path d="M18.4084 12.2469C17.5841 12.2469 16.9187 12.9016 16.9187 13.7128V17.1821C16.9187 18.218 16.0547 19.0682 15.0021 19.0682H8.84487C7.79219 19.0682 6.9282 18.218 6.9282 17.1821V13.7128C6.9282 12.9016 6.26282 12.2469 5.43856 12.2469C4.61429 12.2469 3.94891 12.9016 3.94891 13.7128V17.1821C3.94891 19.8403 6.14365 22.0001 8.84487 22.0001H15.0021C17.7033 22.0001 19.898 19.8403 19.898 17.1821V13.7128C19.898 12.9016 19.2326 12.2469 18.4084 12.2469Z"/><path d="M21.4273 8.16176L14.6147 2.92356C13.0059 1.68242 10.7615 1.69219 9.16259 2.95288L2.55851 8.17153C1.91299 8.67971 1.81369 9.59835 2.33009 10.2336C2.8465 10.8688 3.78001 10.9665 4.42552 10.4584L11.0395 5.2397C11.5559 4.83902 12.271 4.82925 12.7874 5.22993L19.6 10.4681C19.8681 10.6734 20.1959 10.7809 20.5137 10.7809C20.9606 10.7809 21.3975 10.5854 21.6855 10.214C22.192 9.57881 22.0728 8.65039 21.4273 8.15198V8.16176Z"/><path d="M12.2512 12.1393H11.7448C10.9933 12.1393 10.3842 12.7387 10.3842 13.4782V15.98C10.3842 16.7194 10.9933 17.3188 11.7448 17.3188H12.2512C13.0026 17.3188 13.6118 16.7194 13.6118 15.98V13.4782C13.6118 12.7387 13.0026 12.1393 12.2512 12.1393Z"/>',
+ file:'<path d="M19.1231 6.68293L15.4744 2.90732C14.9087 2.32195 14.1544 2 13.353 2H9.89274C6.63994 2 3.99999 4.73171 3.99999 8.09756V15.9024C3.99999 19.2683 6.63994 22 9.89274 22H14.1072C17.36 22 20 19.2683 20 15.9024V8.87805C20 8.04878 19.6889 7.26829 19.1231 6.68293ZM17.6429 15.9024C17.6429 17.922 16.0589 19.561 14.1072 19.561H9.89274C7.94106 19.561 6.35709 17.922 6.35709 15.9024V8.09756C6.35709 6.07805 7.94106 4.43902 9.89274 4.43902H13.353C13.353 4.43902 13.4284 4.45854 13.4661 4.45854V7.20976C13.4661 8.04878 14.1167 8.72195 14.9275 8.72195H17.6146C17.624 8.77073 17.6429 8.81951 17.6429 8.87805V15.9024Z"/><path d="M14.2155 10.9858H9.76513C9.09319 10.9858 8.54784 11.5481 8.54784 12.2409C8.54784 12.9336 9.09319 13.4959 9.76513 13.4959H14.2155C14.8875 13.4959 15.4328 12.9336 15.4328 12.2409C15.4328 11.5481 14.8875 10.9858 14.2155 10.9858Z"/><path d="M12.0926 14.6606H9.76513C9.09319 14.6606 8.54784 15.2229 8.54784 15.9157C8.54784 16.6084 9.09319 17.1707 9.76513 17.1707H12.0926C12.7645 17.1707 13.3099 16.6084 13.3099 15.9157C13.3099 15.2229 12.7645 14.6606 12.0926 14.6606Z"/>',
+ msg:'<path fill-rule="evenodd" d="M15 5.5H9C7.067 5.5 5.5 7.067 5.5 9V17.2404L6.91961 16.6449C7.96072 16.2082 9.07839 15.9833 10.2074 15.9833H15C16.933 15.9833 18.5 14.4163 18.5 12.4833V9C18.5 7.067 16.933 5.5 15 5.5ZM7.8866 18.9503C8.6215 18.6421 9.41045 18.4833 10.2074 18.4833H15C18.3137 18.4833 21 15.797 21 12.4833V9C21 5.68629 18.3137 3 15 3H9C5.68629 3 3 5.68629 3 9V21L7.8866 18.9503Z"/>',
+ profile:'<path fill-rule="evenodd" d="M14.85 7.27C14.85 5.62 13.49 4.28 11.82 4.28C10.15 4.28 8.79 5.62 8.79 7.27C8.79 8.92 10.15 10.26 11.82 10.26C13.49 10.26 14.85 8.92 14.85 7.27ZM6.48 7.27C6.48 4.36 8.87 2 11.82 2C14.77 2 17.16 4.36 17.16 7.27C17.16 10.18 14.77 12.54 11.82 12.54C8.87 12.54 6.48 10.17 6.48 7.27ZM12 13.55C9.58 13.55 7.38 14.37 5.75 15.63C4.15 16.88 3 18.67 3 20.65C3 21.4 3.61 22 4.37 22C5.13 22 5.74 21.4 5.74 20.65C5.74 19.73 6.3 18.65 7.45 17.75C8.59 16.86 10.2 16.25 12 16.25C13.8 16.25 15.41 16.86 16.55 17.75C17.71 18.65 18.26 19.73 18.26 20.65C18.26 21.4 18.87 22 19.63 22C20.39 22 21 21.4 21 20.65C21 18.67 19.85 16.88 18.25 15.63C16.63 14.37 14.42 13.55 12 13.55Z"/>',
+ star:'<path d="M11.7214 2.0836C11.6375 2.13824 11.5698 2.21639 11.5259 2.30924L9.21715 7.21589C9.06487 7.53916 8.83996 7.81878 8.56179 8.03068C8.28362 8.24259 7.96052 8.38042 7.62029 8.43233L2.45576 9.22407C2.35747 9.23864 2.26506 9.28187 2.18906 9.34884C2.11306 9.4158 2.05652 9.50381 2.02588 9.60283C1.99524 9.70185 1.99173 9.80791 2.01576 9.90891C2.03979 10.0099 2.09039 10.1018 2.16179 10.1741L5.89745 13.9881C6.14403 14.2399 6.3285 14.5509 6.43494 14.8942C6.54137 15.2375 6.56658 15.6027 6.50839 15.9585L5.62747 21.3476C5.61033 21.45 5.62095 21.5555 5.65813 21.6519C5.6953 21.7483 5.75753 21.8319 5.83775 21.8931C5.91796 21.9543 6.01294 21.9906 6.11188 21.998C6.21082 22.0054 6.30974 21.9835 6.3974 21.9348L11.014 19.3887C11.3182 19.2211 11.6567 19.1336 12.0004 19.1336C12.344 19.1336 12.6826 19.2211 12.9868 19.3887L17.6044 21.9348C17.6921 21.9838 17.7911 22.0059 17.8902 21.9987C17.9893 21.9914 18.0845 21.9551 18.1649 21.8939C18.2453 21.8327 18.3076 21.749 18.3448 21.6524C18.382 21.5558 18.3926 21.4502 18.3753 21.3476L17.4934 15.9575C17.4355 15.6019 17.4608 15.2368 17.5672 14.8937C17.6737 14.5507 17.858 14.2399 18.1043 13.9881L21.84 10.1731C21.9108 10.1007 21.9609 10.0089 21.9846 9.90825C22.0083 9.80754 22.0046 9.7019 21.974 9.60327C21.9434 9.50463 21.8871 9.41694 21.8115 9.35011C21.7359 9.28329 21.6439 9.23999 21.546 9.22511L16.3805 8.43233C16.0407 8.38002 15.718 8.242 15.4402 8.03012C15.1624 7.81825 14.9378 7.53884 14.7856 7.21589L12.4759 2.30924C12.432 2.21639 12.3643 2.13824 12.2804 2.0836C12.1965 2.02896 12.0997 2 12.0009 2C11.9021 2 11.8053 2.02896 11.7214 2.0836Z"/>',
+};
+const cmIcon=k=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${CMI[k]||SSI[k]}</svg>`;
+
+/* ---------- data ---------- */
+const CMR=['I paid but the money didn’t reach the receiver','I didn’t receive the goods or services I paid for','I paid twice or used another payment method by mistake','Money was debited but the payment failed','I didn’t make this payment'];
+const CMSTEP=['Complaint raised','Your bank’s review','Receiver’s bank review','Resolution'];
+/* st: raised (with your bank) · review (with the receiver's bank) · done; at = time each finished step was reached */
+let CMPS=[
+  {tx:0,id:'UPI26122481878',reason:2,st:'review',at:['24 Dec 2026, 3:21 PM','24 Dec 2026, 5:12 PM'],note:'Your bank has passed it to the receiver’s bank to check.'},
+  {tx:3,id:'UPI26121281102',reason:1,st:'done',at:['13 Dec 2026, 10:04 AM','13 Dec 2026, 4:40 PM','15 Dec 2026, 11:15 AM','16 Dec 2026, 9:30 AM'],note:'₹734 refunded to SBI on 16 Dec 2026.'},
+];
+const CM={tab:'all',cur:0,pick:null,reason:null,pre:null,lastTx:null};
+const CMTABS=[['all','All'],['open','Under review'],['done','Resolved']];
+const cmTag=c=>c.st==='done'?'<span class="cm-tag ok">Resolved</span>':c.st==='review'?'<span class="cm-tag inf">In review</span>':'<span class="cm-tag wr">Raised</span>';
+const cmDay=s=>s.split(',')[0];
+const cmWhen=s=>s.replace(/ ([A-Z]{3}) /,(m,x)=>' '+x[0]+x.slice(1).toLowerCase()+' ');
+function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${h<12?'AM':'PM'}`; }
+
+/* ---------- side menu ---------- */
+const mnRow=(k,ic,label,go)=>`<button class="mn-r" data-mn="${k}"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span>${go?`<span class="mn-ch">${ssIcon('chev')}</span>`:''}</button>`;
+const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span></div>`;
+function menuScreen(m){
+  return `<div class="f-top"><div class="sb"><span class="tm">9:41</span><img class="st" src="${A(m,'imgStatusPro')}" alt=""></div>
+   <div class="f-ab"><button class="f-back mn-x" aria-label="Close menu">${ssIcon('cross')}</button></div></div>
+  <div class="f-body mn">
+   <div class="mn-lock"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div></div>
+   <div class="mn-card">${mnRow('home','home','Home',1)}${mnRow('cmp','file','My complaints',1)}</div>
+   <div class="f-sh">Recent chats</div>
+   <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
+   <div class="f-sh">More</div>
+   <div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div>
+  </div>`;
+}
+
+/* ---------- My complaints ---------- */
+function cmCard(c,i){
+  const t=TXN[c.tx];
+  return `<button class="cm-card" data-cm="${i}">
+   <span class="cm-top"><span class="cm-av">${cmIcon('file')}</span><span class="cm-nm"><b>${t.n}</b><span>#${c.id}</span></span>${cmTag(c)}</span>
+   <span class="cm-ln"><b>${t.v}</b><span>Raised ${cmDay(c.at[0])}</span></span>
+   <span class="cm-rs">${CMR[c.reason]}</span></button>`;
+}
+function cmList(){
+  const rows=CMPS.map((c,i)=>({c,i})).filter(({c})=>CM.tab==='all'||(CM.tab==='done')===(c.st==='done'));
+  return rows.length?rows.map(({c,i})=>cmCard(c,i)).join(''):`<div class="cm-empty"><b>Nothing here yet</b><span>${CM.tab==='done'?'Resolved complaints show up here':'Complaints being looked into show up here'}</span></div>`;
+}
+function complaintsScreen(m){
+  return `${fTop(m)}<div class="f-body">${fHead('My complaints','Complaints you raised on UPI payments, across all apps')}
+   <div class="cm-tabs" role="tablist" aria-label="Filter complaints">${CMTABS.map(([k,l])=>`<button role="tab" aria-selected="${CM.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+   <div class="cm-list">${cmList()}</div></div>
+   <div class="cm-ft"><button class="f-btn p" data-cmgo="rc">Raise a complaint</button></div>`;
+}
+
+/* ---------- complaint detail ---------- */
+function cmSteps(c){
+  const done=c.st==='done'?4:c.st==='review'?2:1; /* finished steps; the next one is in progress */
+  return CMSTEP.map((s,i)=>{ const k=i<done?'done':i===done?'cur':'next';
+    const note=(k==='cur'||(c.st==='done'&&i===3))?`<p class="cm-note"><span>${cmIcon('info')}</span><span>${c.st==='raised'?'We’ve shared your complaint with your bank to review.':c.note}</span></p>`:'';
+    return `<li class="cm-s ${k}"><span class="cm-dot">${k==='done'?ssIcon('tick'):k==='cur'?'<i></i>':''}</span>
+     <div><b>${s}</b>${c.at[i]?`<span>${c.at[i]}</span>`:k==='cur'?'<span>In progress</span>':''}${note}</div></li>`; }).join('');
+}
+function complaintScreen(m){
+  const c=CMPS[CM.cur]||CMPS[0], t=TXN[c.tx], d=TXD[c.tx];
+  return `${fTop(m)}<div class="f-body">
+   <div class="cmd-hd">${cmTag(c)}<h1>${t.n}</h1><p>Complaint #${c.id}</p></div>
+   <div class="cm-box"><div class="f-prs">${pair('Amount',t.v)}${pair('Paid on',cmWhen(d.when))}${pair('Debited from',d.acct[1],mark(d.acct[0],m))}${pair('UPI app',t.a,appMark(t.a,m))}${pair('Transaction ID',d.id)}</div></div>
+   <div class="cm-box"><div class="f-prs">${pair('Reason',CMR[c.reason])}${pair('Raised on',c.at[0])}</div></div>
+   <div class="f-sh cm-sth">Status</div>
+   <ol class="cm-tl">${cmSteps(c)}</ol></div>`;
+}
+
+/* ---------- raise a complaint ---------- */
+function raiseScreen(m){
+  let mon='', rows='';
+  txnRows().forEach((t,i)=>{ if(t.dir!=='out') return; if(t.mon!==mon){mon=t.mon; rows+=`<div class="f-sh">${mon}</div>`;}
+    rows+=txRowF(t,i,m).replace('data-tx=','data-rc='); });
+  return `${fTop(m)}<div class="f-body">${fHead('Raise a complaint','Pick the payment you need help with')}${rows}</div>`;
+}
+function cmReasonSheet(ti){
+  const t=TXN[ti];
+  return `<div class="f-sb ss-sc"><div class="cm-sq"><h2 class="ss-st">What went wrong?</h2><p>${t.v} to ${t.n} · ${t.d}</p></div>
+    <div class="ss-ros" role="radiogroup" aria-label="What went wrong?">${CMR.map((r,i)=>`<button class="ss-ro" role="radio" aria-checked="${CM.reason===i}" data-act="cmr" data-i="${i}"><span>${r}</span>${ssRadio(CM.reason===i)}</button>`).join('')}</div></div>
+   <div class="f-bg"><div class="f-btns"><button class="f-btn p cm-go" data-act="cmgo"${CM.reason===null?' aria-disabled="true"':''}>Raise complaint</button></div></div>`;
+}
+function cmDoneSheet(c,m){
+  return `<div class="f-sb"><div class="f-hero"><span class="f-st ok"><img src="${FA(m,'check-36.svg')}" alt=""></span>
+    <div class="f-txt"><h2>Complaint raised</h2><p>We’ve shared it with your bank. You can track it in My complaints.</p><small>Complaint #${c.id}</small></div></div></div>
+   <div class="f-bg"><div class="f-btns two"><button class="f-btn o" data-act="cmlist">Close</button><button class="f-btn p" data-act="cmview">View complaint</button></div></div>`;
+}
+function cmOpenReason(ti){
+  const have=CMPS.findIndex(c=>c.tx===ti);
+  if(have>=0){ CM.cur=have; return go('cmpd'); } /* already raised: show where it stands */
+  CM.pick=ti; CM.reason=null; openFlowSheet(cmReasonSheet(ti));
+}
+/* swap the current screen without adding a step to the back stack */
+function goReplace(s){ st={...st,s}; history.replaceState(history.state,'',hashFor(st)); render(); }
+/* the sheet owns a history entry: leave it first, then move */
+function afterSheet(fn){ addEventListener('popstate',()=>setTimeout(fn,0),{once:true}); closeFlowSheet(); }
+
+function cmSheetAction(b){
+  const a=b.dataset.act, sh=b.closest('.f-sheet');
+  if(a==='cmr'){ CM.reason=+b.dataset.i;
+    sh.querySelectorAll('.ss-ro').forEach((r,i)=>{ r.setAttribute('aria-checked',i===CM.reason); r.querySelector('.ss-rd').outerHTML=ssRadio(i===CM.reason); });
+    sh.querySelector('.cm-go').removeAttribute('aria-disabled'); return true; }
+  if(a==='cmgo'){ if(b.getAttribute('aria-disabled')||b.dataset.busy) return true;
+    b.dataset.busy=1; b.innerHTML='<span class="ss-dots" aria-label="Raising complaint"><i></i><i></i><i></i></span>';
+    setTimeout(()=>{ const now=cmNow(), c={tx:CM.pick,id:'UPI261228'+String(4810000+CMPS.length*7919).slice(-5),reason:CM.reason,st:'raised',at:[now]};
+      CMPS.unshift(c); CM.cur=0; if(!fsheet) return;
+      fsheet.sh.innerHTML=cmDoneSheet(c,st.m)+'<div class="f-home"></div>'; fsheet.sh.classList.add('ss-sw'); },CALM.matches?200:1000);
+    return true; }
+  if(a==='cmview'){ afterSheet(()=>goReplace('cmpd')); return true; }
+  if(a==='cmlist'){ CM.tab='all'; afterSheet(()=>goReplace('cmp')); return true; }
+  if(a==='complaint'&&CM.lastTx!==null){ const ti=CM.lastTx; afterSheet(()=>{ CM.pre=ti; go('rc'); }); return true; }
+  return false;
+}
+
+function cmMount(ph){
+  if(st.s==='rc'&&CM.pre!==null){ const ti=CM.pre; CM.pre=null; setTimeout(()=>{ if(st.s==='rc') cmOpenReason(ti); },CALM.matches?0:260); }
+  ph.addEventListener('click',e=>{
+    const t=e.target;
+    const mn=t.closest('[data-mn]'); if(mn){ if(mn.dataset.mn==='home') return back(); return go(mn.dataset.mn); }
+    const tab=t.closest('.cm-tabs [data-tab]'); if(tab){ CM.tab=tab.dataset.tab;
+      ph.querySelectorAll('.cm-tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===tab));
+      const L=ph.querySelector('.cm-list'); L.innerHTML=cmList(); L.classList.remove('in'); void L.offsetWidth; L.classList.add('in'); return; }
+    const card=t.closest('[data-cm]'); if(card){ CM.cur=+card.dataset.cm; return go('cmpd'); }
+    if(t.closest('[data-cmgo="rc"]')) return go('rc');
+    const r=t.closest('[data-rc]'); if(r) return cmOpenReason(+r.dataset.rc);
+  });
+}
+/* entry points outside these screens: Home ☰ and UPI Safety row; remember which payment's sheet is open */
+function cmInit(){
+  stage.addEventListener('click',e=>{
+    const row=e.target.closest('.scr [data-tx]'); if(row) CM.lastTx=+row.dataset.tx;
+    if(st.s!=='home') return;
+    const to=e.target.closest('.ph .ab .ib[aria-label="Menu"]')?'menu':e.target.closest('.ph .mr.rc')?'rc':null;
+    if(to){ e.stopPropagation(); go(to); }
+  },true);
+}
