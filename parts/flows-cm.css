@@ -72,7 +72,7 @@
 /* Figma 165:4446 / 193:24064: heading left, tag right (as on the list), gap 8 to the complaint ID */
 .cmd-tr{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
 .cmd-hd h1{min-width:0;font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
-.cmd-hd .cm-tag{align-self:center;font-weight:500}
+.cmd-hd .cm-tag{align-self:center}
 .cmd-hd p{font-size:14px;line-height:20px;color:var(--t3)}
 .cm-box{margin:0 24px;padding:8px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .cm-box+.cm-box{margin-top:12px}
