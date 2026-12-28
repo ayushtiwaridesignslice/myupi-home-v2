@@ -1,9 +1,10 @@
 /* ---------- Side menu + My complaints + Raise a complaint (NPCI's flow redrawn in slice DLS 2.0) ----------
    Home ☰ → menu (white page, outline cards on Card BG, no shadows) → My complaints (DLS pill tabs: All / Under review / Resolved)
    → complaint detail (details card, your complaint, status timeline). Raise a complaint: pick a payment → reason sheet (DLS radio)
-   → raised. Entry points: menu, My complaints footer, Home's UPI Safety row, a payment's "Raise a complaint" button.
-   icons: DLS 2.0 Buildings/House, Documents/File filled, Messaging/Message, Profile/Profile, General/Star, Status/Info, Status/Add (fill = currentColor) */
+   → raised. Entry points: menu, My complaints app bar, Home's UPI Safety row, a payment's "Raise a complaint" button.
+   icons: DLS 2.0 Buildings/House, Documents/File filled, Messaging/Message, Profile/Profile, General/Star, Status/Info, Status/Add, Documents/Edit (fill = currentColor) */
 const CMI={
+ edit:'<path d="M20.5422 3.45828C21.0331 3.94638 21.1333 4.63371 20.7626 5.00228L13.4592 12.2939L11.195 13.2203C10.9446 13.3199 10.664 13.051 10.7642 12.792L11.6859 10.5407L18.9893 3.2491C19.36 2.88053 20.0613 2.97018 20.5522 3.45828H20.5422Z"/><path fill-rule="evenodd" d="M8.30963 5.49032C6.76715 5.49032 5.50448 6.74579 5.50448 8.27947V15.7205C5.50448 17.2542 6.76715 18.5097 8.30963 18.5097H15.6901C17.2326 18.5097 18.4953 17.2542 18.4953 15.7205V10.2717C18.4953 9.58404 19.056 9.02656 19.7476 9.02656C20.4392 9.02656 20.9999 9.58404 20.9999 10.2717V15.7205C20.9999 18.6296 18.6159 21 15.6901 21H8.30963C5.3839 21 2.99988 18.6296 2.99988 15.7205V8.27947C2.99988 5.37043 5.3839 3 8.30963 3H14.3106C15.0023 3 15.5629 3.55748 15.5629 4.24516C15.5629 4.93284 15.0023 5.49032 14.3106 5.49032H8.30963Z"/>',
  add:'<path d="M14.6939 3H9.30605C5.82511 3 3 5.82511 3 9.30605V14.6939C3 18.1749 5.82511 21 9.30605 21H14.6939C18.1749 21 21 18.1749 21 14.6939V9.30605C21 5.82511 18.1749 3 14.6939 3ZM18.4776 14.6939C18.4776 16.7825 16.7825 18.4776 14.6939 18.4776H9.30605C7.21749 18.4776 5.52242 16.7825 5.52242 14.6939V9.30605C5.52242 7.21749 7.21749 5.52242 9.30605 5.52242H14.6939C16.7825 5.52242 18.4776 7.21749 18.4776 9.30605V14.6939Z"/><path d="M14.6637 10.8901H13.0998V9.32623C13.0998 8.71076 12.6054 8.21637 11.9899 8.21637C11.3744 8.21637 10.88 8.71076 10.88 9.32623V10.8901H9.31614C8.70067 10.8901 8.20628 11.3845 8.20628 12C8.20628 12.6155 8.70067 13.1099 9.31614 13.1099H10.88V14.6738C10.88 15.2892 11.3744 15.7836 11.9899 15.7836C12.6054 15.7836 13.0998 15.2892 13.0998 14.6738V13.1099H14.6637C15.2791 13.1099 15.7735 12.6155 15.7735 12C15.7735 11.3845 15.2791 10.8901 14.6637 10.8901Z"/>',
  home:'<path d="M18.4084 12.2469C17.5841 12.2469 16.9187 12.9016 16.9187 13.7128V17.1821C16.9187 18.218 16.0547 19.0682 15.0021 19.0682H8.84487C7.79219 19.0682 6.9282 18.218 6.9282 17.1821V13.7128C6.9282 12.9016 6.26282 12.2469 5.43856 12.2469C4.61429 12.2469 3.94891 12.9016 3.94891 13.7128V17.1821C3.94891 19.8403 6.14365 22.0001 8.84487 22.0001H15.0021C17.7033 22.0001 19.898 19.8403 19.898 17.1821V13.7128C19.898 12.9016 19.2326 12.2469 18.4084 12.2469Z"/><path d="M21.4273 8.16176L14.6147 2.92356C13.0059 1.68242 10.7615 1.69219 9.16259 2.95288L2.55851 8.17153C1.91299 8.67971 1.81369 9.59835 2.33009 10.2336C2.8465 10.8688 3.78001 10.9665 4.42552 10.4584L11.0395 5.2397C11.5559 4.83902 12.271 4.82925 12.7874 5.22993L19.6 10.4681C19.8681 10.6734 20.1959 10.7809 20.5137 10.7809C20.9606 10.7809 21.3975 10.5854 21.6855 10.214C22.192 9.57881 22.0728 8.65039 21.4273 8.15198V8.16176Z"/><path d="M12.2512 12.1393H11.7448C10.9933 12.1393 10.3842 12.7387 10.3842 13.4782V15.98C10.3842 16.7194 10.9933 17.3188 11.7448 17.3188H12.2512C13.0026 17.3188 13.6118 16.7194 13.6118 15.98V13.4782C13.6118 12.7387 13.0026 12.1393 12.2512 12.1393Z"/>',
  file:'<path d="M19.1231 6.68293L15.4744 2.90732C14.9087 2.32195 14.1544 2 13.353 2H9.89274C6.63994 2 3.99999 4.73171 3.99999 8.09756V15.9024C3.99999 19.2683 6.63994 22 9.89274 22H14.1072C17.36 22 20 19.2683 20 15.9024V8.87805C20 8.04878 19.6889 7.26829 19.1231 6.68293ZM17.6429 15.9024C17.6429 17.922 16.0589 19.561 14.1072 19.561H9.89274C7.94106 19.561 6.35709 17.922 6.35709 15.9024V8.09756C6.35709 6.07805 7.94106 4.43902 9.89274 4.43902H13.353C13.353 4.43902 13.4284 4.45854 13.4661 4.45854V7.20976C13.4661 8.04878 14.1167 8.72195 14.9275 8.72195H17.6146C17.624 8.77073 17.6429 8.81951 17.6429 8.87805V15.9024Z"/><path d="M14.2155 10.9858H9.76513C9.09319 10.9858 8.54784 11.5481 8.54784 12.2409C8.54784 12.9336 9.09319 13.4959 9.76513 13.4959H14.2155C14.8875 13.4959 15.4328 12.9336 15.4328 12.2409C15.4328 11.5481 14.8875 10.9858 14.2155 10.9858Z"/><path d="M12.0926 14.6606H9.76513C9.09319 14.6606 8.54784 15.2229 8.54784 15.9157C8.54784 16.6084 9.09319 17.1707 9.76513 17.1707H12.0926C12.7645 17.1707 13.3099 16.6084 13.3099 15.9157C13.3099 15.2229 12.7645 14.6606 12.0926 14.6606Z"/>',
@@ -22,8 +23,8 @@ let CMPS=[
   {tx:3,id:'UPI26121281102',reason:1,st:'done',at:['13 Dec 2026, 10:04 AM','13 Dec 2026, 4:40 PM','15 Dec 2026, 11:15 AM','16 Dec 2026, 9:30 AM'],note:'₹734 refunded to SBI on 16 Dec 2026.'},
 ];
 const CM={tab:'all',cur:0,pick:null,reason:null,pre:null,lastTx:null};
-const CMTABS=[['all','All'],['open','Under review'],['done','Resolved']];
-const cmTag=c=>c.st==='done'?'<span class="cm-tag ok">Resolved</span>':c.st==='review'?'<span class="cm-tag inf">In review</span>':'<span class="cm-tag wr">Raised</span>';
+const CMTABS=[['all','All'],['open','Under review'],['done','Actioned']];
+const cmTag=c=>c.st==='done'?'<span class="cm-tag ok">Actioned</span>':c.st==='review'?'<span class="cm-tag inf">In review</span>':'<span class="cm-tag wr">Raised</span>';
 const cmDay=s=>s.split(',')[0];
 const cmWhen=s=>s.replace(/ ([A-Z]{3}) /,(m,x)=>' '+x[0]+x.slice(1).toLowerCase()+' ');
 function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${h<12?'AM':'PM'}`; }
@@ -32,9 +33,8 @@ function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%1
 const mnRow=(k,ic,label)=>`<button class="mn-r" data-mn="${k}"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span><span class="mn-ch">${ssIcon('chev')}</span></button>`;
 const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span></div>`;
 function menuSheet(m){
-  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div></div>
+  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div><button class="mn-new" data-mn="new">${cmIcon('edit')}New chat</button></div>
    <div class="mn-bd">
-    <button class="mn-new" data-mn="new"><span class="mn-i">${cmIcon('add')}</span>New chat</button>
     <div class="mn-card">${mnRow('home','home','Home')}${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-sh">Recent chats</div>
     <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
@@ -54,22 +54,23 @@ function openSide(){
 }
 
 /* ---------- My complaints ---------- */
+const cmName=n=>n===n.toUpperCase()?n[0]+n.slice(1).toLowerCase():n; /* "ZOMATO LIMITED" → "Zomato limited" */
 function cmCard(c,i){
   const t=TXN[c.tx];
   return `<button class="cm-card" data-cm="${i}">
-   <span class="cm-hd"><span class="cm-av">${cmIcon('file')}</span><span class="cm-nm"><b>${t.n}</b><span>ID ${c.id}</span></span>${cmTag(c)}</span>
-   <span class="cm-kv"><span><i>Amount</i><b>${t.v}</b></span><span><i>Raised on</i><b>${cmDay(c.at[0])}</b></span></span>
-   <span class="cm-rs"><i>Reason</i><span>${CMR[c.reason]}</span></span></button>`;
+   <span class="cm-hd"><span class="cm-nm"><b>${cmName(t.n)}</b><span>Complaint #${c.id}</span></span>${cmTag(c)}</span>
+   <span class="cm-kv"><span><i>Amount</i><b>${t.v}</b></span><span><i>Raised on</i><b>${c.at[0]}</b></span></span>
+   <span class="cm-rs">${CMR[c.reason]}</span></button>`;
 }
 function cmList(){
   const rows=CMPS.map((c,i)=>({c,i})).filter(({c})=>CM.tab==='all'||(CM.tab==='done')===(c.st==='done'));
-  return rows.length?rows.map(({c,i})=>cmCard(c,i)).join(''):`<div class="cm-empty"><b>Nothing here yet</b><span>${CM.tab==='done'?'Resolved complaints show up here':'Complaints being looked into show up here'}</span></div>`;
+  return rows.length?rows.map(({c,i})=>cmCard(c,i)).join(''):`<div class="cm-empty"><b>Nothing here yet</b><span>${CM.tab==='done'?'Actioned complaints show up here':'Complaints being looked into show up here'}</span></div>`;
 }
 function complaintsScreen(m){
-  return `${fTop(m)}<div class="f-body">${fHead('My complaints','Complaints you raised on UPI payments, across all apps')}
+  const top=fTop(m).replace(/<\/div><\/div>$/,`<button class="cm-new" data-cmgo="rc">${cmIcon('add')}New complaint</button></div></div>`);
+  return `${top}<div class="f-body">${fHead('My complaints','Raise and track status of all UPI complaints')}
    <div class="cm-tabs" role="tablist" aria-label="Filter complaints">${CMTABS.map(([k,l])=>`<button role="tab" aria-selected="${CM.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
-   <div class="cm-list">${cmList()}</div></div>
-   <div class="cm-ft"><button class="f-btn p" data-cmgo="rc">Raise a complaint</button></div>`;
+   <div class="cm-list">${cmList()}</div></div>`;
 }
 
 /* ---------- complaint detail ---------- */

@@ -809,22 +809,24 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 @media (prefers-reduced-motion:reduce){.ss-dots i,.ss-ftx.nudge,.ss-pin.er~.ss-msg{animation:none}}
 
 /* ---------- Side menu + My complaints (slice DLS 2.0): white page, outline cards on Card BG, no shadows ---------- */
-.ph.scr{--infS:#e6edf9;--inf:#2b6acf}
-.ph.scr.dk{--infS:#081325;--inf:#5e8edb}
+.ph.scr{--infS:#e6edf9;--inf:#2b6acf;--ter:#f6f9fc}
+.ph.scr.dk{--infS:#081325;--inf:#5e8edb;--ter:#ffffff1a}
 
 /* side menu: side sheet over Home. White page, outline cards on Card BG, no shadows, icons on Text&Icons tertiary */
 .mn-scrim{position:absolute;inset:0;z-index:60;background:#0000004d;opacity:0;transition:opacity .38s cubic-bezier(.32,.72,0,1)}
 .ph.dk .mn-scrim{background:#ffffff4d}
 .mn-scrim.on{opacity:1}
-.mn-side{position:absolute;left:0;top:0;bottom:0;z-index:61;width:min(85%,320px);display:flex;flex-direction:column;background:var(--bg);border-radius:0 16px 16px 0;transform:translateX(-100%);transition:transform .38s cubic-bezier(.32,.72,0,1);touch-action:pan-y}
+.mn-side{position:absolute;left:0;top:0;bottom:0;z-index:61;width:min(90%,352px);display:flex;flex-direction:column;background:var(--bg);border-radius:0 16px 16px 0;transform:translateX(-100%);transition:transform .38s cubic-bezier(.32,.72,0,1);touch-action:pan-y}
 .mn-side.on{transform:none}
 .mn-side.drag{transition:none}
-.mn-hd{flex:none;padding:64px 24px 24px}
+.mn-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:64px 24px 24px}
+.mn-hd .lock{min-width:0}
 .mn-bd{flex:1;min-height:0;overflow-y:auto;padding:0 0 40px;scrollbar-width:none}
 .mn-bd::-webkit-scrollbar{display:none}
-.mn-new{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 48px);height:48px;margin:0 24px 24px;padding:0 24px;border:1px solid var(--lineB);border-radius:100px;background:none;font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer}
-.mn-new:active{background:var(--sub)}
-.mn-new .mn-i{width:20px;height:20px}
+.mn-new{flex:none;display:flex;align-items:center;gap:4px;height:32px;padding:6px 12px;border:0;border-radius:100px;background:var(--cta);font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:#fff;cursor:pointer;white-space:nowrap}
+.ph.dk.h-navi .mn-new,.ph.dk.h-phonepe .mn-new{color:#090b0c}
+.mn-new svg{width:16px;height:16px}
+.mn-new:active{opacity:.7}
 .mn-card{margin:0 24px;padding:4px 0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .mn-sh{padding:32px 24px 8px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
 .mn-r{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:12px 16px;border:0;background:none;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
@@ -853,25 +855,26 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 /* complaint cards */
 .cm-list{display:flex;flex-direction:column;gap:12px;padding:0 24px}
 .cm-list.in{animation:ss-in .24s cubic-bezier(.32,.72,0,1) both}
-/* hierarchy: name primary 16 medium · values primary 14 · reason secondary 14 · labels and ID tertiary 12 */
-.cm-card{display:flex;flex-direction:column;gap:16px;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:inherit;letter-spacing:.02em;color:inherit;text-align:left;cursor:pointer}
+/* card per Figma 146:17704: name Button small primary · ID caption tertiary · labels caption tertiary · values body small primary · reason caption secondary on Background/Tertiary */
+.cm-card{display:flex;flex-direction:column;gap:24px;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:inherit;letter-spacing:.02em;color:inherit;text-align:left;cursor:pointer}
 .cm-card:active{background:var(--sub)}
 .cm-hd{display:flex;align-items:center;gap:12px}
-.cm-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--sub);color:var(--t3)}
-.cm-av svg{width:20px;height:20px}
-.cm-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.cm-nm b{font:500 16px/24px Rubik,sans-serif;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cm-nm b{font:500 14px/20px Rubik,sans-serif;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cm-nm span{font-size:12px;line-height:16px;color:var(--t3)}
-.cm-kv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cm-kv>span,.cm-rs{display:flex;flex-direction:column;gap:4px;min-width:0}
-.cm-kv i,.cm-rs i{font-style:normal;font-size:12px;line-height:16px;color:var(--t3)}
-.cm-kv b{font:400 14px/20px Rubik,sans-serif;color:var(--t1)}
-.cm-rs{padding:12px;border-radius:12px;background:var(--sub)}
-.cm-rs>span{font-size:14px;line-height:20px;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cm-hd .cm-tag{align-self:center}
+.cm-kv{display:flex;gap:32px}
+.cm-kv>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cm-kv i{font-style:normal;font-size:12px;line-height:16px;color:var(--t3)}
+.cm-kv b{font:400 14px/20px Rubik,sans-serif;color:var(--t1);white-space:nowrap}
+.cm-rs{padding:16px;border-radius:16px;background:var(--ter);font-size:12px;line-height:16px;color:var(--t2)}
+/* app bar: New complaint (Alt button) */
+.scr .f-ab .cm-new{width:auto;height:auto;display:flex;align-items:center;gap:4px;padding:8px 12px;border:1px solid var(--line);border-radius:24px;background:var(--card);font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap}
+.scr .f-ab .cm-new svg{width:16px;height:16px}
+.scr .f-ab .cm-new:active{opacity:.7}
 .cm-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:48px 0;text-align:center;letter-spacing:.02em}
 .cm-empty b{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
 .cm-empty span{font-size:14px;line-height:20px;color:var(--t3)}
-.cm-ft{flex:none;padding:16px 24px;background:var(--bg);display:flex}
 
 /* complaint detail */
 .cmd-hd{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:8px 24px 24px;letter-spacing:.02em}
@@ -883,20 +886,20 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .cm-box .f-pr>b{white-space:normal}
 .cm-sth{padding-top:32px!important}
 .cm-tl{list-style:none;margin:0;padding:8px 24px 0}
-.cm-s{position:relative;display:flex;gap:16px;padding-bottom:24px;letter-spacing:.02em}
+.cm-s{position:relative;display:flex;gap:12px;padding-bottom:20px;letter-spacing:.02em}
 .cm-s:last-child{padding-bottom:0}
-.cm-s:not(:last-child)::before{content:"";position:absolute;left:11px;top:28px;bottom:4px;width:2px;border-radius:1px;background:var(--line)}
+.cm-s:not(:last-child)::before{content:"";position:absolute;left:7px;top:22px;bottom:2px;width:2px;border-radius:1px;background:var(--line)}
 .cm-s.done:not(:last-child)::before{background:var(--pos)}
-.cm-dot{position:relative;width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--sub)}
+.cm-dot{position:relative;width:16px;height:16px;margin-top:2px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--slate)}
 .cm-s.done .cm-dot{background:var(--pos);color:#fff}
-.cm-s.done .cm-dot svg{width:20px;height:20px}
+.cm-s.done .cm-dot svg{width:12px;height:12px}
 .cm-s.cur .cm-dot{background:var(--warnS)}
-.cm-s.cur .cm-dot i{width:8px;height:8px;border-radius:50%;background:var(--warn)}
-.cm-s>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:2px}
-.cm-s b{font:400 16px/20px Rubik,sans-serif;color:var(--t1)}
+.cm-s.cur .cm-dot i{width:6px;height:6px;border-radius:50%;background:var(--warn)}
+.cm-s>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cm-s b{font:400 14px/20px Rubik,sans-serif;color:var(--t1)}
 .cm-s.next b{color:var(--t3)}
-.cm-s>div>span{font-size:12px;line-height:16px;color:var(--t3)}
-.cm-note{display:flex;gap:8px;margin-top:8px;padding:12px;border-radius:12px;background:var(--sub);font-size:12px;line-height:16px;color:var(--t2)}
+.cm-s>div>span{font:400 12px/16px Rubik,sans-serif;color:var(--t3)}
+.cm-note{display:flex;gap:8px;margin-top:10px;padding:12px;border-radius:12px;background:var(--ter);font-size:12px;line-height:16px;color:var(--t2)}
 .cm-note>span:first-child{width:16px;height:16px;flex:none;color:var(--t3)}
 .cm-note svg{width:100%;height:100%;display:block}
 
@@ -1713,9 +1716,10 @@ function ssOtpMount(ph){
 /* ---------- Side menu + My complaints + Raise a complaint (NPCI's flow redrawn in slice DLS 2.0) ----------
    Home ☰ → menu (white page, outline cards on Card BG, no shadows) → My complaints (DLS pill tabs: All / Under review / Resolved)
    → complaint detail (details card, your complaint, status timeline). Raise a complaint: pick a payment → reason sheet (DLS radio)
-   → raised. Entry points: menu, My complaints footer, Home's UPI Safety row, a payment's "Raise a complaint" button.
-   icons: DLS 2.0 Buildings/House, Documents/File filled, Messaging/Message, Profile/Profile, General/Star, Status/Info, Status/Add (fill = currentColor) */
+   → raised. Entry points: menu, My complaints app bar, Home's UPI Safety row, a payment's "Raise a complaint" button.
+   icons: DLS 2.0 Buildings/House, Documents/File filled, Messaging/Message, Profile/Profile, General/Star, Status/Info, Status/Add, Documents/Edit (fill = currentColor) */
 const CMI={
+ edit:'<path d="M20.5422 3.45828C21.0331 3.94638 21.1333 4.63371 20.7626 5.00228L13.4592 12.2939L11.195 13.2203C10.9446 13.3199 10.664 13.051 10.7642 12.792L11.6859 10.5407L18.9893 3.2491C19.36 2.88053 20.0613 2.97018 20.5522 3.45828H20.5422Z"/><path fill-rule="evenodd" d="M8.30963 5.49032C6.76715 5.49032 5.50448 6.74579 5.50448 8.27947V15.7205C5.50448 17.2542 6.76715 18.5097 8.30963 18.5097H15.6901C17.2326 18.5097 18.4953 17.2542 18.4953 15.7205V10.2717C18.4953 9.58404 19.056 9.02656 19.7476 9.02656C20.4392 9.02656 20.9999 9.58404 20.9999 10.2717V15.7205C20.9999 18.6296 18.6159 21 15.6901 21H8.30963C5.3839 21 2.99988 18.6296 2.99988 15.7205V8.27947C2.99988 5.37043 5.3839 3 8.30963 3H14.3106C15.0023 3 15.5629 3.55748 15.5629 4.24516C15.5629 4.93284 15.0023 5.49032 14.3106 5.49032H8.30963Z"/>',
  add:'<path d="M14.6939 3H9.30605C5.82511 3 3 5.82511 3 9.30605V14.6939C3 18.1749 5.82511 21 9.30605 21H14.6939C18.1749 21 21 18.1749 21 14.6939V9.30605C21 5.82511 18.1749 3 14.6939 3ZM18.4776 14.6939C18.4776 16.7825 16.7825 18.4776 14.6939 18.4776H9.30605C7.21749 18.4776 5.52242 16.7825 5.52242 14.6939V9.30605C5.52242 7.21749 7.21749 5.52242 9.30605 5.52242H14.6939C16.7825 5.52242 18.4776 7.21749 18.4776 9.30605V14.6939Z"/><path d="M14.6637 10.8901H13.0998V9.32623C13.0998 8.71076 12.6054 8.21637 11.9899 8.21637C11.3744 8.21637 10.88 8.71076 10.88 9.32623V10.8901H9.31614C8.70067 10.8901 8.20628 11.3845 8.20628 12C8.20628 12.6155 8.70067 13.1099 9.31614 13.1099H10.88V14.6738C10.88 15.2892 11.3744 15.7836 11.9899 15.7836C12.6054 15.7836 13.0998 15.2892 13.0998 14.6738V13.1099H14.6637C15.2791 13.1099 15.7735 12.6155 15.7735 12C15.7735 11.3845 15.2791 10.8901 14.6637 10.8901Z"/>',
  home:'<path d="M18.4084 12.2469C17.5841 12.2469 16.9187 12.9016 16.9187 13.7128V17.1821C16.9187 18.218 16.0547 19.0682 15.0021 19.0682H8.84487C7.79219 19.0682 6.9282 18.218 6.9282 17.1821V13.7128C6.9282 12.9016 6.26282 12.2469 5.43856 12.2469C4.61429 12.2469 3.94891 12.9016 3.94891 13.7128V17.1821C3.94891 19.8403 6.14365 22.0001 8.84487 22.0001H15.0021C17.7033 22.0001 19.898 19.8403 19.898 17.1821V13.7128C19.898 12.9016 19.2326 12.2469 18.4084 12.2469Z"/><path d="M21.4273 8.16176L14.6147 2.92356C13.0059 1.68242 10.7615 1.69219 9.16259 2.95288L2.55851 8.17153C1.91299 8.67971 1.81369 9.59835 2.33009 10.2336C2.8465 10.8688 3.78001 10.9665 4.42552 10.4584L11.0395 5.2397C11.5559 4.83902 12.271 4.82925 12.7874 5.22993L19.6 10.4681C19.8681 10.6734 20.1959 10.7809 20.5137 10.7809C20.9606 10.7809 21.3975 10.5854 21.6855 10.214C22.192 9.57881 22.0728 8.65039 21.4273 8.15198V8.16176Z"/><path d="M12.2512 12.1393H11.7448C10.9933 12.1393 10.3842 12.7387 10.3842 13.4782V15.98C10.3842 16.7194 10.9933 17.3188 11.7448 17.3188H12.2512C13.0026 17.3188 13.6118 16.7194 13.6118 15.98V13.4782C13.6118 12.7387 13.0026 12.1393 12.2512 12.1393Z"/>',
  file:'<path d="M19.1231 6.68293L15.4744 2.90732C14.9087 2.32195 14.1544 2 13.353 2H9.89274C6.63994 2 3.99999 4.73171 3.99999 8.09756V15.9024C3.99999 19.2683 6.63994 22 9.89274 22H14.1072C17.36 22 20 19.2683 20 15.9024V8.87805C20 8.04878 19.6889 7.26829 19.1231 6.68293ZM17.6429 15.9024C17.6429 17.922 16.0589 19.561 14.1072 19.561H9.89274C7.94106 19.561 6.35709 17.922 6.35709 15.9024V8.09756C6.35709 6.07805 7.94106 4.43902 9.89274 4.43902H13.353C13.353 4.43902 13.4284 4.45854 13.4661 4.45854V7.20976C13.4661 8.04878 14.1167 8.72195 14.9275 8.72195H17.6146C17.624 8.77073 17.6429 8.81951 17.6429 8.87805V15.9024Z"/><path d="M14.2155 10.9858H9.76513C9.09319 10.9858 8.54784 11.5481 8.54784 12.2409C8.54784 12.9336 9.09319 13.4959 9.76513 13.4959H14.2155C14.8875 13.4959 15.4328 12.9336 15.4328 12.2409C15.4328 11.5481 14.8875 10.9858 14.2155 10.9858Z"/><path d="M12.0926 14.6606H9.76513C9.09319 14.6606 8.54784 15.2229 8.54784 15.9157C8.54784 16.6084 9.09319 17.1707 9.76513 17.1707H12.0926C12.7645 17.1707 13.3099 16.6084 13.3099 15.9157C13.3099 15.2229 12.7645 14.6606 12.0926 14.6606Z"/>',
@@ -1734,8 +1738,8 @@ let CMPS=[
   {tx:3,id:'UPI26121281102',reason:1,st:'done',at:['13 Dec 2026, 10:04 AM','13 Dec 2026, 4:40 PM','15 Dec 2026, 11:15 AM','16 Dec 2026, 9:30 AM'],note:'₹734 refunded to SBI on 16 Dec 2026.'},
 ];
 const CM={tab:'all',cur:0,pick:null,reason:null,pre:null,lastTx:null};
-const CMTABS=[['all','All'],['open','Under review'],['done','Resolved']];
-const cmTag=c=>c.st==='done'?'<span class="cm-tag ok">Resolved</span>':c.st==='review'?'<span class="cm-tag inf">In review</span>':'<span class="cm-tag wr">Raised</span>';
+const CMTABS=[['all','All'],['open','Under review'],['done','Actioned']];
+const cmTag=c=>c.st==='done'?'<span class="cm-tag ok">Actioned</span>':c.st==='review'?'<span class="cm-tag inf">In review</span>':'<span class="cm-tag wr">Raised</span>';
 const cmDay=s=>s.split(',')[0];
 const cmWhen=s=>s.replace(/ ([A-Z]{3}) /,(m,x)=>' '+x[0]+x.slice(1).toLowerCase()+' ');
 function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${h<12?'AM':'PM'}`; }
@@ -1744,9 +1748,8 @@ function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%1
 const mnRow=(k,ic,label)=>`<button class="mn-r" data-mn="${k}"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span><span class="mn-ch">${ssIcon('chev')}</span></button>`;
 const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span></div>`;
 function menuSheet(m){
-  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div></div>
+  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div><button class="mn-new" data-mn="new">${cmIcon('edit')}New chat</button></div>
    <div class="mn-bd">
-    <button class="mn-new" data-mn="new"><span class="mn-i">${cmIcon('add')}</span>New chat</button>
     <div class="mn-card">${mnRow('home','home','Home')}${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-sh">Recent chats</div>
     <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
@@ -1766,22 +1769,23 @@ function openSide(){
 }
 
 /* ---------- My complaints ---------- */
+const cmName=n=>n===n.toUpperCase()?n[0]+n.slice(1).toLowerCase():n; /* "ZOMATO LIMITED" → "Zomato limited" */
 function cmCard(c,i){
   const t=TXN[c.tx];
   return `<button class="cm-card" data-cm="${i}">
-   <span class="cm-hd"><span class="cm-av">${cmIcon('file')}</span><span class="cm-nm"><b>${t.n}</b><span>ID ${c.id}</span></span>${cmTag(c)}</span>
-   <span class="cm-kv"><span><i>Amount</i><b>${t.v}</b></span><span><i>Raised on</i><b>${cmDay(c.at[0])}</b></span></span>
-   <span class="cm-rs"><i>Reason</i><span>${CMR[c.reason]}</span></span></button>`;
+   <span class="cm-hd"><span class="cm-nm"><b>${cmName(t.n)}</b><span>Complaint #${c.id}</span></span>${cmTag(c)}</span>
+   <span class="cm-kv"><span><i>Amount</i><b>${t.v}</b></span><span><i>Raised on</i><b>${c.at[0]}</b></span></span>
+   <span class="cm-rs">${CMR[c.reason]}</span></button>`;
 }
 function cmList(){
   const rows=CMPS.map((c,i)=>({c,i})).filter(({c})=>CM.tab==='all'||(CM.tab==='done')===(c.st==='done'));
-  return rows.length?rows.map(({c,i})=>cmCard(c,i)).join(''):`<div class="cm-empty"><b>Nothing here yet</b><span>${CM.tab==='done'?'Resolved complaints show up here':'Complaints being looked into show up here'}</span></div>`;
+  return rows.length?rows.map(({c,i})=>cmCard(c,i)).join(''):`<div class="cm-empty"><b>Nothing here yet</b><span>${CM.tab==='done'?'Actioned complaints show up here':'Complaints being looked into show up here'}</span></div>`;
 }
 function complaintsScreen(m){
-  return `${fTop(m)}<div class="f-body">${fHead('My complaints','Complaints you raised on UPI payments, across all apps')}
+  const top=fTop(m).replace(/<\/div><\/div>$/,`<button class="cm-new" data-cmgo="rc">${cmIcon('add')}New complaint</button></div></div>`);
+  return `${top}<div class="f-body">${fHead('My complaints','Raise and track status of all UPI complaints')}
    <div class="cm-tabs" role="tablist" aria-label="Filter complaints">${CMTABS.map(([k,l])=>`<button role="tab" aria-selected="${CM.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
-   <div class="cm-list">${cmList()}</div></div>
-   <div class="cm-ft"><button class="f-btn p" data-cmgo="rc">Raise a complaint</button></div>`;
+   <div class="cm-list">${cmList()}</div></div>`;
 }
 
 /* ---------- complaint detail ---------- */
