@@ -17,9 +17,11 @@ function autopayScreen(m){
 }
 function apSheet(a,m){
   const b=APBANK[a.bank];
-  return `<div class="f-sb"><div class="f-stack"><div class="f-hero">${brand(a,'big')}<div class="f-txt"><h2>${a.n}</h2>
-    <div class="f-amt"><b>${a.v}</b><i>·</i><span>Valid till ${a.till}</span></div></div></div>
-   <div class="f-prs">${pair('Frequency',a.freq)}${pair('Executed',a.ex)}${pair('Linked bank',b[1],mark(b[0],m))}${pair('Active on',a.app,a.app==='slice'?mark('slice',m):appMark(a.app,m))}</div></div></div>
+  /* top section: exploration A (identity row + amount hero), approved 2026-12-28 */
+  return `<div class="f-sb"><div class="ap-top">
+    <div class="ap-id">${brand(a,'big')}<div class="ap-nm"><h2>${a.n}</h2><span>${a.sec}</span></div><span class="ap-tag">Active</span></div>
+    <div class="ap-hero"><b>${a.v}</b><span>Valid till ${a.till}</span></div></div>
+   <div class="ap-grid">${pair('Frequency',a.freq)}${pair('Executed',a.ex)}${pair('Linked bank',b[1],mark(b[0],m))}${pair('Active on',a.app,a.app==='slice'?mark('slice',m):appMark(a.app,m))}</div></div>
    <div class="f-bg"><div class="f-btns two"><button class="f-btn o" data-act="pause">Pause</button><button class="f-btn p" data-act="cancel">Cancel</button></div></div>`;
 }
 

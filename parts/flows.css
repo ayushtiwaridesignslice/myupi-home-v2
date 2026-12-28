@@ -127,3 +127,15 @@
 /* installed full screen: these screens are pinned to the top of the screen, so nothing (page scroll, viewport settling) can push the bar up under the camera */
 .fs.mob .ph.scr{position:fixed;top:0;left:0}
 .mob.sub,.mob.sub body{overflow:hidden}
+
+/* Autopay sheet top (exploration A) */
+.ap-top{display:flex;flex-direction:column;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ap-id{display:flex;align-items:center;gap:12px}
+.ap-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ap-nm h2{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
+.ap-nm span{font-size:12px;line-height:16px;color:var(--t3)}
+.ap-tag{flex:none;padding:4px 8px;border-radius:100px;background:var(--sGr);color:var(--iGr);font:500 10px/12px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.ap-hero{display:flex;flex-direction:column;gap:4px}
+.ap-hero b{font:500 32px/40px Rubik,sans-serif;color:var(--t1)}
+.ap-hero span{font-size:12px;line-height:16px;color:var(--t3)}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:8px;padding-top:8px}
