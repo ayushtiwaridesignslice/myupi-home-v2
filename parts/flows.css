@@ -114,8 +114,8 @@
 .ph.scr.dk{--ov:#ffffff4d;--t4:#ffffff66;--dis2:#ffffff4d;--negS:#250507;--warnS:#2e1700;--neg:#da535a;--warn:#ff9f3d;--olB:#ffffff1a;--btn:#d30ad7;--btnT:#fff;--okC:#2bab3f;--sbg:#090b0c;--olS:#23272b;--redDot:#e73842;--card2:#ffffff0d}
 
 /* Host colour on these screens' buttons + checkboxes (user choice 2026-12-26). Pastel dark-mode hosts get dark text for contrast. */
-.ph.scr,.ph.scr.dk{--btn:var(--cta)}
-.ph.scr.dk.h-navi,.ph.scr.dk.h-phonepe{--btnT:#090b0c}
+.ph.scr,.ph.scr.dk{--btn:var(--cl);--btnT:#fff} /* button token: Bold/Main brand fill + On color/Primary white, same in light and dark (Figma 78:52018) */
+
 .fl-ck.on rect{fill:var(--btn)}
 .fl-ck.on path{fill:none;stroke:var(--btnT);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ph.scr.dk .fl-ck.on path{stroke:#000}

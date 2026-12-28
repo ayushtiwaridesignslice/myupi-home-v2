@@ -1,5 +1,4 @@
 /* ---------- Ask MyUPI ---------- */
-.ph{--ctaT:#fff}.ph.dk.h-navi,.ph.dk.h-phonepe{--ctaT:#090b0c}
 .srch .lead{flex:none}
 .srch:focus-within{border-color:var(--lineB)}
 .srch input{flex:1;min-width:0;height:44px;border:0;background:none;outline:0;padding:0;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);caret-color:var(--cta)}
@@ -7,8 +6,9 @@
 .srch button{transition:background-color .16s ease-out}
 .srch button i{display:block;width:16px;height:16px;background:var(--t3);-webkit-mask:var(--send) center/contain no-repeat;mask:var(--send) center/contain no-repeat;transition:background-color .16s ease-out}
 .srch button:disabled{cursor:default}
-.srch button:not(:disabled){background:var(--cta)}
-.srch button:not(:disabled) i{background:var(--ctaT)}
+/* Figma 78:52018 — fill Extended/Background/Bold/Main (brand, same in light and dark), icon Text&Icons/On color/Primary (white, every mode) */
+.srch button:not(:disabled){background:var(--cl)}
+.srch button:not(:disabled) i{background:#fff}
 .srch button:not(:disabled):active{transform:scale(.94)}
 /* chat: question top right, answer below, bar docked at the bottom */
 .ai-body{display:flex;flex-direction:column;gap:32px;padding:8px 24px 24px}
