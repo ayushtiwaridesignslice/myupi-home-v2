@@ -93,7 +93,7 @@ function spUpdate(root,first){
   root.querySelector('.prev').disabled=mi===0; root.querySelector('.next').disabled=mi===SPMON.length-1;
   tweenNum(root.querySelector('.sp-tot'),tot);
   const cmp=root.querySelector('.sp-cmp');
-  if(prev){ const d=tot-spPrevSame(mi); cmp.innerHTML=`<span class="${d>0?'up':'dn'}">${inr(Math.abs(d))} ${d>0?'more':'less'} than ${spLive(mi)?'this time last month':prev.n}</span>`; } else cmp.innerHTML=`<span>First month on MyUPI</span>`;
+  if(prev){ const d=tot-spPrevSame(mi); cmp.innerHTML=`<span class="${d>0?'up':'dn'}">${inr(Math.abs(d))} ${d>0?'more':'less'} than last month</span>`; } else cmp.innerHTML=`<span>First month on MyUPI</span>`;
   /* bars */
   root.querySelector('.sp-bars').classList.toggle('has',sel>=0);
   root.querySelectorAll('.sp-col').forEach((col,i)=>{
@@ -156,28 +156,48 @@ function spMount(root,fromHome){
 }
 
 /* ---------- press and slide (spring-loaded: the selection follows the finger, stays when you lift) ---------- */
-/* subtle haptic for the bars: Android uses the Vibration API (10ms tick);
-   iOS Safari has no vibrate, but toggling a hidden native switch (iOS 18+) plays the system tick */
+/* subtle haptic for the bars.
+   Android: Vibration API, a 12ms tick (needs one earlier tap on the page, so a first tap ticks on release).
+   iOS 26.5+: scripts can't trigger haptics any more; WebKit only ticks when the user's own finger toggles a
+   native <input switch>. So an invisible switch covers the bars: a tap toggles it (one system tick), and while
+   dragging it is moved under the finger so each change of bar makes the finger cross the switch's middle
+   (one system tick per crossing). WebKit starts tracking a switch drag ~200ms after touchstart. */
 const SP_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function spTick(){
-  if(!SP_IOS&&navigator.vibrate){ try{ navigator.vibrate(10); }catch(_){} return; }
+function spVib(){ if(SP_IOS||!navigator.vibrate) return false; try{ return navigator.vibrate(12); }catch(_){ return false; } }
+function spHaptics(bars,at){
   if(!SP_IOS) return;
-  const l=document.createElement('label'), c=document.createElement('input');
-  c.type='checkbox'; c.setAttribute('switch',''); l.appendChild(c); l.style.display='none';
-  document.body.appendChild(l); l.click(); l.remove();
+  if(getComputedStyle(bars).position==='static') bars.style.position='relative';
+  const sw=document.createElement('input'); sw.type='checkbox'; sw.setAttribute('switch',''); sw.tabIndex=-1; sw.setAttribute('aria-hidden','true');
+  const REST='appearance:none;-webkit-appearance:none;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;pointer-events:auto;touch-action:pan-y;z-index:5;background:none';
+  sw.style.cssText=REST; bars.appendChild(sw);
+  let t0=0, side=0, last=-1, placed=false, moved=false, hold=0;
+  const place=(x,y)=>{ const r=bars.getBoundingClientRect();
+    sw.style.cssText=`appearance:none;-webkit-appearance:none;position:absolute;margin:0;padding:0;border:0;opacity:0;pointer-events:none;z-index:5;width:4000px;height:8px;left:${x-r.left-(side?3000:1000)}px;top:${y-r.top-4}px`; };
+  sw.addEventListener('touchstart',e=>{ if(e.touches.length>1) return; const t=e.touches[0]; t0=performance.now(); last=at(t.clientX); placed=false; moved=false; side=0; },{passive:true});
+  sw.addEventListener('touchmove',e=>{ const t=e.touches[0]; if(!t) return; moved=true;
+    if(performance.now()-t0<250) return;                       /* before WebKit tracks the switch */
+    const i=at(t.clientX);
+    if(!placed){ placed=true; last=i; place(t.clientX,t.clientY); return; }
+    if(i!==last){ last=i; side^=1; }                           /* flip: the finger crosses the middle -> tick */
+    place(t.clientX,t.clientY);
+  },{passive:true});
+  const end=()=>{ if(moved){ sw.style.display='none'; clearTimeout(hold); hold=setTimeout(()=>{ sw.style.cssText=REST; },250); } else sw.style.cssText=REST; };
+  sw.addEventListener('touchend',end); sw.addEventListener('touchcancel',end);
 }
 function spWire(root){
   const bars=root.querySelector('.sp-bars');
   let down=false, moved=false, startSel=-1, x0=0;
   const at=x=>{ const r=bars.getBoundingClientRect(); return Math.max(0,Math.min(SPCAT.length-1,Math.floor((x-r.left)/r.width*SPCAT.length))); };
-  const pick=i=>{ if(i===SP.sel) return; SP.sel=i; spTick(); spUpdate(root,false); };
+  let owe=false; spHaptics(bars,x=>at(x));
+  const pick=i=>{ if(i===SP.sel) return; SP.sel=i; if(!SP_IOS&&!spVib()) owe=true; spUpdate(root,false); };
   /* the hint teaches the gesture once, then goes away for good */
   const HK='myupi-sp-hint'; const hint=root.querySelector('.sp-hint'); try{ if(localStorage.getItem(HK)) hint.hidden=true; }catch(_){}
   const learnt=()=>{ if(hint.hidden) return; hint.classList.add('bye'); setTimeout(()=>hint.hidden=true,300); try{localStorage.setItem(HK,'1')}catch(_){} };
   bars.addEventListener('pointerdown',e=>{ down=true; moved=false; x0=e.clientX; startSel=SP.sel; bars.classList.add('scrub'); try{bars.setPointerCapture(e.pointerId)}catch(_){} pick(at(e.clientX)); });
   bars.addEventListener('pointermove',e=>{ if(!down) return; if(Math.abs(e.clientX-x0)>6){ if(!moved) learnt(); moved=true; } pick(at(e.clientX)); });
   const up=e=>{ if(!down) return; down=false; bars.classList.remove('scrub');
-    if(e.type==='pointerup'&&!moved&&startSel===SP.sel){ SP.sel=-1; spTick(); spUpdate(root,false); } }; /* tap the glowing bar again to clear */
+    if(e.type==='pointerup'&&!moved&&startSel===SP.sel){ SP.sel=-1; spVib(); owe=false; spUpdate(root,false); }
+    if(owe&&e.type==='pointerup'){ owe=false; spVib(); } }; /* tap the glowing bar again to clear */
   bars.addEventListener('pointerup',up); bars.addEventListener('pointercancel',up);
   bars.addEventListener('click',e=>{ if(e.detail!==0) return; const c=e.target.closest('.sp-col'); if(!c) return; const i=+c.dataset.i; SP.sel=SP.sel===i?-1:i; spUpdate(root,false); }); /* keyboard */
   bars.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
