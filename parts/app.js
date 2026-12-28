@@ -102,8 +102,8 @@ stage.addEventListener('click',e=>{
   if(e.target.closest('.ph .lock')) return openSheet();
   if(st.s!=='home') return;
   if(e.target.closest('.ph .xc.ap')) return go('autopay');
-  if(e.target.closest('.ph .act.vf')) return go('verify');
-  if(e.target.closest('.ph .act.ss')) return go('safety');
+  if(e.target.closest('.ph .mr.vf')) return go('verify');
+  if(e.target.closest('.ph .mr.ss')) return go('safety');
   if(e.target.closest('.ph .xc[aria-label^="Spends"]')) return go('spends');
   if(e.target.closest('.ph .va, .ph .tx')) return go('txn');
 });
@@ -151,21 +151,16 @@ function spendsLegend(){
     setTimeout(()=>cur.classList.remove('off'),500);
   },2600)},1200);
 }
-/* Autopay: exact v49 stack-then-fan (CSS keyframes deal33); load delays .45/.5/.55/.6s, tap replays with i*.05s */
+/* Autopay (v2): circles start stacked on the first one and ease out left to right; plays once per Home landing */
 function prepDeal(card){
-  const tiles=[...card.querySelectorAll('.tile')];
-  const cx=t=>t.offsetLeft+t.offsetWidth/2, mid=tiles.reduce((s,t)=>s+cx(t),0)/tiles.length;
-  tiles.forEach((t,i)=>{
-    const rot=(t.style.transform.match(/-?[\d.]+deg/)||['0deg'])[0];
-    t.style.setProperty('--x',(mid-cx(t)).toFixed(1)+'px'); t.style.setProperty('--y','0px'); t.style.setProperty('--r',rot);
-    t.style.zIndex=i+1; t.style.transform=''; t.classList.add('dl');
-  });
-  return tiles;
+  const cs=[...card.querySelectorAll('.ac')]; if(!cs.length) return cs;
+  const x0=cs[0].offsetLeft;
+  cs.forEach((c,i)=>{ c.style.setProperty('--x',(x0-c.offsetLeft)+'px'); c.style.setProperty('--d',(i*.07)+'s'); c.style.zIndex=i+1; });
+  return cs;
 }
 function deal(card,load){
-  const tiles=[...card.querySelectorAll('.tile.dl')];
-  card.classList.remove('go'); tiles.forEach(t=>{t.style.animation='none'}); void card.offsetWidth;
-  tiles.forEach((t,i)=>{t.style.animation=''; t.style.animationDelay=(load?.45+i*.05:i*.05)+'s'});
+  card.classList.remove('go'); void card.offsetWidth;
+  if(load) [...card.querySelectorAll('.ac')].forEach((c,i)=>c.style.setProperty('--d',(.35+i*.07)+'s'));
   card.classList.add('go');
 }
 /* the deal plays once every time Home is shown (first load, coming back from Autopay/Transactions, app or theme switch),

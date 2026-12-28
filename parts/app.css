@@ -63,22 +63,18 @@ img{display:block;-webkit-user-drag:none}
 @media (prefers-reduced-motion:reduce){.sheet,.scrim,.hint{transition-duration:.01s}}
 
 /* ---------- motion ported from v49: rotating spends legend (v31) + autopay stack-then-fan (v33/v34) ---------- */
-.bar .k.rot{display:block;position:relative;width:132px;height:16px;overflow:hidden}
+.bar .k.rot{display:block;position:relative;width:128px;height:16px;overflow:hidden}
 .k.rot>.ri{position:absolute;inset:0;display:flex;gap:6px;align-items:center;white-space:nowrap;opacity:0;transform:translateY(100%);
   transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .4s cubic-bezier(.32,.72,0,1)}
 .k.rot>.ri.on{opacity:1;transform:none}
 .k.rot>.ri.off{opacity:0;transform:translateY(-100%)}
 .xc.ap{cursor:pointer}
 
-/* exact v49 deal33: stack below the card edge, rise, then fan to the tilted spot (per-tile --x/--y/--r, z-order 1-4) */
-@keyframes deal33{
-  0%  {transform:translate(var(--x),64px) rotate(0deg)}
-  42% {transform:translate(var(--x),var(--y)) rotate(0deg)}
-  100%{transform:translate(0,var(--y)) rotate(var(--r))}
-}
-.xc.ap .tile.dl{transform:translate(0,var(--y)) rotate(var(--r))}
+/* v2 autopay stack reveal: every avatar starts under the first circle, then they ease out to the right one after another */
+.xc.ap.arm:not(.go) .ac{transform:translateX(var(--x))}
+.xc.ap.arm:not(.go) .ac:not(:first-child){opacity:0}
 @media (prefers-reduced-motion:no-preference){
-  .xc.ap.go .tile.dl{animation:deal33 1s cubic-bezier(.32,.72,0,1) both}
+  .xc.ap.go .ac{transition:transform .8s cubic-bezier(.16,1,.3,1) var(--d),opacity .3s cubic-bezier(.16,1,.3,1) var(--d)}
 }
 
 /* only change vs the restored version: the fade layer is as tall as the fade, so dark mode (fade ends at 265px) is no longer cut off at 220px */
@@ -101,5 +97,4 @@ img{display:block;-webkit-user-drag:none}
 .fs.mob .ph{margin-top:0}
 .fs.mob .sb .tm,.fs.mob .sb .st{visibility:visible}
 
-/* autopay deal waits (stacked out of sight) until the card is on screen, then plays once per Home landing */
-.xc.ap.arm:not(.go) .tile.dl{transform:translate(var(--x),64px) rotate(0deg)}
+

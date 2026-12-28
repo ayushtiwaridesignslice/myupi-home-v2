@@ -13,13 +13,13 @@ html = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>MyUPI Home</title>
+<title>MyUPI Home v2</title>
 <meta name="description" content="Playable MyUPI Home mock-up inside five host apps: slice, Paytm, PhonePe, Navi and BHIM, in light and dark, with and without cards, plus Autopay and UPI transactions.">
 <meta name="theme-color" content="#FAF3F8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MyUPI">
+<meta name="apple-mobile-web-app-title" content="MyUPI v2">
 <meta name="color-scheme" content="light dark">
 <script>/* paint the theme colour before first frame: iOS fills the home-indicator band with the html background */
 (function(){{var m;try{{var h=location.hash.slice(1).split('/')[2];m=(h==='dark'||h==='light')?h:(JSON.parse(localStorage.getItem('myupi-home-state'))||{{}}).m}}catch(e){{}}
@@ -42,7 +42,7 @@ var d=document.documentElement,c=m==='dark'?'#090b0c':'#fff';d.style.backgroundC
 </style>
 </head>
 <body>
-<main id="stage"><p class="cap"><b>MyUPI Home</b><span>Tap the logo to switch app, layout or theme</span></p></main>
+<main id="stage"><p class="cap"><b>MyUPI Home · v2</b><span>Tap the logo to switch app, layout or theme</span></p></main>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" aria-hidden="true">
   <div class="grab"></div>

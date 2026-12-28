@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "MyUPI Home",
-  "short_name": "MyUPI",
+  "name": "MyUPI Home v2",
+  "short_name": "MyUPI v2",
   "description": "Playable MyUPI Home mock-up in five host apps, light and dark, with and without cards.",
   "start_url": "./",
   "scope": "./",

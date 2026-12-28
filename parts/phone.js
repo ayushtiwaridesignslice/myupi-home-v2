@@ -18,20 +18,21 @@ function upi(m){
   const [t,r,b,l]=ins(UPI.g[0]);
   return `<span class="upi" role="img" aria-label="UPI">${o}<i style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,UPI.g[1])}" alt=""></i></span>`;
 }
-const tile=(cx,cy,rot,bg,inner,plain)=>`<div class="tile${plain?' p':''}" style="left:${(cx-21.6).toFixed(2)}px;top:${(cy-21.6).toFixed(2)}px;transform:rotate(${rot}deg);background:${bg}">${inner}</div>`;
+/* v2 cards (Figma 131:7605): same header block and the same footer block (infographic + one caption line) on both, so they line up */
+const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
+const APS=[['brand-netflix.png',''],['brand-spotify.png',''],['brand-apple.jpg','apple']];
+const APN=5; /* the five autopays on the Autopay screen */
 function cards(m){
   return `<div class="cards">
    <button class="xc" style="padding:0;font:inherit;text-align:left;cursor:pointer" aria-label="Spends, ₹56,480">
     <div class="h"><span>Spends</span><b>₹56,480</b></div>
-    <div class="bar"><div class="s"><i style="flex:58.953 0 0;background:#257de0"></i><i style="flex:13.516 0 0;background:#f47230"></i><i style="flex:8.109 0 0;background:#00b894"></i><i style="flex:1.781 0 0;background:#f2a600"></i><i style="flex:46.641 0 0;background:#c9cdd4"></i></div>
-    <div class="k"><i></i><b>46%</b><span>Shopping</span></div></div>
+    <div class="ft bar"><div class="s" role="img" aria-label="Shopping 46%, Entertainment 10%, Investments 6%, Travel 1%, Others 37%">${SPB.map(c=>`<i style="flex:${c[0]} 0 0;background:${c[1]}"></i>`).join('')}</div>
+     <div class="k"><i></i><b>46%</b><span>Shopping</span></div></div>
    </button>
-   <button class="xc" style="padding:0;font:inherit;text-align:left;cursor:pointer" aria-label="Autopay, ₹6,580">
+   <button class="xc" style="padding:0;font:inherit;text-align:left;cursor:pointer" aria-label="Autopay, ₹6,580, ${APN} active">
     <div class="h"><span>Autopay</span><b>₹6,580</b></div>
-    ${tile(21.5,135.4,-8,'#000',`<img src="${A(m,'imgImage')}" style="width:12.6px;height:23.4px" alt="">`)}
-    ${tile(57.5,130.9,4,'#1db954','<span class="S">S</span>')}
-    ${tile(93.5,133.6,-4,'#000',`<span style="width:18px;height:19.8px;position:relative"><img src="${A(m,'imgImage1')}" style="position:absolute;left:0;top:-1.8px;width:18px;height:21.6px" alt=""></span>`)}
-    ${tile(129.5,131.8,7,'var(--plus)','<span class="n">+5</span>',true)}
+    <div class="ft"><div class="avs">${APS.map(a=>`<span class="ac"><img class="${a[1]}" src="assets/flows/light/${a[0]}" alt=""></span>`).join('')}<span class="ac more">+${APN-APS.length}</span></div>
+     <span class="apc">${APN} active</span></div>
    </button></div>`;
 }
 const TXS=[['Zomato','24 Jan ‘26','BHIM','₹310',0,'bhim'],['Zepto','23 Jan ‘26','Phonepe','₹590',0,'pp'],['Thayagraj S','22 Jan ‘26','Gpay','₹2,325',1,'sl']];
@@ -43,11 +44,9 @@ function app(k,m){
 const txRow=(t,m)=>`<button class="tx"><span class="av"><img ${t[4]?`class="in" src="${A(m,'imgIcon3')}"`:`src="${A(m,'imgIcon2')}"`} alt="${t[4]?'Received':'Paid'}"></span>
   <span class="d"><b>${t[0]}</b><span class="sub">${t[1]}<img src="${A(m,'imgDot')}" alt="">${t[2]}</span></span>
   <span class="v"><b${t[4]?' class="pos"':''}>${t[3]}</b>${app(t[5],m)}</span></button>`;
-const manage=m=>`<div class="man"><div class="shd">Manage</div><div>
-  <button class="mr"><span class="ma or"><div><i></i><img src="${A(m,'imgMessagingMessage1')}" alt=""></div></span><span>My complaints</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>
-  <button class="mr"><span class="ma bl"><div><i></i><img src="${A(m,'imgGeneralShield')}" alt=""></div></span><span>UPI safety tips</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button></div></div>`;
-const ACTS=[['imgDocumentsContacts','Verify<br>payee'],['imgMessagingMessage','Raise<br>complaint'],['imgDevicesMobilePhone','UPI<br>number'],['imgGeneralPrivacy','Safety<br>switch']];
-const acts=m=>`<div class="acts">${ACTS.map((a,i)=>`<button class="act${i===0?' vf':''}${i===3?' ss':''}"><span class="c"><img src="${A(m,a[0])}" alt=""></span><span>${a[1]}</span></button>`).join('')}</div>`;
+/* UPI Safety (Figma 131:7698): the quick actions moved here as DLS List item/Standard rows */
+const SAFE=[['verify','Verify payee','gr','vf'],['upi-number','UPI number','va',''],['complaint','Raise a complaint','or',''],['switch','Safety switch','bl','ss']];
+const safety=m=>`<div class="man"><div class="shd">UPI Safety</div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
 
 function phone(h,m,v){
   const top=`<div class="grad"></div>
@@ -59,8 +58,8 @@ function phone(h,m,v){
   </div>
   <label class="srch" style="--spark:url(${A('light','imgIcon1')})"><span class="lead"><i></i></span><span>Ask anything about UPI</span><button aria-label="Send"><img src="${A(m,'imgGeneralTapToPay')}" alt=""></button></label>`;
   let body;
-  if(v==='v1') body=`${acts(m)}${cards(m)}
-   <div class="tc"><div class="tt">Recent transactions</div><div class="ls">${TXS.map(t=>txRow(t,m)).join('')}</div><button class="va">View all</button></div>${manage(m)}`;
-  else body=`<div class="flow">${acts(m)}${cards(m)}<div class="grp"><div class="blk"><div class="shd">Recent transactions</div><div class="lst">${TXS.map(t=>txRow(t,m)).join('')}<button class="va">View all</button></div></div><div class="blk" style="gap:0">${manage(m)}</div></div></div>`;
+  if(v==='v1') body=`${cards(m)}
+   <div class="tc"><div class="tt">Recent transactions</div><div class="ls">${TXS.map(t=>txRow(t,m)).join('')}</div><button class="va">View all</button></div>${safety(m)}`;
+  else body=`<div class="flow">${cards(m)}<div class="grp"><div class="blk"><div class="shd">Recent transactions</div><div class="lst">${TXS.map(t=>txRow(t,m)).join('')}<button class="va">View all</button></div></div><div class="blk" style="gap:0">${safety(m)}</div></div></div>`;
   return `<div class="ph ${v} h-${h} ${m==='dark'?'dk':''}">${top}${body}</div>`;
 }
