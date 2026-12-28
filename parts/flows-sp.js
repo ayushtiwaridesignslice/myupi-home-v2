@@ -156,18 +156,28 @@ function spMount(root,fromHome){
 }
 
 /* ---------- press and slide (spring-loaded: the selection follows the finger, stays when you lift) ---------- */
+/* subtle haptic for the bars: Android uses the Vibration API (10ms tick);
+   iOS Safari has no vibrate, but toggling a hidden native switch (iOS 18+) plays the system tick */
+const SP_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function spTick(){
+  if(!SP_IOS&&navigator.vibrate){ try{ navigator.vibrate(10); }catch(_){} return; }
+  if(!SP_IOS) return;
+  const l=document.createElement('label'), c=document.createElement('input');
+  c.type='checkbox'; c.setAttribute('switch',''); l.appendChild(c); l.style.display='none';
+  document.body.appendChild(l); l.click(); l.remove();
+}
 function spWire(root){
   const bars=root.querySelector('.sp-bars');
   let down=false, moved=false, startSel=-1, x0=0;
   const at=x=>{ const r=bars.getBoundingClientRect(); return Math.max(0,Math.min(SPCAT.length-1,Math.floor((x-r.left)/r.width*SPCAT.length))); };
-  const pick=i=>{ if(i===SP.sel) return; SP.sel=i; if(navigator.userActivation?.hasBeenActive) navigator.vibrate?.(6); spUpdate(root,false); };
+  const pick=i=>{ if(i===SP.sel) return; SP.sel=i; spTick(); spUpdate(root,false); };
   /* the hint teaches the gesture once, then goes away for good */
   const HK='myupi-sp-hint'; const hint=root.querySelector('.sp-hint'); try{ if(localStorage.getItem(HK)) hint.hidden=true; }catch(_){}
   const learnt=()=>{ if(hint.hidden) return; hint.classList.add('bye'); setTimeout(()=>hint.hidden=true,300); try{localStorage.setItem(HK,'1')}catch(_){} };
   bars.addEventListener('pointerdown',e=>{ down=true; moved=false; x0=e.clientX; startSel=SP.sel; bars.classList.add('scrub'); try{bars.setPointerCapture(e.pointerId)}catch(_){} pick(at(e.clientX)); });
   bars.addEventListener('pointermove',e=>{ if(!down) return; if(Math.abs(e.clientX-x0)>6){ if(!moved) learnt(); moved=true; } pick(at(e.clientX)); });
   const up=e=>{ if(!down) return; down=false; bars.classList.remove('scrub');
-    if(e.type==='pointerup'&&!moved&&startSel===SP.sel){ SP.sel=-1; spUpdate(root,false); } }; /* tap the glowing bar again to clear */
+    if(e.type==='pointerup'&&!moved&&startSel===SP.sel){ SP.sel=-1; spTick(); spUpdate(root,false); } }; /* tap the glowing bar again to clear */
   bars.addEventListener('pointerup',up); bars.addEventListener('pointercancel',up);
   bars.addEventListener('click',e=>{ if(e.detail!==0) return; const c=e.target.closest('.sp-col'); if(!c) return; const i=+c.dataset.i; SP.sel=SP.sel===i?-1:i; spUpdate(root,false); }); /* keyboard */
   bars.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
