@@ -18,21 +18,21 @@ function upi(m){
   const [t,r,b,l]=ins(UPI.g[0]);
   return `<span class="upi" role="img" aria-label="UPI">${o}<i style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,UPI.g[1])}" alt=""></i></span>`;
 }
-/* v2 cards (Figma 131:7605; order per Home 176:12604 — Autopay left, Spends right): same header block and the same footer block (infographic + one caption line) on both, so they line up */
+/* v2 cards (Figma 131:7605): Spends left, Autopay right — same header block and the same footer block (infographic + one caption line) on both, so they line up */
 const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
 const APS=[['brand-netflix.png','nf'],['brand-spotify.png',''],['brand-apple.jpg','apple']];
 const APN=5; /* the five autopays on the Autopay screen */
 function cards(m){
   return `<div class="cards">
-   <button class="xc" style="padding:0;font:inherit;text-align:left;cursor:pointer" aria-label="Autopay, ₹6,580, ${APN} active">
-    <div class="h"><span>Autopay</span><b>₹6,580</b></div>
-    <div class="ft"><div class="avs">${APS.map(a=>`<span class="ac"><img class="${a[1]}" src="assets/flows/light/${a[0]}" alt=""></span>`).join('')}<span class="ac more">+${APN-APS.length}</span></div>
-     <span class="apc">${APN} active</span></div>
-   </button>
    <button class="xc" style="padding:0;font:inherit;text-align:left;cursor:pointer" aria-label="Spends, ₹56,480">
     <div class="h"><span>Spends</span><b>₹56,480</b></div>
     <div class="ft bar"><div class="s" role="img" aria-label="Shopping 46%, Entertainment 10%, Investments 6%, Travel 1%, Others 37%">${SPB.map(c=>`<i style="flex:${c[0]} 0 0;background:${c[1]}"></i>`).join('')}</div>
      <div class="k"><i></i><b>46%</b><span>Shopping</span></div></div>
+   </button>
+   <button class="xc" style="padding:0;font:inherit;text-align:left;cursor:pointer" aria-label="Autopay, ₹6,580, ${APN} active">
+    <div class="h"><span>Autopay</span><b>₹6,580</b></div>
+    <div class="ft"><div class="avs">${APS.map(a=>`<span class="ac"><img class="${a[1]}" src="assets/flows/light/${a[0]}" alt=""></span>`).join('')}<span class="ac more">+${APN-APS.length}</span></div>
+     <span class="apc">${APN} active</span></div>
    </button></div>`;
 }
 const TXS=[['Zomato','24 Jan ‘26','BHIM','₹310',0,'bhim'],['Zepto','23 Jan ‘26','Phonepe','₹590',0,'pp'],['Thayagraj S','22 Jan ‘26','Gpay','₹2,325',1,'sl']];

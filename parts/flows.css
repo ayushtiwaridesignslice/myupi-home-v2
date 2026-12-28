@@ -135,7 +135,7 @@
 .ap-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .ap-nm h2{font:500 16px/20px Rubik,sans-serif;color:var(--t1)}
 .ap-nm span{font-size:12px;line-height:16px;color:var(--t3)}
-.ap-tag{flex:none;padding:4px 8px;border-radius:100px;background:var(--sGr);color:var(--iGr);font:500 10px/12px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.ap-tag{flex:none;padding:4px 8px;border-radius:100px;background:var(--sGr);color:var(--iGr);font:400 10px/12px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .ap-hero{display:flex;flex-direction:column;gap:4px}
 .ap-hero b{font:500 32px/40px Rubik,sans-serif;color:var(--t1)}
 .ap-hero span{font-size:12px;line-height:16px;color:var(--t3)}
