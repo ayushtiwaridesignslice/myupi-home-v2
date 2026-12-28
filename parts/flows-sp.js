@@ -64,13 +64,13 @@ function spendsScreen(m){
      <div class="sp-mn" aria-live="polite"><span>${SPMON[mi].n} 2026</span></div>
      <button class="sp-arr next" aria-label="Next month"><img src="${A(m,'imgInterfaceChevron')}" alt=""></button></div>
    <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1><div class="sp-cmp"></div></div>
-   <div class="sp-pc"></div>
    <button class="sp-ins" style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</button>
    <div class="sp-read" aria-live="polite"><b></b><span></span></div>
    <div class="sp-bars" role="group" aria-label="Spends by category. Press and slide to compare">${cols}</div>
    <div class="sp-hint">Press and slide across the bars</div>
    <div class="sp-lh"><span class="f-sh">Spending by category</span><button class="sp-clr" hidden>Show all</button></div>
    <div class="sp-list"></div>
+   <div class="sp-pc"></div>
    <div class="sp-paid"></div>
   </div>`;
 }
@@ -114,9 +114,8 @@ function spPace(root){
   const mi=SP.mi, prev=SPMON[mi-1], tot=spTot(mi), el=root.querySelector('.sp-pc');
   let pace='';
   if(spLive(mi)&&prev){ const usual=spPrevSame(mi), scale=Math.max(tot,spTot(mi-1))*1.08, over=tot>usual;
-    pace=`<div class="sp-pace${over?' over':''}"><div class="sp-pt"><span>Spent so far<b>${inr(tot)}</b></span><span>Usual by day ${SPDAY}<b>${inr(usual)}</b></span></div>
-     <div class="sp-ptr" role="img" aria-label="${inr(tot)} spent so far, ${prev.n} was at ${inr(usual)} by day ${SPDAY}"><i class="f" style="width:${(tot/scale*100).toFixed(1)}%"></i><i class="mk" style="left:${(usual/scale*100).toFixed(1)}%"></i></div>
-     <p>Day ${SPDAY} of ${SPDAYS} · the marker shows ${prev.n}'s pace at this point</p></div>`; }
+    pace=`<div class="sp-pace${over?' over':''}"><div class="sp-pt"><span><b>${inr(tot)}</b> so far</span><span>Usual ${inr(usual)}</span></div>
+     <div class="sp-ptr" role="img" aria-label="${inr(tot)} spent so far. ${prev.n} was at ${inr(usual)} by day ${SPDAY}"><i class="f" style="width:${(tot/scale*100).toFixed(1)}%"></i><i class="mk" style="left:${(usual/scale*100).toFixed(1)}%"></i></div></div>`; }
   el.innerHTML=`${pace}<button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means"><span class="sp-si">${SPSELFI}</span><span>Excludes <b>${inr(SPSELF[mi])}</b> in self transfers</span><span class="sp-in">${SPINFO}</span></button>`;
 }
 function spSelfSheet(){
