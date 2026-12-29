@@ -1014,6 +1014,11 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .mn-cd span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap}
 .mn-rva{align-self:center;border:0;background:none;padding:16px 0;border-radius:100px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--cta);cursor:pointer}
 .mn-rva:active{opacity:.7}
+/* Recent chats: inside a stroked card like My complaints — header top, original 16px tertiary icon rows, View all centred at the bottom */
+.mn-rc{margin:24px 24px 0;padding:8px 0 0;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.mn-rh{padding:8px 16px}
+.mn-rc .mn-rl{align-items:stretch}
+.mn-rva{padding:12px 0}
 
 /* ---------- Ask MyUPI ---------- */
 .srch .lead{flex:none}
@@ -1987,7 +1992,7 @@ function menuSheet(m){
    <div class="mn-bd">
     <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-rc"><div class="mn-rh">Recent chats</div>
-     <div class="mn-rl">${[['Recent fraud analysis','Today'],['Missing transaction enquiry','Yesterday'],['Raise complaint: ZOMATO LIMITED','24 Dec ‘26']].map(([t,d])=>`<div class="mn-cr"><span class="mn-av">${cmIcon('msg')}</span><span class="mn-cd"><b>${t}</b><span>${d}</span></span></div>`).join('')}</div>
+     <div class="mn-rl">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
      <button class="mn-rva" data-mn="chats">View all</button></div>
     <div class="mn-more"><div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div></div>
    </div>`;

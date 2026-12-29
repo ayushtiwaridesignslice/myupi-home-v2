@@ -37,7 +37,7 @@ function menuSheet(m){
    <div class="mn-bd">
     <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-rc"><div class="mn-rh">Recent chats</div>
-     <div class="mn-rl">${[['Recent fraud analysis','Today'],['Missing transaction enquiry','Yesterday'],['Raise complaint: ZOMATO LIMITED','24 Dec ‘26']].map(([t,d])=>`<div class="mn-cr"><span class="mn-av">${cmIcon('msg')}</span><span class="mn-cd"><b>${t}</b><span>${d}</span></span></div>`).join('')}</div>
+     <div class="mn-rl">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
      <button class="mn-rva" data-mn="chats">View all</button></div>
     <div class="mn-more"><div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div></div>
    </div>`;
