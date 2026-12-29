@@ -1,41 +1,44 @@
-/* ---------- Spends analytics ---------- */
-.f-spends .sp{padding-bottom:32px}
-.sp-mon{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 24px}
-.sp-arr{width:40px;height:40px;border-radius:50%;border:0;background:var(--sub);display:grid;place-items:center;cursor:pointer;transition:opacity .15s,transform .15s}
-.sp-arr img{width:20px;height:20px}
-.sp-arr.prev img{transform:rotate(180deg)}
-.sp-arr:active{transform:scale(.92)}
-.sp-arr:disabled{opacity:.35;cursor:default}
-.sp-mn{width:148px;text-align:center;overflow:hidden;font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-mn span{display:block}
-.sp-mn .fr{animation:sp-in-r .32s cubic-bezier(.32,.72,0,1)}
-.sp-mn .fl{animation:sp-in-l .32s cubic-bezier(.32,.72,0,1)}
-@keyframes sp-in-r{from{transform:translateX(24px);opacity:0}}
-@keyframes sp-in-l{from{transform:translateX(-24px);opacity:0}}
-.sp-hero{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 24px 0;letter-spacing:.02em;text-align:center}
-.sp-hero p{font-size:14px;line-height:20px;color:var(--t3)}
-.sp-tot{font:500 40px/48px Rubik,sans-serif;letter-spacing:0;color:var(--t1);font-variant-numeric:tabular-nums}
-.sp-cmp{font-size:14px;line-height:20px;color:var(--t3)}
-.sp-cmp .up{color:var(--neg)}
-.sp-cmp .dn{color:var(--pos)}
-.sp-ins{display:flex;align-items:center;gap:8px;margin:16px auto 0;height:40px;padding:0 16px 0 14px;border-radius:100px;border:1px solid var(--line);background:var(--sub);font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer;transition:transform .15s}
-.sp-ins:active{transform:scale(.96)}
-.sp-ins i,.sp-it h2 i{display:block;width:16px;height:16px;background:var(--cta);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
-.sp-read{padding:32px 24px 12px;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;letter-spacing:.02em}
-.sp-read b{font:500 18px/24px Rubik,sans-serif;color:var(--t1);font-variant-numeric:tabular-nums;flex:none}
-.sp-read span{font-size:14px;line-height:20px;color:var(--t3);overflow:hidden;text-overflow:ellipsis}
+/* ---------- Spends analytics (rebuilt 2026-12-29 from Figma 242:64884 light / 242:64540 dark) ----------
+   DLS 2.0 type: H4 16/20 M · Display 40/56 M −1% · Button Normal 16/24 M · Body Normal 16/24 R · Body Small 14/20 R
+   Button Small 14/20 M · Caption 12/16 R · Metadata 10/12 R 4% upper. Text: --t1 primary, --t2 secondary, --t3 tertiary */
+.f-spends .sp{padding-bottom:48px}
+.sp{letter-spacing:.02em}
 
-/* bars: tinted pill per category, icon at the foot, hatched cap = where last month reached when it was higher */
+/* account filter: 36 row, H4 primary + 16 chevron (tertiary). Title centres on its own text; chevron hangs off the right */
+.sp-acc{display:flex;justify-content:center;padding:0 24px}
+.sp-ab{position:relative;display:block;padding:8px 0;border:0;background:none;font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-ab:active{opacity:.6}
+.sp-ab i{position:absolute;left:calc(100% + 4px);top:50%;width:16px;height:16px;margin-top:-8px;background:var(--t3);-webkit-mask:var(--chv) center/16px 16px no-repeat;mask:var(--chv) center/16px 16px no-repeat}
+
+/* total: 24 top, 8 gaps. Label Body Small secondary · amount Display primary · 28 rotating line */
+.sp-hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 24px 0;text-align:center}
+.sp-hero p{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+.sp-tot{font:500 40px/56px Rubik,sans-serif;letter-spacing:-.01em;color:var(--t1);font-variant-numeric:tabular-nums}
+.sp-cmp{height:28px;padding-top:4px;overflow:hidden;max-width:100%}
+.sp-rot{display:flex;flex-direction:column;align-items:center;transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.sp-rot>*{flex:none;height:20px;transition:opacity .3s}
+.sp-rot.alt{transform:translateY(-20px)}
+.sp-rot.alt .sp-cl1,.sp-rot:not(.alt) .sp-vi{opacity:0}
+.sp-cl1{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--iBl);white-space:nowrap}
+.sp-vi{display:flex;align-items:center;gap:4px;padding:0;border:0;background:none;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-vi:active{opacity:.6}
+.sp-sh,.sp-vc{width:16px;height:16px;flex:none}
+.sp-sh{background:var(--cta);-webkit-mask:var(--shm) center/16px 16px no-repeat;mask:var(--shm) center/16px 16px no-repeat}
+.sp-vc{transform:rotate(180deg);background:var(--t3);-webkit-mask:var(--chv) center/16px 16px no-repeat;mask:var(--chv) center/16px 16px no-repeat}
+
+/* readout: 40 top, 16 bottom, 8 gap, baseline. Button Normal primary + Body Small tertiary */
+.sp-read{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:40px 24px 16px;white-space:nowrap;overflow:hidden}
+.sp-read b{flex:none;font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);font-variant-numeric:tabular-nums}
+.sp-read span{overflow:hidden;text-overflow:ellipsis;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
+
+/* bars (unchanged behaviour): tinted pill per category, icon at the foot */
 .sp-bars{display:flex;align-items:flex-end;gap:8px;height:224px;padding:0 24px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sp-col{position:relative;flex:1;height:100%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sp-col:focus-visible{outline:2px solid var(--cta);outline-offset:3px;border-radius:16px}
-.sp-bar,.sp-hatch{position:absolute;left:0;right:0;bottom:0;border-radius:16px}
-.sp-bar{height:var(--h);background:color-mix(in srgb,var(--c) 18%,var(--bg));display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;
+.sp-bar{position:absolute;left:0;right:0;bottom:0;height:var(--h);border-radius:16px;background:color-mix(in srgb,var(--c) 18%,var(--bg));display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;
   transition:height .55s cubic-bezier(.32,.72,0,1),background-color .2s,box-shadow .25s,opacity .2s,transform .2s cubic-bezier(.32,.72,0,1)}
-.sp-hatch{height:var(--ph);opacity:.55;transition:height .55s cubic-bezier(.32,.72,0,1),opacity .2s;
-  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,transparent) 0 2px,transparent 2px 7px)}
 .dk .sp-bar{background:color-mix(in srgb,var(--c) 26%,var(--bg))}
-.sp-ic{width:22px;height:22px;color:var(--c);transition:transform .2s cubic-bezier(.32,.72,0,1)}
+.sp-ic{width:24px;height:24px;color:var(--c);transition:transform .2s cubic-bezier(.32,.72,0,1)}
 .sp-ic svg{width:100%;height:100%;display:block}
 .sp-col[data-i="5"]{--c:#8d939b}
 .dk .sp-col[data-i="5"]{--c:#a3a9b1}
@@ -43,189 +46,81 @@
 .sp-bars.grow .sp-col:nth-child(2) .sp-bar{transition-delay:.03s}.sp-bars.grow .sp-col:nth-child(3) .sp-bar{transition-delay:.06s}
 .sp-bars.grow .sp-col:nth-child(4) .sp-bar{transition-delay:.09s}.sp-bars.grow .sp-col:nth-child(5) .sp-bar{transition-delay:.12s}.sp-bars.grow .sp-col:nth-child(6) .sp-bar{transition-delay:.15s}
 .sp-bars.has .sp-bar{transition-delay:0s!important}
-/* selection: the chosen bar glows and lifts, the rest step back */
-.sp-bars.has .sp-col:not(.on) .sp-bar,.sp-bars.has .sp-col:not(.on) .sp-hatch{opacity:.38}
+.sp-bars.has .sp-col:not(.on) .sp-bar{opacity:.38}
 .sp-col.on .sp-bar{background:color-mix(in srgb,var(--c) 42%,var(--bg));transform:translateY(-4px);
   box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent),0 10px 28px -6px color-mix(in srgb,var(--c) 65%,transparent)}
 .dk .sp-col.on .sp-bar{background:color-mix(in srgb,var(--c) 55%,var(--bg))}
 .sp-col.on .sp-ic{transform:scale(1.14)}
 .dk .sp-col.on .sp-ic{color:#fff}
 .sp-bars.scrub .sp-bar{transition-duration:.55s,.12s,.15s,.12s,.15s}
-.sp-hint{padding:12px 24px 0;font-size:12px;line-height:16px;color:var(--t3);text-align:center;letter-spacing:.02em}
 
-/* list */
-.sp-lh{display:flex;align-items:center;justify-content:space-between;padding:28px 24px 0 0}
-.sp-lh .f-sh{padding-top:0;padding-bottom:0}
-.sp-clr{border:0;background:none;padding:8px 0 8px 12px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--cta);cursor:pointer}
+/* month strip (slice's month tracker): Caption labels, the month shown is a filled pill, months to come are disabled */
+.sp-mons{display:flex;gap:4px;padding:16px 24px 0}
+.sp-mp{flex:1;min-width:0;height:28px;padding:0;border:0;border-radius:100px;background:none;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s}
+.sp-mp.on{background:var(--cta);color:#fff;font-weight:500}
+.sp-mp:disabled{color:var(--dis2);cursor:default}
+.sp-mp:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+
+/* hint: 16 top, Caption tertiary */
+.sp-hint{padding:16px 24px 0;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3);text-align:center;transition:opacity .3s}
+.sp-hint.bye{opacity:0}
+
+/* spending by category: 32 top, Metadata header (+ Button Small "Show all"), 76 rows */
+.sp-cat{padding-top:32px}
+.sp-lh{display:flex;align-items:center;justify-content:space-between;padding-right:24px}
+.sp-lh .f-sh{flex:1;min-width:0;padding:8px 24px}
+.sp-clr{border:0;background:none;padding:4px 0 4px 12px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--cta);cursor:pointer}
 .sp-list.in{animation:sp-fade .24s cubic-bezier(.32,.72,0,1)}
 @keyframes sp-fade{from{opacity:0;transform:translateY(6px)}}
-.sp-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 24px;border:0;background:none;font:inherit;color:inherit;text-align:left;letter-spacing:.02em;cursor:pointer}
+.sp-row{display:flex;align-items:center;gap:12px;width:100%;padding:16px 24px;border:0;background:none;font:inherit;color:inherit;text-align:left;letter-spacing:.02em;cursor:pointer}
 .sp-row.mer{cursor:default}
-.sp-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--c)}
-.dk .sp-av{background:color-mix(in srgb,var(--c) 24%,var(--bg))}
+.sp-av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c)}
+.dk .sp-av{background:color-mix(in srgb,var(--c) 22%,var(--bg))}
 .sp-av svg{width:20px;height:20px}
-.sp-av.l{font:500 16px/1 Rubik,sans-serif}
 .sp-row[data-ci="5"],.sp-row.mer[style*="#a3a9b1"]{--c:#8d939b}
-.sp-d{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.sp-d b{font-size:16px;line-height:24px;font-weight:400;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sp-d span{font-size:12px;line-height:16px;color:var(--t2)}
-.sp-v{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
-.sp-v b{font-size:16px;line-height:24px;font-weight:400;color:var(--t1)}
-.sp-ch{font-size:12px;line-height:16px;color:var(--t3)}
+.sp-d{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sp-d b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-d span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+.sp-v{flex:none;height:44px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.sp-v b{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);font-variant-numeric:tabular-nums}
+.sp-ch{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
 .sp-ch.up{color:var(--neg)}
 .sp-ch.dn{color:var(--pos)}
+/* merchants of the chosen category: Body Normal name + amount, amount centred */
+.sp-row.mer .sp-d b,.sp-row.mer .sp-v b{font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em}
+.sp-row.mer .sp-v{justify-content:center}
 
-/* how you paid */
-.sp-paid{margin:24px 24px 0;padding:20px 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-.sp-paid .f-sh{padding:0 20px}
-.sp-ps{padding:4px 20px 0;font-size:14px;line-height:20px;color:var(--t3);letter-spacing:.02em}
-.sp-pbar{display:flex;gap:4px;height:12px;margin:16px 20px 8px}
-.sp-pbar i{border-radius:4px;background:#257de0;transition:flex-grow .45s cubic-bezier(.32,.72,0,1)}
+/* how you paid: 24 around, card 16 top/bottom, 24 inside */
+.sp-paid{margin:24px 24px 0;padding:16px 0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.sp-paid .f-sh{padding:8px 24px 4px}
+.sp-pbar{display:flex;gap:4px;height:12px;margin:16px 24px 12px}
+.sp-pbar i{border-radius:8px;background:var(--iBl);transition:flex-grow .45s cubic-bezier(.32,.72,0,1)}
 .sp-pbar i.cr{background:#00b894}
-.sp-pr{display:flex;align-items:center;gap:10px;padding:12px 20px;font-size:14px;line-height:20px;letter-spacing:.02em;color:var(--t1)}
-.sp-pr i{width:8px;height:8px;border-radius:50%;background:#257de0;flex:none}
+.sp-pr{display:flex;align-items:center;gap:12px;padding:12px 24px;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-pr i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--iBl)}
 .sp-pr.cr i{background:#00b894}
 .sp-pr span{flex:1}
-.sp-pr b{font-weight:400;color:var(--t2);font-variant-numeric:tabular-nums}
+.sp-pr b{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);font-variant-numeric:tabular-nums}
 
-/* insights sheet */
+/* account sheet: All accounts, then bank accounts and credit cards; logo 40, name Body Normal, detail Caption secondary */
+.sp-aros{margin-top:8px}
+.sp-aros .ss-ro{width:100%;align-items:center;gap:12px;padding:12px 0}
+.sp-aros .ss-ro>.f-mk{flex:none}
+.sp-aros .sp-at{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sp-aros .ss-ro b{font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-aros .sp-at>span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+.sp-ag{padding:16px 0 4px;font:400 10px/12px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+
+/* insights sheet: H2 title + 24 spark · Caption tertiary note · H4 point + Body Small secondary detail */
 .sp-it{display:flex;flex-direction:column;gap:4px}
 .sp-it h2{display:flex;align-items:center;gap:8px;font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
-.sp-it h2 i{width:22px;height:22px}
-.sp-ic2{font-size:12px;line-height:16px;color:var(--t4);margin-bottom:12px;letter-spacing:.02em}
+.sp-it h2 i{display:block;width:24px;height:24px;background:var(--cta);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.sp-ic2{margin-bottom:12px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
 .sp-ii{display:flex;flex-direction:column;gap:4px;padding:12px 0;letter-spacing:.02em}
-.sp-ii b{font-size:16px;line-height:24px;font-weight:500;color:var(--t1)}
-.sp-ii span{font-size:14px;line-height:20px;color:var(--t2)}
-@media (prefers-reduced-motion:reduce){.sp-bar,.sp-hatch,.sp-pbar i{transition:none!important}.sp-list.in,.sp-mn span{animation:none!important}}
-.sp-hint{transition:opacity .3s}.sp-hint.bye{opacity:0}
-
-/* ---------- DLS 2.0 mapping (2026-12-27): every size is a DLS text style, every gap on the 4/8 scale ----------
-   Display/Small 48/56 M -1% · H3 20/24 M · H4 16/20 M · Body Normal 16/24 R · Body Small 14/20 R · Button Small 14/20 M · Caption 12/16 R · Metadata 10/12 R 4% upper
-   Text: primary --t1 (0.9) for the numbers and names, secondary --t2 (0.7) for labels, tertiary --t3 (0.5) for supporting detail */
-.f-spends .sp{padding-bottom:48px}
-/* month switcher: H4 */
-.sp-mon{padding:8px 24px 0;gap:8px;justify-content:space-between}
-.sp-mn{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-/* hero: label Body Small secondary · total Display/Small primary · comparison Body Small tertiary */
-.sp-hero{padding:24px 24px 0;gap:4px}
-.sp-hero p{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-.sp-tot{font:500 48px/56px Rubik,sans-serif;letter-spacing:-.01em;color:var(--t1)}
-.sp-cmp{margin-top:4px;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-/* Insights pill: Button Small, 16 side padding (12 on the icon side), 16 icon */
-.sp-ins{margin-top:24px;padding:0 16px 0 12px;gap:8px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em}
-/* readout above the bars: H3 primary + Body Small tertiary */
-.sp-read{padding:40px 24px 16px;gap:8px;justify-content:center}
-.sp-read b{font:500 20px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-read span{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-/* bars: 24 icons, 16 inset */
-.sp-bar{padding-bottom:16px}
-.sp-ic{width:24px;height:24px}
-.sp-hint{padding:16px 24px 0;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-/* section headers: Metadata (shared .f-sh) + Button Small action */
-.sp-lh{padding:40px 24px 8px 0}
-.sp-clr{font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em}
-/* category rows: same rhythm as Transactions (16/24 padding, 16 gap, 44 avatar, 4 between lines)
-   name + amount Body Normal primary · subtitle Caption secondary · change Caption tertiary (or the up/down colour) */
-.sp-row{gap:16px;padding:16px 24px}
-.sp-av{width:44px;height:44px}
-.sp-av svg{width:20px;height:20px}
-.sp-av.l{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em}
-.sp-d,.sp-v{gap:4px}
-.sp-d b,.sp-v b{font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-d span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-.sp-ch{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-/* How you paid: back in its card (user choice 2026-12-27) — 24 inset inside, DLS type kept */
-.sp-paid{margin:32px 24px 0;padding:16px 0 4px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-.sp-paid .f-sh{padding:0 16px} /* 16 inset, same as the spent-so-far card (.sp-pc) */
-.sp-ps{padding:4px 24px 0;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-.sp-pbar{height:12px;gap:4px;margin:16px 16px 12px}
-.sp-pr{gap:12px;padding:12px 16px;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-pr b{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-/* Insights sheet: H2 title + 24 icon · Caption tertiary note · H4 point + Body Small secondary detail */
-.sp-it h2 i{width:24px;height:24px}
-.sp-ic2{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-.sp-ii b{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em}
+.sp-ii b{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
 .sp-ii span{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
 
-/* spent so far + self transfers (v2, compact) */
-.sp-pc{margin:32px 24px 0;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);letter-spacing:.02em;display:flex;flex-direction:column;gap:12px}
-.sp-pt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;white-space:nowrap;font-size:12px;line-height:16px;color:var(--t3)}
-.sp-pt b{font:500 14px/20px Rubik,sans-serif;color:var(--t1)}
-.sp-ptr{position:relative;height:6px;margin-top:8px;border-radius:3px;background:var(--slate)}
-.sp-ptr .f{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--pos);transition:width .45s cubic-bezier(.32,.72,0,1)}
-.sp-pace.over .sp-ptr .f{background:var(--warn)}
-.sp-ptr .mk{position:absolute;top:-3px;width:2px;height:12px;margin-left:-1px;border-radius:1px;background:var(--t1)}
-.sp-self{appearance:none;background:none;border:0;padding:0;font-family:Rubik,sans-serif;letter-spacing:.02em;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-size:12px;line-height:16px;color:var(--t3)}
-.sp-self b{font-weight:500;color:var(--t2)}
-.sp-self>span:nth-child(2){flex:1}
-.sp-si,.sp-in{width:16px;height:16px;flex:none;color:var(--t3)}
-.sp-si svg,.sp-in svg{width:100%;height:100%;display:block}
-@media (prefers-reduced-motion:reduce){.sp-ptr .f{transition:none}}
-.sp-cmp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-
-/* ---------- 2026-12-29: month strip replaces the arrows; Insights button folded into an Insights card ---------- */
-/* month: H4 title + 16 chevron (tertiary) opening the month sheet */
-.sp-mon{display:flex;justify-content:center;padding:8px 24px 0}
-.sp-mb{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 12px;border:0;border-radius:100px;background:none;font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer}
-.sp-mb:active{background:var(--sub)}
-.sp-mb i{width:16px;height:16px;transform:rotate(90deg);background:var(--t3);-webkit-mask:var(--chv) center/16px 16px no-repeat;mask:var(--chv) center/16px 16px no-repeat}
-.sp-mros{margin-top:8px}
-.sp-mros .ss-ro{align-items:center;padding:16px 0;font:400 16px/24px Rubik,sans-serif}
-.sp-mros .ss-ro+.ss-ro{border-top:1px solid var(--line)}
-/* hero → readout: without the button, Display total + comparison get a 48 gap to the readout */
-.sp-read{padding-top:48px}
-/* 2026-12-29b: last month's hatch is gone from the bars */
-.sp-hatch{display:none}
-/* top rhythm, text to text: month → hero 40 · comparison → readout 40 · readout → tallest bar 24 */
-.sp-hero{padding-top:32px}
-.sp-read{padding:40px 24px 8px}
-/* Insights card: small and flat. Line Body Small (amount Medium primary), note Caption tertiary, then a divided action row */
-.sp-pc{display:block;margin:32px 24px 0;padding:0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden;gap:0}
-.sp-ib{display:flex;flex-direction:column;gap:4px;padding:16px}
-.sp-ip{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-.sp-ip b{font-weight:500;color:var(--t1)}
-.sp-pc .sp-self{display:flex;align-items:center;gap:4px;width:auto;padding:0;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-.sp-pc .sp-self .sp-in{width:14px;height:14px;color:var(--t3)}
-.sp-pc .sp-ins{display:flex;align-items:center;gap:8px;width:100%;margin:0;height:auto;padding:12px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
-.sp-pc .sp-ins i{width:16px;height:16px;flex:none;background:var(--t3);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
-.sp-pc .sp-ins span{flex:1}
-.sp-pc .sp-ins:active{transform:none;background:var(--sub)}
-.sp-chv{width:16px;height:16px;flex:none}
-
-/* Insights comparison: two 8px lines, this month (warning when ahead of last month, positive when behind) over last month (slate) */
-.sp-cb{display:flex;flex-direction:column;gap:4px;margin:12px 0 8px}
-.sp-cb i{display:block;height:8px;border-radius:4px;transition:width .45s cubic-bezier(.32,.72,0,1)}
-.sp-cb .nw{background:var(--pos)}.sp-cb.over .nw{background:var(--warn)}
-.sp-cb .pv{background:var(--slate)}
-.sp-cl{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap}
-.sp-cl span{display:flex;align-items:center;gap:6px}
-.sp-cl i{width:8px;height:8px;border-radius:50%;flex:none}
-.sp-cl .nw{background:var(--pos)}.sp-cb.over+.sp-cl .nw{background:var(--warn)}
-.sp-cl .pv{background:var(--slate)}
-@media (prefers-reduced-motion:reduce){.sp-cb i{transition:none}}
-.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#ffffff33}
-
-/* 2026-12-29c: one bar, like How you paid — last month and this month share a 12px track; the shorter one sits on top */
-.sp-cb{position:relative;display:block;height:12px;margin:12px 0 8px}
-.sp-cb i{position:absolute;left:0;top:0;height:12px;border-radius:8px}
-.sp-cb i.top{z-index:1}
-/* divider above View full insights: inset 16 like the content, not edge to edge */
-.sp-pc .sp-ins{position:relative;border-top:0}
-.sp-pc .sp-ins::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--line)}
-.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#3a3e44}
-/* month title centres on its own text; the chevron hangs off the right edge and doesn't count toward centring */
-.sp-mb{position:relative;padding:8px 12px}
-.sp-mb i{position:absolute;left:calc(100% - 8px);top:50%;margin-top:-8px}
-/* comparison is always this month vs last month: two shades of one blue (Decorative/Bold/Blue over Decorative/Subtle/Blue) */
-.sp-cb .nw,.sp-cb.over .nw,.sp-cl .nw,.sp-cb.over+.sp-cl .nw{background:var(--iBl)}
-.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:var(--blS)}
-.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,var(--iBl) 35%,var(--bg))}
-/* 2026-12-29d: Insights card, cleaner — line · bar · legend at 16/12 rhythm; Retail & shopping blues (icon blue on its light bar tint) */
-.sp-pc .sp-ib{gap:0;padding:16px 16px 20px}
-.sp-pc .sp-cb{margin:16px 0 12px}
-.sp-pc .sp-cl{margin:0}
-.sp-cb .nw,.sp-cb.over .nw,.sp-cl .nw,.sp-cb.over+.sp-cl .nw{background:#257de0}
-.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,#257de0 18%,var(--bg))}
-.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,#257de0 26%,var(--bg))}
-.sp-pc .sp-ins{padding:14px 16px}
-.sp-read{padding-top:39px} /* visible ink gap = month → hero gap (49px), measured */
+@media (prefers-reduced-motion:reduce){
+  .sp-bar,.sp-pbar i{transition:none!important}.sp-list.in{animation:none!important}
+  .sp-rot{transition:none}.sp-rot.alt{transform:translateY(-20px)}
+}

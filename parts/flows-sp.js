@@ -30,25 +30,40 @@ const SPMON=[
 ];
 /* money moved between the user's own accounts: left out of every total */
 const SPSELF=[1240,980,1520,2100,1380,1621];
+/* accounts the spends can be filtered by: every linked bank account and credit card, or all of them (f = share of all spends) */
+const SPACC=[
+ {k:'others',n:'All accounts',s:'3 bank accounts · 2 credit cards',f:1},
+ {k:'hdfc',n:'HDFC Bank',s:'Savings · xx2942',f:.46,t:'bank'},
+ {k:'blue',n:'SBI',s:'Savings · xx6317',f:.22,t:'bank'},
+ {k:'hsbc',n:'HSBC',s:'Savings · xx4410',f:.12,t:'bank'},
+ {k:'slice',n:'slice credit card',s:'RuPay credit card · xx8031',f:.13,t:'cc'},
+ {k:'hdfc',n:'HDFC Bank credit card',s:'RuPay credit card · xx1123',f:.07,t:'cc'},
+];
+/* the six months of data, then the months still to come (shown disabled in the month strip) */
+const SPNEXT=['January','February'];
 const SPDAY=27, SPDAYS=31; /* December is in progress: day 27 of 31 */
 const SPMAX=Math.max(...SPMON.flatMap(x=>x.v));
 const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
-const spTot=mi=>SPMON[mi].v.reduce((a,b)=>a+b,0);
-let SP={mi:5,sel:-1};
+let SP={mi:5,sel:-1,ai:0};
+const spF=()=>SPACC[SP.ai].f;
+const spMon=mi=>({n:SPMON[mi].n,v:SPMON[mi].v.map(v=>Math.round(v*spF()))});
+const spSelf=mi=>Math.round(SPSELF[mi]*spF());
+const spTot=mi=>spMon(mi).v.reduce((a,b)=>a+b,0);
 const spLive=mi=>mi===SPMON.length-1;
 /* what the previous month had reached by the same day (whole month when this month is over) */
 const spPrevSame=mi=>{ const p=spTot(mi-1); return spLive(mi)?Math.round(p*SPDAY/30):p; };
-/* DLS 2.0 icons: Profile/Self transfer (Line), Status/Info; fill = currentColor */
-const SPSELFI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.3852 10.2881H11.365C9.03133 10.2782 7.14022 8.41339 7.14022 6.14403C7.15028 3.85493 9.05145 1.99997 11.3852 1.99997C13.7189 1.99997 15.62 3.87466 15.62 6.14403C15.62 7.23924 15.1875 8.28513 14.3828 9.07447C13.578 9.86382 12.5218 10.298 11.3852 10.298V10.2881ZM11.3852 7.82139C11.8479 7.82139 12.2704 7.64378 12.6023 7.32805C12.9343 7.01231 13.1053 6.58804 13.1053 6.14403C13.1053 5.21655 12.3307 4.4568 11.3852 4.4568C10.4396 4.4568 9.66506 5.21655 9.655 6.14403C9.655 7.06164 10.4295 7.81152 11.3751 7.82139H11.3852Z"/><path d="M11.1337 21.9802C11.013 21.9802 10.9023 21.9802 10.7917 21.9802C8.06565 21.8914 5.42011 21.033 3.53906 19.6221C2.63374 18.9511 2.08049 17.9349 2.01008 16.8495C1.93967 15.7642 2.36215 14.6985 3.17693 13.9289C5.15858 12.0542 8.25678 11.2156 12.1496 11.5017C12.8437 11.551 13.3668 12.143 13.3165 12.8238C13.2662 13.5047 12.6828 14.0079 11.9686 13.9684C8.81003 13.7316 6.36567 14.3433 4.92722 15.7148C4.64556 15.9812 4.50474 16.3364 4.52485 16.7114C4.54497 17.0863 4.73609 17.4317 5.05799 17.6783C6.53667 18.7834 8.65914 19.4543 10.8822 19.5333C11.8278 19.5727 13.0449 19.3853 13.055 19.3853C13.749 19.2866 14.3828 19.7405 14.4934 20.4114C14.6041 21.0824 14.1313 21.7138 13.4473 21.8224C13.397 21.8224 12.2402 22 11.1437 22L11.1337 21.9802Z"/><path d="M21.8064 13.771C21.9171 13.8105 21.9975 13.919 21.9975 14.0374C21.9975 14.1558 21.9271 14.2643 21.8165 14.3137L20.1366 15.0339C20.8709 17.4809 19.6437 20.0759 17.2597 21.1119C17.0786 21.1908 16.8875 21.2599 16.6964 21.3092C16.5757 21.3487 16.4349 21.3092 16.3645 21.2007L16.3343 21.1514C16.294 21.0527 16.3041 20.9442 16.3645 20.8554C17.31 19.5727 17.5011 17.9052 16.8573 16.4449L15.2077 17.1553C15.097 17.2046 14.9662 17.175 14.8757 17.0961C14.7852 17.0172 14.755 16.8889 14.8053 16.7804L16.4248 12.656C16.6059 12.1923 17.139 11.9654 17.6017 12.143L21.8064 13.7611V13.771Z"/></svg>';
-const SPINFO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11C12.69 11 13.25 11.56 13.25 12.25V15.5801C13.25 16.27 12.69 16.8301 12 16.8301C11.31 16.8301 10.75 16.27 10.75 15.5801V12.25C10.75 11.56 11.31 11 12 11Z"/><path d="M12 7.42969C12.6899 7.42969 13.2499 7.9898 13.25 8.67969C13.25 9.36969 12.69 9.92969 12 9.92969C11.31 9.92969 10.75 9.36969 10.75 8.67969C10.7501 7.9898 11.3101 7.42969 12 7.42969Z"/><path fill-rule="evenodd" d="M12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2ZM12 4.5C7.86 4.5 4.5 7.86 4.5 12C4.5 16.14 7.86 19.5 12 19.5C16.14 19.5 19.5 16.14 19.5 12C19.5 7.86 16.14 4.5 12 4.5Z"/></svg>';
 
 /* merchants inside a category for a month: fixed amounts first (autopays), the rest split by weight; always sums to the bar */
 function spMerch(ci,mi){
-  const c=SPCAT[ci], tot=SPMON[mi].v[ci];
-  if(c.fx){ const rest=tot-c.fx.reduce((a,b)=>a+b,0); return c.mer.map((n,i)=>({n,v:i?c.fx[i]:rest})).filter(x=>x.v>0); }
+  const c=SPCAT[ci], tot=spMon(mi).v[ci];
+  if(c.fx){ const fx=c.fx.map(v=>Math.round(v*spF())), rest=tot-fx.reduce((a,b)=>a+b,0);
+    return c.mer.map((n,i)=>({n,v:i?fx[i]:rest})).filter(x=>x.v>0); }
   let left=tot; return c.mer.map((n,i)=>{ const v=i===c.mer.length-1?left:Math.round(tot*c.w[i]); left-=v; return {n,v}; });
 }
-const spCredit=(mi,ci)=>ci<0?SPCAT.reduce((a,c,i)=>a+Math.round(SPMON[mi].v[i]*c.cr),0):Math.round(SPMON[mi].v[ci]*SPCAT[ci].cr);
+/* credit share: a bank account is never credit, a credit card always is; all accounts mixes by category */
+const spCredit=(mi,ci)=>{ const a=SPACC[SP.ai], v=spMon(mi).v;
+  if(a.t) return a.t==='cc'?(ci<0?spTot(mi):v[ci]):0;
+  return ci<0?SPCAT.reduce((s,c,i)=>s+Math.round(v[i]*c.cr),0):Math.round(v[ci]*SPCAT[ci].cr); };
 const spCount=(mi,ci)=>ci<0?SPCAT.reduce((a,_,i)=>a+spMerch(i,mi).length,0):spMerch(ci,mi).length;
 
 /* bar heights: one fixed scale for every month, so switching months shows real growth or shrink */
@@ -56,18 +71,21 @@ const BAR_H=208, BAR_MIN=52;
 const spH=(v,mx=SPMAX)=>Math.round(BAR_MIN+(BAR_H-BAR_MIN)*v/mx); /* each month scales to its own top category: no month-to-month comparison */
 
 function spendsScreen(m){
-  const mi=SP.mi;
   const cols=SPCAT.map((c,i)=>`<button class="sp-col" data-i="${i}" style="--c:${c.c}" aria-label="${c.n}" aria-pressed="false">
-     <i class="sp-hatch"></i><span class="sp-bar"><span class="sp-ic">${spIcon(c.k)}</span></span></button>`).join('');
+     <span class="sp-bar"><span class="sp-ic">${spIcon(c.k)}</span></span></button>`).join('');
+  const mons=[...SPMON.map((x,i)=>`<button class="sp-mp" data-mi="${i}" aria-label="${x.n} 2026">${x.n.slice(0,3)}</button>`),
+    ...SPNEXT.map(n=>`<button class="sp-mp" disabled aria-label="${n} 2027, not yet">${n.slice(0,3)}</button>`)].join('');
   return `${fTop(m)}<div class="f-body sp">
-   <div class="sp-mon"><button class="sp-mb" aria-haspopup="dialog"><span>${SPMON[mi].n} 2026</span><i style="--chv:url(${A('light','imgInterfaceChevron')})"></i></button></div>
-   <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1><div class="sp-cmp"></div></div>
+   <div class="sp-acc"><button class="sp-ab" aria-haspopup="dialog"><span></span><i style="--chv:url(${FA('light','chevron-down-16.svg')})"></i></button></div>
+   <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1>
+    <div class="sp-cmp"><div class="sp-rot"><span class="sp-cl1"></span>
+     <button class="sp-vi" tabindex="-1" aria-hidden="true"><i class="sp-sh" style="--shm:url(${FA('light','shimmer.svg')})"></i><span>View insights</span><i class="sp-vc" style="--chv:url(${FA('light','chevron-left-16.svg')})"></i></button></div></div></div>
    <div class="sp-read" aria-live="polite"><b></b><span></span></div>
    <div class="sp-bars" role="group" aria-label="Spends by category. Press and slide to compare">${cols}</div>
+   <div class="sp-mons" role="group" aria-label="Month">${mons}</div>
    <div class="sp-hint">Press and slide across the bars</div>
-   <div class="sp-lh"><span class="f-sh">Spending by category</span><button class="sp-clr" hidden>Show all</button></div>
-   <div class="sp-list"></div>
-   <div class="sp-pc"></div>
+   <div class="sp-cat"><div class="sp-lh"><span class="f-sh">Spending by category</span><button class="sp-clr" hidden>Show all</button></div>
+   <div class="sp-list"></div></div>
    <div class="sp-paid"></div>
   </div>`;
 }
@@ -86,17 +104,15 @@ function spPct(now,prev){ if(!prev) return ''; const p=Math.round((now-prev)/pre
   return `<span class="sp-ch ${p>0?'up':'dn'}">${p>0?'↑':'↓'} ${Math.abs(p)}%</span>`; }
 
 function spUpdate(root,first){
-  const mi=SP.mi, sel=SP.sel, mon=SPMON[mi], prev=SPMON[mi-1], tot=spTot(mi);
+  const mi=SP.mi, sel=SP.sel, mon=spMon(mi), prev=SPMON[mi-1], tot=spTot(mi);
   spMonths(root);
   tweenNum(root.querySelector('.sp-tot'),tot);
-  const cmp=root.querySelector('.sp-cmp');
-  if(prev){ const d=tot-spPrevSame(mi); cmp.innerHTML=`<span class="${d>0?'up':'dn'}">${inr(Math.abs(d))} ${d>0?'more':'less'} than last month</span>`; } else cmp.innerHTML=`<span>First month on MyUPI</span>`;
+  root.querySelector('.sp-cl1').textContent=prev?(d=>`${inr(Math.abs(d))} ${d>0?'more':'less'} than last month`)(tot-spPrevSame(mi)):'First month on MyUPI';
   /* bars */
   root.querySelector('.sp-bars').classList.toggle('has',sel>=0);
   root.querySelectorAll('.sp-col').forEach((col,i)=>{
-    const h=spH(mon.v[i],Math.max(...mon.v)), ph=0;
+    const h=spH(mon.v[i],Math.max(...mon.v));
     col.style.setProperty('--h',(first?BAR_MIN:h)+'px');
-    col.style.setProperty('--ph',(prev&&ph>h?ph:0)+'px');
     col.classList.toggle('on',i===sel); col.setAttribute('aria-pressed',i===sel);
     col.setAttribute('aria-label',`${SPCAT[i].n}, ${inr(mon.v[i])}`);
   });
@@ -104,36 +120,36 @@ function spUpdate(root,first){
   const r=root.querySelector('.sp-read b'), rs=root.querySelector('.sp-read span');
   if(sel<0){ cancelAnimationFrame(r._raf); r.dataset.v=''; r.textContent='6 categories'; rs.textContent=`· ${spCount(mi,-1)} merchants`; }
   else { tweenNum(r,mon.v[sel],240); rs.textContent=`on ${SPCAT[sel].n} · ${Math.round(mon.v[sel]/tot*100)}%`; }
-  spPace(root); spList(root); spPaid(root);
+  spList(root); spPaid(root);
 }
-/* spent so far vs where last month was by the same day (month in progress only), and the self transfers left out */
-/* Insights card: what you paid, a bar against last month (by this date while the month runs), the self-transfer note, then full insights */
-function spPace(root){
-  const mi=SP.mi, prev=SPMON[mi-1], tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
-  let cmp='';
-  if(prev){ const usual=spPrevSame(mi), d=tot-usual, sc=Math.max(tot,usual);
-    cmp=`<div class="sp-cb${d>0?' over':''}" role="img" aria-label="${inr(tot)} against ${inr(usual)} in ${prev.n}"><i class="pv${usual<tot?' top':''}" style="width:${(usual/sc*100).toFixed(1)}%"></i><i class="nw${usual<tot?'':' top'}" style="width:${(tot/sc*100).toFixed(1)}%"></i></div>
-     <div class="sp-cl"><span><i class="nw"></i>${live?'This month':SPMON[mi].n}</span><span><i class="pv"></i>${prev.n}${live?' by today':''} · ${inr(usual)}</span></div>`; }
-  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>${cmp}</div>
-   <button class="sp-ins"><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
-}
-/* month: the title opens a sheet of every month; picking one closes it */
+/* top row: the account filter (title centres on its own text, the chevron hangs off the right) */
 function spMonths(root){
-  const b=root.querySelector('.sp-mb'); if(!b) return;
-  b.querySelector('span').textContent=`${SPMON[SP.mi].n} 2026`; b.setAttribute('aria-label',`${SPMON[SP.mi].n} 2026. Change month`);
+  const a=SPACC[SP.ai], b=root.querySelector('.sp-ab');
+  b.querySelector('span').textContent=a.n; b.setAttribute('aria-label',`${a.n}. Change account`);
+  root.querySelectorAll('.sp-mp[data-mi]').forEach(p=>{ const on=+p.dataset.mi===SP.mi; p.classList.toggle('on',on); p.setAttribute('aria-pressed',on); });
 }
-function spMonthSheet(){
-  const rows=SPMON.map((x,i)=>i).reverse().map(i=>`<button class="ss-ro sp-mrow" role="radio" aria-checked="${SP.mi===i}" data-mi="${i}"><span>${SPMON[i].n} 2026</span>${ssRadio(SP.mi===i)}</button>`).join('');
-  return `<div class="f-sb ss-sc"><h2 class="ss-st">Choose month</h2><div class="ss-ros sp-mros" role="radiogroup" aria-label="Choose month">${rows}</div></div>`;
+function spAccSheet(m){
+  const row=(a,i)=>`<button class="ss-ro sp-arow" role="radio" aria-checked="${SP.ai===i}" data-ai="${i}">${mark(a.k,m,'l40')}<span class="sp-at"><b>${a.n}</b><span>${a.s}</span></span>${ssRadio(SP.ai===i)}</button>`;
+  const grp=(t,f)=>`<div class="sp-ag">${t}</div>`+SPACC.map((a,i)=>f(a)?row(a,i):'').join('');
+  return `<div class="f-sb ss-sc"><h2 class="ss-st">Choose account</h2><div class="ss-ros sp-aros" role="radiogroup" aria-label="Choose account">
+   ${row(SPACC[0],0)}${grp('Bank accounts',a=>a.t==='bank')}${grp('Credit cards',a=>a.t==='cc')}</div></div>`;
+}
+/* the line under the total turns over, forever: comparison → View insights → comparison… */
+function spRotate(root){
+  clearInterval(spRotate.t);
+  const rot=root.querySelector('.sp-rot'), vi=root.querySelector('.sp-vi'); let on=false;
+  spRotate.t=setInterval(()=>{ if(!rot.isConnected) return clearInterval(spRotate.t);
+    if(rot.matches(':hover,:focus-within')&&on) return;
+    on=!on; rot.classList.toggle('alt',on); vi.tabIndex=on?0:-1; vi.setAttribute('aria-hidden',!on); },3000);
 }
 function spSelfSheet(){
   const mi=SP.mi;
   return `<div class="f-sb"><div class="f-txt"><h2>Self transfers aren't counted</h2>
-   <p>Money you move between your own bank accounts isn't spending, so it's left out of your totals. In ${SPMON[mi].n} that was ${inr(SPSELF[mi])}.</p></div></div>
+   <p>Money you move between your own bank accounts isn't spending, so it's left out of your totals. In ${SPMON[mi].n} that was ${inr(spSelf(mi))}.</p></div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="done">Okay</button></div></div>`;
 }
 function spList(root){
-  const mi=SP.mi, sel=SP.sel, mon=SPMON[mi], prev=SPMON[mi-1], tot=spTot(mi), m=st.m;
+  const mi=SP.mi, sel=SP.sel, mon=spMon(mi), prev=mi?spMon(mi-1):null, tot=spTot(mi), m=st.m;
   root.querySelector('.sp-lh .f-sh').textContent=sel<0?'Spending by category':SPCAT[sel].n;
   root.querySelector('.sp-clr').hidden=sel<0;
   let rows;
@@ -143,24 +159,24 @@ function spList(root){
       <span class="sp-v"><b>${inr(v)}</b>${prev?spPct(v,prev.v[i]):''}</span></button>`).join('');
   } else {
     const c=SPCAT[sel];
-    rows=spMerch(sel,mi).sort((a,b)=>b.v-a.v).map(x=>`<div class="sp-row mer" style="--c:${c.c}"><span class="sp-av l">${x.n[0]}</span>
+    rows=spMerch(sel,mi).sort((a,b)=>b.v-a.v).map(x=>`<div class="sp-row mer" style="--c:${c.c}"><span class="sp-av">${spIcon(c.k)}</span>
       <span class="sp-d"><b>${x.n}</b><span>${Math.round(x.v/mon.v[sel]*100)}% of this category</span></span><span class="sp-v"><b>${inr(x.v)}</b></span></div>`).join('');
   }
   const L=root.querySelector('.sp-list'); L.innerHTML=rows; L.classList.remove('in'); void L.offsetWidth; L.classList.add('in');
 }
 function spPaid(root){
-  const mi=SP.mi, sel=SP.sel, tot=sel<0?spTot(mi):SPMON[mi].v[sel], cr=spCredit(mi,sel), bk=tot-cr, pc=v=>(v/tot*100).toFixed(1).replace('.0','');
+  const mi=SP.mi, sel=SP.sel, tot=sel<0?spTot(mi):spMon(mi).v[sel], cr=spCredit(mi,sel), bk=tot-cr, pc=v=>(v/tot*100).toFixed(1).replace('.0','');
   root.querySelector('.sp-paid').innerHTML=`<div class="f-sh">How you paid</div>
-   <div class="sp-pbar"><i style="flex:${bk} 0 0"></i>${cr?`<i class="cr" style="flex:${cr} 0 0"></i>`:''}</div>
-   <div class="sp-pr"><i></i><span>Bank account</span><b>${pc(bk)}% · ${inr(bk)}</b></div>
+   <div class="sp-pbar">${bk?`<i style="flex:${bk} 0 0"></i>`:''}${cr?`<i class="cr" style="flex:${cr} 0 0"></i>`:''}</div>
+   <div class="sp-pr"><i></i><span>Bank account</span><b>${bk?pc(bk)+'% · '+inr(bk):'Not used'}</b></div>
    <div class="sp-pr cr"><i></i><span>Credit</span><b>${cr?pc(cr)+'% · '+inr(cr):'Not used'}</b></div>`;
 }
 
 function spMount(root,fromHome){
-  if(fromHome) SP={mi:SPMON.length-1,sel:-1};
+  if(fromHome) SP={mi:SPMON.length-1,sel:-1,ai:0};
   spUpdate(root,!CALMSP.matches);
   if(!CALMSP.matches) requestAnimationFrame(()=>requestAnimationFrame(()=>{ root.querySelector('.sp-bars').classList.add('grow'); spUpdate(root,false); }));
-  spWire(root);
+  spWire(root); spRotate(root);
 }
 
 /* ---------- press and slide (spring-loaded: the selection follows the finger, stays when you lift) ---------- */
@@ -211,28 +227,29 @@ function spWire(root){
   bars.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
     const i=Math.max(0,Math.min(SPCAT.length-1,(SP.sel<0?0:SP.sel)+(e.key==='ArrowRight'?1:-1))); SP.sel=i; spUpdate(root,false); bars.children[i].focus(); });
   root.addEventListener('click',e=>{
-    if(e.target.closest('.sp-mb')){ openFlowSheet(spMonthSheet()); return; }
-    const mr=e.target.closest('.sp-mrow'); if(mr){ const i=+mr.dataset.mi, sh=mr.closest('.f-sheet');
-      sh.querySelectorAll('.sp-mrow').forEach(r=>{ const on=r===mr; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
-      setTimeout(()=>{ closeFlowSheet(); if(i!==SP.mi){ SP.mi=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
+    if(e.target.closest('.sp-ab')){ openFlowSheet(spAccSheet(st.m)); return; }
+    const ar=e.target.closest('.sp-arow'); if(ar){ const i=+ar.dataset.ai, sh=ar.closest('.f-sheet');
+      sh.querySelectorAll('.sp-arow').forEach(r=>{ const on=r===ar; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
+      setTimeout(()=>{ closeFlowSheet(); if(i!==SP.ai){ SP.ai=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
+    const mp=e.target.closest('.sp-mp[data-mi]'); if(mp){ const i=+mp.dataset.mi; if(i!==SP.mi){ SP.mi=i; SP.sel=-1; spUpdate(root,false); } return; }
+    if(e.target.closest('.sp-vi')){ openFlowSheet(spInsights()); return; }
     const row=e.target.closest('.sp-row[data-ci]'); if(row){ SP.sel=+row.dataset.ci; spUpdate(root,false); root.querySelector('.sp-read').scrollIntoView({behavior:CALMSP.matches?'auto':'smooth',block:'center'}); return; }
     if(e.target.closest('.sp-clr')){ SP.sel=-1; spUpdate(root,false); return; }
-    if(e.target.closest('.sp-ins')) openFlowSheet(spInsights());
     if(e.target.closest('.sp-self')) openFlowSheet(spSelfSheet());
   });
 }
 
 /* ---------- Insights (plain sentences from the month's numbers) ---------- */
 function spInsights(){
-  const mi=SP.mi, mon=SPMON[mi], prev=SPMON[mi-1], tot=spTot(mi);
+  const mi=SP.mi, mon=spMon(mi), prev=mi?spMon(mi-1):null, tot=spTot(mi);
   const top=mon.v.indexOf(Math.max(...mon.v)), low=mon.v.indexOf(Math.min(...mon.v));
   const items=[[`${SPCAT[top].n} is ${Math.round(mon.v[top]/tot*100)}% of your spends`,`${inr(mon.v[top])} across ${spMerch(top,mi).length} merchants in ${mon.n}.`]];
   if(prev){ const d=tot-spTot(mi-1); const dd=mon.v.map((v,i)=>v-prev.v[i]); const big=dd.reduce((b,v,i)=>Math.abs(v)>Math.abs(dd[b])?i:b,0);
     items.push([`You spent ${inr(Math.abs(d))} ${d>0?'more':'less'} than ${prev.n}`,`The biggest change was ${SPCAT[big].n} (${dd[big]>0?'+':'−'}${inr(Math.abs(dd[big]))}).`]); }
   const cr=spCredit(mi,-1); items.push([`${Math.round(cr/tot*100)}% of your spends went on credit`,`${inr(cr)} through UPI on credit, the rest from your bank account.`]);
   items.push([`${SPCAT[low].n} was your lowest`,`${inr(mon.v[low])} this month.`]);
-  items.push([`${inr(SPSELF[mi])} in self transfers left out`,`Money moved between your own accounts isn’t spending, so it’s not in your totals.`]);
-  return `<div class="f-sb"><div class="sp-it"><h2 style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</h2><p class="sp-ic2">${mon.n} 2026 · based on your UPI payments across all apps</p>
+  items.push([`${inr(spSelf(mi))} in self transfers left out`,`Money moved between your own accounts isn’t spending, so it’s not in your totals.`]);
+  return `<div class="f-sb"><div class="sp-it"><h2 style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</h2><p class="sp-ic2">${mon.n} 2026 · ${SP.ai?SPACC[SP.ai].n+' · ':''}based on your UPI payments across all apps</p>
    ${items.map(([a,b])=>`<div class="sp-ii"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="done">Done</button></div></div>`;
 }

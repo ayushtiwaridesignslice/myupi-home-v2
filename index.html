@@ -432,44 +432,47 @@ img{display:block;-webkit-user-drag:none}
 .ap-hero span{font-size:12px;line-height:16px;color:var(--t3)}
 .ap-tag.ps{background:var(--warnS);color:var(--warn)}
 
-/* ---------- Spends analytics ---------- */
-.f-spends .sp{padding-bottom:32px}
-.sp-mon{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 24px}
-.sp-arr{width:40px;height:40px;border-radius:50%;border:0;background:var(--sub);display:grid;place-items:center;cursor:pointer;transition:opacity .15s,transform .15s}
-.sp-arr img{width:20px;height:20px}
-.sp-arr.prev img{transform:rotate(180deg)}
-.sp-arr:active{transform:scale(.92)}
-.sp-arr:disabled{opacity:.35;cursor:default}
-.sp-mn{width:148px;text-align:center;overflow:hidden;font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-mn span{display:block}
-.sp-mn .fr{animation:sp-in-r .32s cubic-bezier(.32,.72,0,1)}
-.sp-mn .fl{animation:sp-in-l .32s cubic-bezier(.32,.72,0,1)}
-@keyframes sp-in-r{from{transform:translateX(24px);opacity:0}}
-@keyframes sp-in-l{from{transform:translateX(-24px);opacity:0}}
-.sp-hero{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 24px 0;letter-spacing:.02em;text-align:center}
-.sp-hero p{font-size:14px;line-height:20px;color:var(--t3)}
-.sp-tot{font:500 40px/48px Rubik,sans-serif;letter-spacing:0;color:var(--t1);font-variant-numeric:tabular-nums}
-.sp-cmp{font-size:14px;line-height:20px;color:var(--t3)}
-.sp-cmp .up{color:var(--neg)}
-.sp-cmp .dn{color:var(--pos)}
-.sp-ins{display:flex;align-items:center;gap:8px;margin:16px auto 0;height:40px;padding:0 16px 0 14px;border-radius:100px;border:1px solid var(--line);background:var(--sub);font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer;transition:transform .15s}
-.sp-ins:active{transform:scale(.96)}
-.sp-ins i,.sp-it h2 i{display:block;width:16px;height:16px;background:var(--cta);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
-.sp-read{padding:32px 24px 12px;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;letter-spacing:.02em}
-.sp-read b{font:500 18px/24px Rubik,sans-serif;color:var(--t1);font-variant-numeric:tabular-nums;flex:none}
-.sp-read span{font-size:14px;line-height:20px;color:var(--t3);overflow:hidden;text-overflow:ellipsis}
+/* ---------- Spends analytics (rebuilt 2026-12-29 from Figma 242:64884 light / 242:64540 dark) ----------
+   DLS 2.0 type: H4 16/20 M · Display 40/56 M −1% · Button Normal 16/24 M · Body Normal 16/24 R · Body Small 14/20 R
+   Button Small 14/20 M · Caption 12/16 R · Metadata 10/12 R 4% upper. Text: --t1 primary, --t2 secondary, --t3 tertiary */
+.f-spends .sp{padding-bottom:48px}
+.sp{letter-spacing:.02em}
 
-/* bars: tinted pill per category, icon at the foot, hatched cap = where last month reached when it was higher */
+/* account filter: 36 row, H4 primary + 16 chevron (tertiary). Title centres on its own text; chevron hangs off the right */
+.sp-acc{display:flex;justify-content:center;padding:0 24px}
+.sp-ab{position:relative;display:block;padding:8px 0;border:0;background:none;font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-ab:active{opacity:.6}
+.sp-ab i{position:absolute;left:calc(100% + 4px);top:50%;width:16px;height:16px;margin-top:-8px;background:var(--t3);-webkit-mask:var(--chv) center/16px 16px no-repeat;mask:var(--chv) center/16px 16px no-repeat}
+
+/* total: 24 top, 8 gaps. Label Body Small secondary · amount Display primary · 28 rotating line */
+.sp-hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 24px 0;text-align:center}
+.sp-hero p{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+.sp-tot{font:500 40px/56px Rubik,sans-serif;letter-spacing:-.01em;color:var(--t1);font-variant-numeric:tabular-nums}
+.sp-cmp{height:28px;padding-top:4px;overflow:hidden;max-width:100%}
+.sp-rot{display:flex;flex-direction:column;align-items:center;transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.sp-rot>*{flex:none;height:20px;transition:opacity .3s}
+.sp-rot.alt{transform:translateY(-20px)}
+.sp-rot.alt .sp-cl1,.sp-rot:not(.alt) .sp-vi{opacity:0}
+.sp-cl1{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--iBl);white-space:nowrap}
+.sp-vi{display:flex;align-items:center;gap:4px;padding:0;border:0;background:none;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-vi:active{opacity:.6}
+.sp-sh,.sp-vc{width:16px;height:16px;flex:none}
+.sp-sh{background:var(--cta);-webkit-mask:var(--shm) center/16px 16px no-repeat;mask:var(--shm) center/16px 16px no-repeat}
+.sp-vc{transform:rotate(180deg);background:var(--t3);-webkit-mask:var(--chv) center/16px 16px no-repeat;mask:var(--chv) center/16px 16px no-repeat}
+
+/* readout: 40 top, 16 bottom, 8 gap, baseline. Button Normal primary + Body Small tertiary */
+.sp-read{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:40px 24px 16px;white-space:nowrap;overflow:hidden}
+.sp-read b{flex:none;font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);font-variant-numeric:tabular-nums}
+.sp-read span{overflow:hidden;text-overflow:ellipsis;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
+
+/* bars (unchanged behaviour): tinted pill per category, icon at the foot */
 .sp-bars{display:flex;align-items:flex-end;gap:8px;height:224px;padding:0 24px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sp-col{position:relative;flex:1;height:100%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sp-col:focus-visible{outline:2px solid var(--cta);outline-offset:3px;border-radius:16px}
-.sp-bar,.sp-hatch{position:absolute;left:0;right:0;bottom:0;border-radius:16px}
-.sp-bar{height:var(--h);background:color-mix(in srgb,var(--c) 18%,var(--bg));display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;
+.sp-bar{position:absolute;left:0;right:0;bottom:0;height:var(--h);border-radius:16px;background:color-mix(in srgb,var(--c) 18%,var(--bg));display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;
   transition:height .55s cubic-bezier(.32,.72,0,1),background-color .2s,box-shadow .25s,opacity .2s,transform .2s cubic-bezier(.32,.72,0,1)}
-.sp-hatch{height:var(--ph);opacity:.55;transition:height .55s cubic-bezier(.32,.72,0,1),opacity .2s;
-  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,transparent) 0 2px,transparent 2px 7px)}
 .dk .sp-bar{background:color-mix(in srgb,var(--c) 26%,var(--bg))}
-.sp-ic{width:22px;height:22px;color:var(--c);transition:transform .2s cubic-bezier(.32,.72,0,1)}
+.sp-ic{width:24px;height:24px;color:var(--c);transition:transform .2s cubic-bezier(.32,.72,0,1)}
 .sp-ic svg{width:100%;height:100%;display:block}
 .sp-col[data-i="5"]{--c:#8d939b}
 .dk .sp-col[data-i="5"]{--c:#a3a9b1}
@@ -477,192 +480,84 @@ img{display:block;-webkit-user-drag:none}
 .sp-bars.grow .sp-col:nth-child(2) .sp-bar{transition-delay:.03s}.sp-bars.grow .sp-col:nth-child(3) .sp-bar{transition-delay:.06s}
 .sp-bars.grow .sp-col:nth-child(4) .sp-bar{transition-delay:.09s}.sp-bars.grow .sp-col:nth-child(5) .sp-bar{transition-delay:.12s}.sp-bars.grow .sp-col:nth-child(6) .sp-bar{transition-delay:.15s}
 .sp-bars.has .sp-bar{transition-delay:0s!important}
-/* selection: the chosen bar glows and lifts, the rest step back */
-.sp-bars.has .sp-col:not(.on) .sp-bar,.sp-bars.has .sp-col:not(.on) .sp-hatch{opacity:.38}
+.sp-bars.has .sp-col:not(.on) .sp-bar{opacity:.38}
 .sp-col.on .sp-bar{background:color-mix(in srgb,var(--c) 42%,var(--bg));transform:translateY(-4px);
   box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent),0 10px 28px -6px color-mix(in srgb,var(--c) 65%,transparent)}
 .dk .sp-col.on .sp-bar{background:color-mix(in srgb,var(--c) 55%,var(--bg))}
 .sp-col.on .sp-ic{transform:scale(1.14)}
 .dk .sp-col.on .sp-ic{color:#fff}
 .sp-bars.scrub .sp-bar{transition-duration:.55s,.12s,.15s,.12s,.15s}
-.sp-hint{padding:12px 24px 0;font-size:12px;line-height:16px;color:var(--t3);text-align:center;letter-spacing:.02em}
 
-/* list */
-.sp-lh{display:flex;align-items:center;justify-content:space-between;padding:28px 24px 0 0}
-.sp-lh .f-sh{padding-top:0;padding-bottom:0}
-.sp-clr{border:0;background:none;padding:8px 0 8px 12px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--cta);cursor:pointer}
+/* month strip (slice's month tracker): Caption labels, the month shown is a filled pill, months to come are disabled */
+.sp-mons{display:flex;gap:4px;padding:16px 24px 0}
+.sp-mp{flex:1;min-width:0;height:28px;padding:0;border:0;border-radius:100px;background:none;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s}
+.sp-mp.on{background:var(--cta);color:#fff;font-weight:500}
+.sp-mp:disabled{color:var(--dis2);cursor:default}
+.sp-mp:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+
+/* hint: 16 top, Caption tertiary */
+.sp-hint{padding:16px 24px 0;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3);text-align:center;transition:opacity .3s}
+.sp-hint.bye{opacity:0}
+
+/* spending by category: 32 top, Metadata header (+ Button Small "Show all"), 76 rows */
+.sp-cat{padding-top:32px}
+.sp-lh{display:flex;align-items:center;justify-content:space-between;padding-right:24px}
+.sp-lh .f-sh{flex:1;min-width:0;padding:8px 24px}
+.sp-clr{border:0;background:none;padding:4px 0 4px 12px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--cta);cursor:pointer}
 .sp-list.in{animation:sp-fade .24s cubic-bezier(.32,.72,0,1)}
 @keyframes sp-fade{from{opacity:0;transform:translateY(6px)}}
-.sp-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 24px;border:0;background:none;font:inherit;color:inherit;text-align:left;letter-spacing:.02em;cursor:pointer}
+.sp-row{display:flex;align-items:center;gap:12px;width:100%;padding:16px 24px;border:0;background:none;font:inherit;color:inherit;text-align:left;letter-spacing:.02em;cursor:pointer}
 .sp-row.mer{cursor:default}
-.sp-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--c)}
-.dk .sp-av{background:color-mix(in srgb,var(--c) 24%,var(--bg))}
+.sp-av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c)}
+.dk .sp-av{background:color-mix(in srgb,var(--c) 22%,var(--bg))}
 .sp-av svg{width:20px;height:20px}
-.sp-av.l{font:500 16px/1 Rubik,sans-serif}
 .sp-row[data-ci="5"],.sp-row.mer[style*="#a3a9b1"]{--c:#8d939b}
-.sp-d{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.sp-d b{font-size:16px;line-height:24px;font-weight:400;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sp-d span{font-size:12px;line-height:16px;color:var(--t2)}
-.sp-v{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
-.sp-v b{font-size:16px;line-height:24px;font-weight:400;color:var(--t1)}
-.sp-ch{font-size:12px;line-height:16px;color:var(--t3)}
+.sp-d{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sp-d b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-d span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+.sp-v{flex:none;height:44px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.sp-v b{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);font-variant-numeric:tabular-nums}
+.sp-ch{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
 .sp-ch.up{color:var(--neg)}
 .sp-ch.dn{color:var(--pos)}
+/* merchants of the chosen category: Body Normal name + amount, amount centred */
+.sp-row.mer .sp-d b,.sp-row.mer .sp-v b{font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em}
+.sp-row.mer .sp-v{justify-content:center}
 
-/* how you paid */
-.sp-paid{margin:24px 24px 0;padding:20px 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-.sp-paid .f-sh{padding:0 20px}
-.sp-ps{padding:4px 20px 0;font-size:14px;line-height:20px;color:var(--t3);letter-spacing:.02em}
-.sp-pbar{display:flex;gap:4px;height:12px;margin:16px 20px 8px}
-.sp-pbar i{border-radius:4px;background:#257de0;transition:flex-grow .45s cubic-bezier(.32,.72,0,1)}
+/* how you paid: 24 around, card 16 top/bottom, 24 inside */
+.sp-paid{margin:24px 24px 0;padding:16px 0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.sp-paid .f-sh{padding:8px 24px 4px}
+.sp-pbar{display:flex;gap:4px;height:12px;margin:16px 24px 12px}
+.sp-pbar i{border-radius:8px;background:var(--iBl);transition:flex-grow .45s cubic-bezier(.32,.72,0,1)}
 .sp-pbar i.cr{background:#00b894}
-.sp-pr{display:flex;align-items:center;gap:10px;padding:12px 20px;font-size:14px;line-height:20px;letter-spacing:.02em;color:var(--t1)}
-.sp-pr i{width:8px;height:8px;border-radius:50%;background:#257de0;flex:none}
+.sp-pr{display:flex;align-items:center;gap:12px;padding:12px 24px;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-pr i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--iBl)}
 .sp-pr.cr i{background:#00b894}
 .sp-pr span{flex:1}
-.sp-pr b{font-weight:400;color:var(--t2);font-variant-numeric:tabular-nums}
+.sp-pr b{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);font-variant-numeric:tabular-nums}
 
-/* insights sheet */
+/* account sheet: All accounts, then bank accounts and credit cards; logo 40, name Body Normal, detail Caption secondary */
+.sp-aros{margin-top:8px}
+.sp-aros .ss-ro{width:100%;align-items:center;gap:12px;padding:12px 0}
+.sp-aros .ss-ro>.f-mk{flex:none}
+.sp-aros .sp-at{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sp-aros .ss-ro b{font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-aros .sp-at>span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+.sp-ag{padding:16px 0 4px;font:400 10px/12px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+
+/* insights sheet: H2 title + 24 spark · Caption tertiary note · H4 point + Body Small secondary detail */
 .sp-it{display:flex;flex-direction:column;gap:4px}
 .sp-it h2{display:flex;align-items:center;gap:8px;font:500 24px/32px Rubik,sans-serif;color:var(--t1)}
-.sp-it h2 i{width:22px;height:22px}
-.sp-ic2{font-size:12px;line-height:16px;color:var(--t4);margin-bottom:12px;letter-spacing:.02em}
+.sp-it h2 i{display:block;width:24px;height:24px;background:var(--cta);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.sp-ic2{margin-bottom:12px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
 .sp-ii{display:flex;flex-direction:column;gap:4px;padding:12px 0;letter-spacing:.02em}
-.sp-ii b{font-size:16px;line-height:24px;font-weight:500;color:var(--t1)}
-.sp-ii span{font-size:14px;line-height:20px;color:var(--t2)}
-@media (prefers-reduced-motion:reduce){.sp-bar,.sp-hatch,.sp-pbar i{transition:none!important}.sp-list.in,.sp-mn span{animation:none!important}}
-.sp-hint{transition:opacity .3s}.sp-hint.bye{opacity:0}
-
-/* ---------- DLS 2.0 mapping (2026-12-27): every size is a DLS text style, every gap on the 4/8 scale ----------
-   Display/Small 48/56 M -1% · H3 20/24 M · H4 16/20 M · Body Normal 16/24 R · Body Small 14/20 R · Button Small 14/20 M · Caption 12/16 R · Metadata 10/12 R 4% upper
-   Text: primary --t1 (0.9) for the numbers and names, secondary --t2 (0.7) for labels, tertiary --t3 (0.5) for supporting detail */
-.f-spends .sp{padding-bottom:48px}
-/* month switcher: H4 */
-.sp-mon{padding:8px 24px 0;gap:8px;justify-content:space-between}
-.sp-mn{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-/* hero: label Body Small secondary · total Display/Small primary · comparison Body Small tertiary */
-.sp-hero{padding:24px 24px 0;gap:4px}
-.sp-hero p{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-.sp-tot{font:500 48px/56px Rubik,sans-serif;letter-spacing:-.01em;color:var(--t1)}
-.sp-cmp{margin-top:4px;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-/* Insights pill: Button Small, 16 side padding (12 on the icon side), 16 icon */
-.sp-ins{margin-top:24px;padding:0 16px 0 12px;gap:8px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em}
-/* readout above the bars: H3 primary + Body Small tertiary */
-.sp-read{padding:40px 24px 16px;gap:8px;justify-content:center}
-.sp-read b{font:500 20px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-read span{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-/* bars: 24 icons, 16 inset */
-.sp-bar{padding-bottom:16px}
-.sp-ic{width:24px;height:24px}
-.sp-hint{padding:16px 24px 0;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-/* section headers: Metadata (shared .f-sh) + Button Small action */
-.sp-lh{padding:40px 24px 8px 0}
-.sp-clr{font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em}
-/* category rows: same rhythm as Transactions (16/24 padding, 16 gap, 44 avatar, 4 between lines)
-   name + amount Body Normal primary · subtitle Caption secondary · change Caption tertiary (or the up/down colour) */
-.sp-row{gap:16px;padding:16px 24px}
-.sp-av{width:44px;height:44px}
-.sp-av svg{width:20px;height:20px}
-.sp-av.l{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em}
-.sp-d,.sp-v{gap:4px}
-.sp-d b,.sp-v b{font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-d span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-.sp-ch{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-/* How you paid: back in its card (user choice 2026-12-27) — 24 inset inside, DLS type kept */
-.sp-paid{margin:32px 24px 0;padding:16px 0 4px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-.sp-paid .f-sh{padding:0 16px} /* 16 inset, same as the spent-so-far card (.sp-pc) */
-.sp-ps{padding:4px 24px 0;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-.sp-pbar{height:12px;gap:4px;margin:16px 16px 12px}
-.sp-pr{gap:12px;padding:12px 16px;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-pr b{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-/* Insights sheet: H2 title + 24 icon · Caption tertiary note · H4 point + Body Small secondary detail */
-.sp-it h2 i{width:24px;height:24px}
-.sp-ic2{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-.sp-ii b{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em}
+.sp-ii b{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
 .sp-ii span{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
 
-/* spent so far + self transfers (v2, compact) */
-.sp-pc{margin:32px 24px 0;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);letter-spacing:.02em;display:flex;flex-direction:column;gap:12px}
-.sp-pt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;white-space:nowrap;font-size:12px;line-height:16px;color:var(--t3)}
-.sp-pt b{font:500 14px/20px Rubik,sans-serif;color:var(--t1)}
-.sp-ptr{position:relative;height:6px;margin-top:8px;border-radius:3px;background:var(--slate)}
-.sp-ptr .f{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--pos);transition:width .45s cubic-bezier(.32,.72,0,1)}
-.sp-pace.over .sp-ptr .f{background:var(--warn)}
-.sp-ptr .mk{position:absolute;top:-3px;width:2px;height:12px;margin-left:-1px;border-radius:1px;background:var(--t1)}
-.sp-self{appearance:none;background:none;border:0;padding:0;font-family:Rubik,sans-serif;letter-spacing:.02em;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-size:12px;line-height:16px;color:var(--t3)}
-.sp-self b{font-weight:500;color:var(--t2)}
-.sp-self>span:nth-child(2){flex:1}
-.sp-si,.sp-in{width:16px;height:16px;flex:none;color:var(--t3)}
-.sp-si svg,.sp-in svg{width:100%;height:100%;display:block}
-@media (prefers-reduced-motion:reduce){.sp-ptr .f{transition:none}}
-.sp-cmp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-
-/* ---------- 2026-12-29: month strip replaces the arrows; Insights button folded into an Insights card ---------- */
-/* month: H4 title + 16 chevron (tertiary) opening the month sheet */
-.sp-mon{display:flex;justify-content:center;padding:8px 24px 0}
-.sp-mb{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 12px;border:0;border-radius:100px;background:none;font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer}
-.sp-mb:active{background:var(--sub)}
-.sp-mb i{width:16px;height:16px;transform:rotate(90deg);background:var(--t3);-webkit-mask:var(--chv) center/16px 16px no-repeat;mask:var(--chv) center/16px 16px no-repeat}
-.sp-mros{margin-top:8px}
-.sp-mros .ss-ro{align-items:center;padding:16px 0;font:400 16px/24px Rubik,sans-serif}
-.sp-mros .ss-ro+.ss-ro{border-top:1px solid var(--line)}
-/* hero → readout: without the button, Display total + comparison get a 48 gap to the readout */
-.sp-read{padding-top:48px}
-/* 2026-12-29b: last month's hatch is gone from the bars */
-.sp-hatch{display:none}
-/* top rhythm, text to text: month → hero 40 · comparison → readout 40 · readout → tallest bar 24 */
-.sp-hero{padding-top:32px}
-.sp-read{padding:40px 24px 8px}
-/* Insights card: small and flat. Line Body Small (amount Medium primary), note Caption tertiary, then a divided action row */
-.sp-pc{display:block;margin:32px 24px 0;padding:0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden;gap:0}
-.sp-ib{display:flex;flex-direction:column;gap:4px;padding:16px}
-.sp-ip{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-.sp-ip b{font-weight:500;color:var(--t1)}
-.sp-pc .sp-self{display:flex;align-items:center;gap:4px;width:auto;padding:0;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
-.sp-pc .sp-self .sp-in{width:14px;height:14px;color:var(--t3)}
-.sp-pc .sp-ins{display:flex;align-items:center;gap:8px;width:100%;margin:0;height:auto;padding:12px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
-.sp-pc .sp-ins i{width:16px;height:16px;flex:none;background:var(--t3);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
-.sp-pc .sp-ins span{flex:1}
-.sp-pc .sp-ins:active{transform:none;background:var(--sub)}
-.sp-chv{width:16px;height:16px;flex:none}
-
-/* Insights comparison: two 8px lines, this month (warning when ahead of last month, positive when behind) over last month (slate) */
-.sp-cb{display:flex;flex-direction:column;gap:4px;margin:12px 0 8px}
-.sp-cb i{display:block;height:8px;border-radius:4px;transition:width .45s cubic-bezier(.32,.72,0,1)}
-.sp-cb .nw{background:var(--pos)}.sp-cb.over .nw{background:var(--warn)}
-.sp-cb .pv{background:var(--slate)}
-.sp-cl{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap}
-.sp-cl span{display:flex;align-items:center;gap:6px}
-.sp-cl i{width:8px;height:8px;border-radius:50%;flex:none}
-.sp-cl .nw{background:var(--pos)}.sp-cb.over+.sp-cl .nw{background:var(--warn)}
-.sp-cl .pv{background:var(--slate)}
-@media (prefers-reduced-motion:reduce){.sp-cb i{transition:none}}
-.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#ffffff33}
-
-/* 2026-12-29c: one bar, like How you paid — last month and this month share a 12px track; the shorter one sits on top */
-.sp-cb{position:relative;display:block;height:12px;margin:12px 0 8px}
-.sp-cb i{position:absolute;left:0;top:0;height:12px;border-radius:8px}
-.sp-cb i.top{z-index:1}
-/* divider above View full insights: inset 16 like the content, not edge to edge */
-.sp-pc .sp-ins{position:relative;border-top:0}
-.sp-pc .sp-ins::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--line)}
-.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#3a3e44}
-/* month title centres on its own text; the chevron hangs off the right edge and doesn't count toward centring */
-.sp-mb{position:relative;padding:8px 12px}
-.sp-mb i{position:absolute;left:calc(100% - 8px);top:50%;margin-top:-8px}
-/* comparison is always this month vs last month: two shades of one blue (Decorative/Bold/Blue over Decorative/Subtle/Blue) */
-.sp-cb .nw,.sp-cb.over .nw,.sp-cl .nw,.sp-cb.over+.sp-cl .nw{background:var(--iBl)}
-.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:var(--blS)}
-.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,var(--iBl) 35%,var(--bg))}
-/* 2026-12-29d: Insights card, cleaner — line · bar · legend at 16/12 rhythm; Retail & shopping blues (icon blue on its light bar tint) */
-.sp-pc .sp-ib{gap:0;padding:16px 16px 20px}
-.sp-pc .sp-cb{margin:16px 0 12px}
-.sp-pc .sp-cl{margin:0}
-.sp-cb .nw,.sp-cb.over .nw,.sp-cl .nw,.sp-cb.over+.sp-cl .nw{background:#257de0}
-.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,#257de0 18%,var(--bg))}
-.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,#257de0 26%,var(--bg))}
-.sp-pc .sp-ins{padding:14px 16px}
-.sp-read{padding-top:39px} /* visible ink gap = month → hero gap (49px), measured */
+@media (prefers-reduced-motion:reduce){
+  .sp-bar,.sp-pbar i{transition:none!important}.sp-list.in{animation:none!important}
+  .sp-rot{transition:none}.sp-rot.alt{transform:translateY(-20px)}
+}
 
 /* ---------- Verify payee scanner (always on camera, so always dark; the result sheet follows the app theme) ---------- */
 .ph.scr.f-verify{background:#000;position:relative;overflow:hidden;color:#fff}
@@ -1124,7 +1019,7 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 </div>
 <div class="hint" id="hint" role="status">Tap the logo to switch app, layout or theme</div>
 <script>
-const ASSETS=["assets/dark/imgBell.svg", "assets/dark/imgDevicesMobilePhone.svg", "assets/dark/imgDocumentsContacts.svg", "assets/dark/imgDot.svg", "assets/dark/imgG102.svg", "assets/dark/imgG106.svg", "assets/dark/imgG110.svg", "assets/dark/imgG114.svg", "assets/dark/imgG118.svg", "assets/dark/imgG122.svg", "assets/dark/imgG126.svg", "assets/dark/imgG130.svg", "assets/dark/imgG134.svg", "assets/dark/imgG138.svg", "assets/dark/imgG142.svg", "assets/dark/imgG30.svg", "assets/dark/imgG34.svg", "assets/dark/imgG38.svg", "assets/dark/imgG42.svg", "assets/dark/imgG50.svg", "assets/dark/imgG54.svg", "assets/dark/imgG58.svg", "assets/dark/imgG62.svg", "assets/dark/imgG66.svg", "assets/dark/imgG70.svg", "assets/dark/imgG74.svg", "assets/dark/imgG78.svg", "assets/dark/imgG82.svg", "assets/dark/imgG86.svg", "assets/dark/imgG90.svg", "assets/dark/imgG94.svg", "assets/dark/imgG98.svg", "assets/dark/imgGeneralPrivacy.svg", "assets/dark/imgGeneralShield.svg", "assets/dark/imgGeneralTapToPay.svg", "assets/dark/imgGroup.svg", "assets/dark/imgIcon.svg", "assets/dark/imgIcon1.svg", "assets/dark/imgIcon2.svg", "assets/dark/imgIcon3.svg", "assets/dark/imgImage.svg", "assets/dark/imgImage1.svg", "assets/dark/imgInterfaceAlign.svg", "assets/dark/imgInterfaceChevron.svg", "assets/dark/imgLine1.svg", "assets/dark/imgLogo.svg", "assets/dark/imgLogos.svg", "assets/dark/imgMessagingMessage.svg", "assets/dark/imgMessagingMessage1.svg", "assets/dark/imgSlice.svg", "assets/dark/imgStatusPro.svg", "assets/dark/imgVector.svg", "assets/flows/dark/app-amazonpay.png", "assets/flows/dark/app-cred.png", "assets/flows/dark/app-gpay-40.png", "assets/flows/dark/app-gpay.png", "assets/flows/dark/app-navi.png", "assets/flows/dark/app-phonepe.png", "assets/flows/dark/arrow-in.svg", "assets/flows/dark/arrow-out.svg", "assets/flows/dark/back.svg", "assets/flows/dark/bank-transfer-20.svg", "assets/flows/dark/bank-transfer.svg", "assets/flows/dark/brand-apple.jpg", "assets/flows/dark/brand-groww.png", "assets/flows/dark/brand-hotstar.jpg", "assets/flows/dark/brand-netflix.png", "assets/flows/dark/brand-spotify.png", "assets/flows/dark/check-36.svg", "assets/flows/dark/check-off.svg", "assets/flows/dark/check-on.svg", "assets/flows/dark/dot.svg", "assets/flows/dark/filter.svg", "assets/flows/dark/logo-blue.svg", "assets/flows/dark/logo-hdfc.svg", "assets/flows/dark/logo-hsbc.svg", "assets/flows/dark/logo-karnataka.svg", "assets/flows/dark/logo-slice-40.svg", "assets/flows/dark/logo-slice.svg", "assets/flows/dark/status-error-16.svg", "assets/flows/dark/status-failed-48.svg", "assets/flows/dark/status-pending-16.svg", "assets/flows/dark/status-pending-48.svg", "assets/flows/light/app-amazonpay.png", "assets/flows/light/app-cred.png", "assets/flows/light/app-gpay-40.png", "assets/flows/light/app-gpay.png", "assets/flows/light/app-navi.png", "assets/flows/light/app-phonepe.png", "assets/flows/light/arrow-in.svg", "assets/flows/light/arrow-out.svg", "assets/flows/light/autopay.svg", "assets/flows/light/back.svg", "assets/flows/light/bank-transfer-20.svg", "assets/flows/light/bank-transfer.svg", "assets/flows/light/brand-apple.jpg", "assets/flows/light/brand-groww.png", "assets/flows/light/brand-hotstar.jpg", "assets/flows/light/brand-netflix.png", "assets/flows/light/brand-spotify.png", "assets/flows/light/camera.svg", "assets/flows/light/check-36.svg", "assets/flows/light/check-off.svg", "assets/flows/light/check-on.svg", "assets/flows/light/dot.svg", "assets/flows/light/filter.svg", "assets/flows/light/gallery.svg", "assets/flows/light/logo-blue.svg", "assets/flows/light/logo-hdfc.svg", "assets/flows/light/logo-hsbc.svg", "assets/flows/light/logo-karnataka.svg", "assets/flows/light/logo-slice-40.svg", "assets/flows/light/logo-slice-white.svg", "assets/flows/light/logo-slice.svg", "assets/flows/light/search-back.svg", "assets/flows/light/status-error-16.svg", "assets/flows/light/status-failed-48.svg", "assets/flows/light/status-pending-16.svg", "assets/flows/light/status-pending-48.svg", "assets/hosts/bhim_dark.png", "assets/hosts/bhim_white.png", "assets/hosts/navi_dark.png", "assets/hosts/navi_logo.png", "assets/hosts/paytm_dark.svg", "assets/hosts/paytm_logo.svg", "assets/hosts/phonepe_dark.svg", "assets/hosts/phonepe_logo.svg", "assets/light/imgBell.svg", "assets/light/imgDevicesMobilePhone.svg", "assets/light/imgDocumentsContacts.svg", "assets/light/imgDot.svg", "assets/light/imgG102.svg", "assets/light/imgG106.svg", "assets/light/imgG110.svg", "assets/light/imgG114.svg", "assets/light/imgG118.svg", "assets/light/imgG122.svg", "assets/light/imgG126.svg", "assets/light/imgG130.svg", "assets/light/imgG134.svg", "assets/light/imgG138.svg", "assets/light/imgG142.svg", "assets/light/imgG30.svg", "assets/light/imgG34.svg", "assets/light/imgG38.svg", "assets/light/imgG42.svg", "assets/light/imgG50.svg", "assets/light/imgG54.svg", "assets/light/imgG58.svg", "assets/light/imgG62.svg", "assets/light/imgG66.svg", "assets/light/imgG70.svg", "assets/light/imgG74.svg", "assets/light/imgG78.svg", "assets/light/imgG82.svg", "assets/light/imgG86.svg", "assets/light/imgG90.svg", "assets/light/imgG94.svg", "assets/light/imgG98.svg", "assets/light/imgGeneralPrivacy.svg", "assets/light/imgGeneralShield.svg", "assets/light/imgGeneralTapToPay.svg", "assets/light/imgGroup.svg", "assets/light/imgIcon.svg", "assets/light/imgIcon1.svg", "assets/light/imgIcon2.svg", "assets/light/imgIcon3.svg", "assets/light/imgImage.svg", "assets/light/imgImage1.svg", "assets/light/imgInterfaceChevron.svg", "assets/light/imgLine1.svg", "assets/light/imgLogo.svg", "assets/light/imgLogos.svg", "assets/light/imgMessagingMessage.svg", "assets/light/imgMessagingMessage1.svg", "assets/light/imgSendMask.svg", "assets/light/imgSlice.svg", "assets/light/imgStatusPro.svg", "assets/light/imgTypeCentre.svg", "assets/light/imgVector.svg", "assets/safety/complaint.svg", "assets/safety/switch.svg", "assets/safety/upi-number.svg", "assets/safety/verify.svg", "assets/verify/actions.svg", "assets/verify/search.svg", "assets/verify/tap-to-pay.svg"];
+const ASSETS=["assets/dark/imgBell.svg", "assets/dark/imgDevicesMobilePhone.svg", "assets/dark/imgDocumentsContacts.svg", "assets/dark/imgDot.svg", "assets/dark/imgG102.svg", "assets/dark/imgG106.svg", "assets/dark/imgG110.svg", "assets/dark/imgG114.svg", "assets/dark/imgG118.svg", "assets/dark/imgG122.svg", "assets/dark/imgG126.svg", "assets/dark/imgG130.svg", "assets/dark/imgG134.svg", "assets/dark/imgG138.svg", "assets/dark/imgG142.svg", "assets/dark/imgG30.svg", "assets/dark/imgG34.svg", "assets/dark/imgG38.svg", "assets/dark/imgG42.svg", "assets/dark/imgG50.svg", "assets/dark/imgG54.svg", "assets/dark/imgG58.svg", "assets/dark/imgG62.svg", "assets/dark/imgG66.svg", "assets/dark/imgG70.svg", "assets/dark/imgG74.svg", "assets/dark/imgG78.svg", "assets/dark/imgG82.svg", "assets/dark/imgG86.svg", "assets/dark/imgG90.svg", "assets/dark/imgG94.svg", "assets/dark/imgG98.svg", "assets/dark/imgGeneralPrivacy.svg", "assets/dark/imgGeneralShield.svg", "assets/dark/imgGeneralTapToPay.svg", "assets/dark/imgGroup.svg", "assets/dark/imgIcon.svg", "assets/dark/imgIcon1.svg", "assets/dark/imgIcon2.svg", "assets/dark/imgIcon3.svg", "assets/dark/imgImage.svg", "assets/dark/imgImage1.svg", "assets/dark/imgInterfaceAlign.svg", "assets/dark/imgInterfaceChevron.svg", "assets/dark/imgLine1.svg", "assets/dark/imgLogo.svg", "assets/dark/imgLogos.svg", "assets/dark/imgMessagingMessage.svg", "assets/dark/imgMessagingMessage1.svg", "assets/dark/imgSlice.svg", "assets/dark/imgStatusPro.svg", "assets/dark/imgVector.svg", "assets/flows/dark/app-amazonpay.png", "assets/flows/dark/app-cred.png", "assets/flows/dark/app-gpay-40.png", "assets/flows/dark/app-gpay.png", "assets/flows/dark/app-navi.png", "assets/flows/dark/app-phonepe.png", "assets/flows/dark/arrow-in.svg", "assets/flows/dark/arrow-out.svg", "assets/flows/dark/back.svg", "assets/flows/dark/bank-transfer-20.svg", "assets/flows/dark/bank-transfer.svg", "assets/flows/dark/brand-apple.jpg", "assets/flows/dark/brand-groww.png", "assets/flows/dark/brand-hotstar.jpg", "assets/flows/dark/brand-netflix.png", "assets/flows/dark/brand-spotify.png", "assets/flows/dark/check-36.svg", "assets/flows/dark/check-off.svg", "assets/flows/dark/check-on.svg", "assets/flows/dark/dot.svg", "assets/flows/dark/filter.svg", "assets/flows/dark/logo-blue.svg", "assets/flows/dark/logo-hdfc.svg", "assets/flows/dark/logo-hsbc.svg", "assets/flows/dark/logo-karnataka.svg", "assets/flows/dark/logo-slice-40.svg", "assets/flows/dark/logo-slice.svg", "assets/flows/dark/status-error-16.svg", "assets/flows/dark/status-failed-48.svg", "assets/flows/dark/status-pending-16.svg", "assets/flows/dark/status-pending-48.svg", "assets/flows/light/app-amazonpay.png", "assets/flows/light/app-cred.png", "assets/flows/light/app-gpay-40.png", "assets/flows/light/app-gpay.png", "assets/flows/light/app-navi.png", "assets/flows/light/app-phonepe.png", "assets/flows/light/arrow-in.svg", "assets/flows/light/arrow-out.svg", "assets/flows/light/autopay.svg", "assets/flows/light/back.svg", "assets/flows/light/bank-transfer-20.svg", "assets/flows/light/bank-transfer.svg", "assets/flows/light/brand-apple.jpg", "assets/flows/light/brand-groww.png", "assets/flows/light/brand-hotstar.jpg", "assets/flows/light/brand-netflix.png", "assets/flows/light/brand-spotify.png", "assets/flows/light/camera.svg", "assets/flows/light/check-36.svg", "assets/flows/light/check-off.svg", "assets/flows/light/check-on.svg", "assets/flows/light/chevron-down-16.svg", "assets/flows/light/chevron-left-16.svg", "assets/flows/light/dot.svg", "assets/flows/light/filter.svg", "assets/flows/light/gallery.svg", "assets/flows/light/logo-blue.svg", "assets/flows/light/logo-hdfc.svg", "assets/flows/light/logo-hsbc.svg", "assets/flows/light/logo-karnataka.svg", "assets/flows/light/logo-slice-40.svg", "assets/flows/light/logo-slice-white.svg", "assets/flows/light/logo-slice.svg", "assets/flows/light/search-back.svg", "assets/flows/light/shimmer.svg", "assets/flows/light/status-error-16.svg", "assets/flows/light/status-failed-48.svg", "assets/flows/light/status-pending-16.svg", "assets/flows/light/status-pending-48.svg", "assets/hosts/bhim_dark.png", "assets/hosts/bhim_white.png", "assets/hosts/navi_dark.png", "assets/hosts/navi_logo.png", "assets/hosts/paytm_dark.svg", "assets/hosts/paytm_logo.svg", "assets/hosts/phonepe_dark.svg", "assets/hosts/phonepe_logo.svg", "assets/light/imgBell.svg", "assets/light/imgDevicesMobilePhone.svg", "assets/light/imgDocumentsContacts.svg", "assets/light/imgDot.svg", "assets/light/imgG102.svg", "assets/light/imgG106.svg", "assets/light/imgG110.svg", "assets/light/imgG114.svg", "assets/light/imgG118.svg", "assets/light/imgG122.svg", "assets/light/imgG126.svg", "assets/light/imgG130.svg", "assets/light/imgG134.svg", "assets/light/imgG138.svg", "assets/light/imgG142.svg", "assets/light/imgG30.svg", "assets/light/imgG34.svg", "assets/light/imgG38.svg", "assets/light/imgG42.svg", "assets/light/imgG50.svg", "assets/light/imgG54.svg", "assets/light/imgG58.svg", "assets/light/imgG62.svg", "assets/light/imgG66.svg", "assets/light/imgG70.svg", "assets/light/imgG74.svg", "assets/light/imgG78.svg", "assets/light/imgG82.svg", "assets/light/imgG86.svg", "assets/light/imgG90.svg", "assets/light/imgG94.svg", "assets/light/imgG98.svg", "assets/light/imgGeneralPrivacy.svg", "assets/light/imgGeneralShield.svg", "assets/light/imgGeneralTapToPay.svg", "assets/light/imgGroup.svg", "assets/light/imgIcon.svg", "assets/light/imgIcon1.svg", "assets/light/imgIcon2.svg", "assets/light/imgIcon3.svg", "assets/light/imgImage.svg", "assets/light/imgImage1.svg", "assets/light/imgInterfaceChevron.svg", "assets/light/imgLine1.svg", "assets/light/imgLogo.svg", "assets/light/imgLogos.svg", "assets/light/imgMessagingMessage.svg", "assets/light/imgMessagingMessage1.svg", "assets/light/imgSendMask.svg", "assets/light/imgSlice.svg", "assets/light/imgStatusPro.svg", "assets/light/imgTypeCentre.svg", "assets/light/imgVector.svg", "assets/safety/complaint.svg", "assets/safety/switch.svg", "assets/safety/upi-number.svg", "assets/safety/verify.svg", "assets/verify/actions.svg", "assets/verify/search.svg", "assets/verify/tap-to-pay.svg"];
 const UPI={"p": [["89.98% 95.37% 0.13% 0", "imgG30"], ["89.6% 90.15% 0.01% 4.53%", "imgG34"], ["89.98% 88.31% 0.39% 9.79%", "imgG38"], ["89.98% 84.62% 0.39% 11.64%", "imgG42"], ["89.98% 83.02% 0.39% 15.07%", "imgG38"], ["89.98% 79.33% 0.39% 16.92%", "imgG50"], ["89.98% 74.98% 0.39% 20.39%", "imgG54"], ["89.98% 69.15% 0.39% 27.19%", "imgG58"], ["89.6% 65.81% 0.39% 29.67%", "imgG62"], ["89.98% 61.22% 0.39% 34.85%", "imgG66"], ["89.57% 56.77% 0 37.69%", "imgG70"], ["89.98% 52.48% 0.39% 43.77%", "imgG74"], ["89.6% 47.44% 0.01% 47.24%", "imgG78"], ["89.98% 43.63% 0.39% 52.98%", "imgG82"], ["89.76% 40.61% 0.13% 55.76%", "imgG86"], ["89.98% 36.73% 0.39% 61.37%", "imgG90"], ["89.6% 31.47% 0.01% 63.21%", "imgG94"], ["89.98% 27.66% 0.39% 68.95%", "imgG98"], ["89.98% 24.48% 0.39% 71.77%", "imgG102"], ["89.98% 21.21% 0.39% 75.25%", "imgG106"], ["89.98% 17.35% 0.39% 78.9%", "imgG110"], ["89.6% 14.03% 0.39% 81.46%", "imgG114"], ["89.75% 8.86% 0.13% 86.58%", "imgG118"], ["89.98% 5.27% 0.39% 90.98%", "imgG122"], ["28.92% 15.6% 18.41% 71.94%", "imgG126"], ["29.08% 25.22% 18.18% 36.85%", "imgG130"], ["29.07% 59.39% 18.16% 2.64%", "imgG134"], ["29.01% 0 18.18% 86.13%", "imgG138"], ["29.01% 4.63% 18.18% 81.49%", "imgG142"]], "g": ["0 12.81% 82.42% 13.33%", "imgGroup"]};
 const HOSTS=[
  {k:'slice',n:'slice'},{k:'paytm',n:'Paytm'},{k:'phonepe',n:'PhonePe'},{k:'navi',n:'Navi'},{k:'bhim',n:'BHIM'}];
@@ -1412,25 +1307,40 @@ const SPMON=[
 ];
 /* money moved between the user's own accounts: left out of every total */
 const SPSELF=[1240,980,1520,2100,1380,1621];
+/* accounts the spends can be filtered by: every linked bank account and credit card, or all of them (f = share of all spends) */
+const SPACC=[
+ {k:'others',n:'All accounts',s:'3 bank accounts · 2 credit cards',f:1},
+ {k:'hdfc',n:'HDFC Bank',s:'Savings · xx2942',f:.46,t:'bank'},
+ {k:'blue',n:'SBI',s:'Savings · xx6317',f:.22,t:'bank'},
+ {k:'hsbc',n:'HSBC',s:'Savings · xx4410',f:.12,t:'bank'},
+ {k:'slice',n:'slice credit card',s:'RuPay credit card · xx8031',f:.13,t:'cc'},
+ {k:'hdfc',n:'HDFC Bank credit card',s:'RuPay credit card · xx1123',f:.07,t:'cc'},
+];
+/* the six months of data, then the months still to come (shown disabled in the month strip) */
+const SPNEXT=['January','February'];
 const SPDAY=27, SPDAYS=31; /* December is in progress: day 27 of 31 */
 const SPMAX=Math.max(...SPMON.flatMap(x=>x.v));
 const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
-const spTot=mi=>SPMON[mi].v.reduce((a,b)=>a+b,0);
-let SP={mi:5,sel:-1};
+let SP={mi:5,sel:-1,ai:0};
+const spF=()=>SPACC[SP.ai].f;
+const spMon=mi=>({n:SPMON[mi].n,v:SPMON[mi].v.map(v=>Math.round(v*spF()))});
+const spSelf=mi=>Math.round(SPSELF[mi]*spF());
+const spTot=mi=>spMon(mi).v.reduce((a,b)=>a+b,0);
 const spLive=mi=>mi===SPMON.length-1;
 /* what the previous month had reached by the same day (whole month when this month is over) */
 const spPrevSame=mi=>{ const p=spTot(mi-1); return spLive(mi)?Math.round(p*SPDAY/30):p; };
-/* DLS 2.0 icons: Profile/Self transfer (Line), Status/Info; fill = currentColor */
-const SPSELFI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.3852 10.2881H11.365C9.03133 10.2782 7.14022 8.41339 7.14022 6.14403C7.15028 3.85493 9.05145 1.99997 11.3852 1.99997C13.7189 1.99997 15.62 3.87466 15.62 6.14403C15.62 7.23924 15.1875 8.28513 14.3828 9.07447C13.578 9.86382 12.5218 10.298 11.3852 10.298V10.2881ZM11.3852 7.82139C11.8479 7.82139 12.2704 7.64378 12.6023 7.32805C12.9343 7.01231 13.1053 6.58804 13.1053 6.14403C13.1053 5.21655 12.3307 4.4568 11.3852 4.4568C10.4396 4.4568 9.66506 5.21655 9.655 6.14403C9.655 7.06164 10.4295 7.81152 11.3751 7.82139H11.3852Z"/><path d="M11.1337 21.9802C11.013 21.9802 10.9023 21.9802 10.7917 21.9802C8.06565 21.8914 5.42011 21.033 3.53906 19.6221C2.63374 18.9511 2.08049 17.9349 2.01008 16.8495C1.93967 15.7642 2.36215 14.6985 3.17693 13.9289C5.15858 12.0542 8.25678 11.2156 12.1496 11.5017C12.8437 11.551 13.3668 12.143 13.3165 12.8238C13.2662 13.5047 12.6828 14.0079 11.9686 13.9684C8.81003 13.7316 6.36567 14.3433 4.92722 15.7148C4.64556 15.9812 4.50474 16.3364 4.52485 16.7114C4.54497 17.0863 4.73609 17.4317 5.05799 17.6783C6.53667 18.7834 8.65914 19.4543 10.8822 19.5333C11.8278 19.5727 13.0449 19.3853 13.055 19.3853C13.749 19.2866 14.3828 19.7405 14.4934 20.4114C14.6041 21.0824 14.1313 21.7138 13.4473 21.8224C13.397 21.8224 12.2402 22 11.1437 22L11.1337 21.9802Z"/><path d="M21.8064 13.771C21.9171 13.8105 21.9975 13.919 21.9975 14.0374C21.9975 14.1558 21.9271 14.2643 21.8165 14.3137L20.1366 15.0339C20.8709 17.4809 19.6437 20.0759 17.2597 21.1119C17.0786 21.1908 16.8875 21.2599 16.6964 21.3092C16.5757 21.3487 16.4349 21.3092 16.3645 21.2007L16.3343 21.1514C16.294 21.0527 16.3041 20.9442 16.3645 20.8554C17.31 19.5727 17.5011 17.9052 16.8573 16.4449L15.2077 17.1553C15.097 17.2046 14.9662 17.175 14.8757 17.0961C14.7852 17.0172 14.755 16.8889 14.8053 16.7804L16.4248 12.656C16.6059 12.1923 17.139 11.9654 17.6017 12.143L21.8064 13.7611V13.771Z"/></svg>';
-const SPINFO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11C12.69 11 13.25 11.56 13.25 12.25V15.5801C13.25 16.27 12.69 16.8301 12 16.8301C11.31 16.8301 10.75 16.27 10.75 15.5801V12.25C10.75 11.56 11.31 11 12 11Z"/><path d="M12 7.42969C12.6899 7.42969 13.2499 7.9898 13.25 8.67969C13.25 9.36969 12.69 9.92969 12 9.92969C11.31 9.92969 10.75 9.36969 10.75 8.67969C10.7501 7.9898 11.3101 7.42969 12 7.42969Z"/><path fill-rule="evenodd" d="M12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2ZM12 4.5C7.86 4.5 4.5 7.86 4.5 12C4.5 16.14 7.86 19.5 12 19.5C16.14 19.5 19.5 16.14 19.5 12C19.5 7.86 16.14 4.5 12 4.5Z"/></svg>';
 
 /* merchants inside a category for a month: fixed amounts first (autopays), the rest split by weight; always sums to the bar */
 function spMerch(ci,mi){
-  const c=SPCAT[ci], tot=SPMON[mi].v[ci];
-  if(c.fx){ const rest=tot-c.fx.reduce((a,b)=>a+b,0); return c.mer.map((n,i)=>({n,v:i?c.fx[i]:rest})).filter(x=>x.v>0); }
+  const c=SPCAT[ci], tot=spMon(mi).v[ci];
+  if(c.fx){ const fx=c.fx.map(v=>Math.round(v*spF())), rest=tot-fx.reduce((a,b)=>a+b,0);
+    return c.mer.map((n,i)=>({n,v:i?fx[i]:rest})).filter(x=>x.v>0); }
   let left=tot; return c.mer.map((n,i)=>{ const v=i===c.mer.length-1?left:Math.round(tot*c.w[i]); left-=v; return {n,v}; });
 }
-const spCredit=(mi,ci)=>ci<0?SPCAT.reduce((a,c,i)=>a+Math.round(SPMON[mi].v[i]*c.cr),0):Math.round(SPMON[mi].v[ci]*SPCAT[ci].cr);
+/* credit share: a bank account is never credit, a credit card always is; all accounts mixes by category */
+const spCredit=(mi,ci)=>{ const a=SPACC[SP.ai], v=spMon(mi).v;
+  if(a.t) return a.t==='cc'?(ci<0?spTot(mi):v[ci]):0;
+  return ci<0?SPCAT.reduce((s,c,i)=>s+Math.round(v[i]*c.cr),0):Math.round(v[ci]*SPCAT[ci].cr); };
 const spCount=(mi,ci)=>ci<0?SPCAT.reduce((a,_,i)=>a+spMerch(i,mi).length,0):spMerch(ci,mi).length;
 
 /* bar heights: one fixed scale for every month, so switching months shows real growth or shrink */
@@ -1438,18 +1348,21 @@ const BAR_H=208, BAR_MIN=52;
 const spH=(v,mx=SPMAX)=>Math.round(BAR_MIN+(BAR_H-BAR_MIN)*v/mx); /* each month scales to its own top category: no month-to-month comparison */
 
 function spendsScreen(m){
-  const mi=SP.mi;
   const cols=SPCAT.map((c,i)=>`<button class="sp-col" data-i="${i}" style="--c:${c.c}" aria-label="${c.n}" aria-pressed="false">
-     <i class="sp-hatch"></i><span class="sp-bar"><span class="sp-ic">${spIcon(c.k)}</span></span></button>`).join('');
+     <span class="sp-bar"><span class="sp-ic">${spIcon(c.k)}</span></span></button>`).join('');
+  const mons=[...SPMON.map((x,i)=>`<button class="sp-mp" data-mi="${i}" aria-label="${x.n} 2026">${x.n.slice(0,3)}</button>`),
+    ...SPNEXT.map(n=>`<button class="sp-mp" disabled aria-label="${n} 2027, not yet">${n.slice(0,3)}</button>`)].join('');
   return `${fTop(m)}<div class="f-body sp">
-   <div class="sp-mon"><button class="sp-mb" aria-haspopup="dialog"><span>${SPMON[mi].n} 2026</span><i style="--chv:url(${A('light','imgInterfaceChevron')})"></i></button></div>
-   <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1><div class="sp-cmp"></div></div>
+   <div class="sp-acc"><button class="sp-ab" aria-haspopup="dialog"><span></span><i style="--chv:url(${FA('light','chevron-down-16.svg')})"></i></button></div>
+   <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1>
+    <div class="sp-cmp"><div class="sp-rot"><span class="sp-cl1"></span>
+     <button class="sp-vi" tabindex="-1" aria-hidden="true"><i class="sp-sh" style="--shm:url(${FA('light','shimmer.svg')})"></i><span>View insights</span><i class="sp-vc" style="--chv:url(${FA('light','chevron-left-16.svg')})"></i></button></div></div></div>
    <div class="sp-read" aria-live="polite"><b></b><span></span></div>
    <div class="sp-bars" role="group" aria-label="Spends by category. Press and slide to compare">${cols}</div>
+   <div class="sp-mons" role="group" aria-label="Month">${mons}</div>
    <div class="sp-hint">Press and slide across the bars</div>
-   <div class="sp-lh"><span class="f-sh">Spending by category</span><button class="sp-clr" hidden>Show all</button></div>
-   <div class="sp-list"></div>
-   <div class="sp-pc"></div>
+   <div class="sp-cat"><div class="sp-lh"><span class="f-sh">Spending by category</span><button class="sp-clr" hidden>Show all</button></div>
+   <div class="sp-list"></div></div>
    <div class="sp-paid"></div>
   </div>`;
 }
@@ -1468,17 +1381,15 @@ function spPct(now,prev){ if(!prev) return ''; const p=Math.round((now-prev)/pre
   return `<span class="sp-ch ${p>0?'up':'dn'}">${p>0?'↑':'↓'} ${Math.abs(p)}%</span>`; }
 
 function spUpdate(root,first){
-  const mi=SP.mi, sel=SP.sel, mon=SPMON[mi], prev=SPMON[mi-1], tot=spTot(mi);
+  const mi=SP.mi, sel=SP.sel, mon=spMon(mi), prev=SPMON[mi-1], tot=spTot(mi);
   spMonths(root);
   tweenNum(root.querySelector('.sp-tot'),tot);
-  const cmp=root.querySelector('.sp-cmp');
-  if(prev){ const d=tot-spPrevSame(mi); cmp.innerHTML=`<span class="${d>0?'up':'dn'}">${inr(Math.abs(d))} ${d>0?'more':'less'} than last month</span>`; } else cmp.innerHTML=`<span>First month on MyUPI</span>`;
+  root.querySelector('.sp-cl1').textContent=prev?(d=>`${inr(Math.abs(d))} ${d>0?'more':'less'} than last month`)(tot-spPrevSame(mi)):'First month on MyUPI';
   /* bars */
   root.querySelector('.sp-bars').classList.toggle('has',sel>=0);
   root.querySelectorAll('.sp-col').forEach((col,i)=>{
-    const h=spH(mon.v[i],Math.max(...mon.v)), ph=0;
+    const h=spH(mon.v[i],Math.max(...mon.v));
     col.style.setProperty('--h',(first?BAR_MIN:h)+'px');
-    col.style.setProperty('--ph',(prev&&ph>h?ph:0)+'px');
     col.classList.toggle('on',i===sel); col.setAttribute('aria-pressed',i===sel);
     col.setAttribute('aria-label',`${SPCAT[i].n}, ${inr(mon.v[i])}`);
   });
@@ -1486,36 +1397,36 @@ function spUpdate(root,first){
   const r=root.querySelector('.sp-read b'), rs=root.querySelector('.sp-read span');
   if(sel<0){ cancelAnimationFrame(r._raf); r.dataset.v=''; r.textContent='6 categories'; rs.textContent=`· ${spCount(mi,-1)} merchants`; }
   else { tweenNum(r,mon.v[sel],240); rs.textContent=`on ${SPCAT[sel].n} · ${Math.round(mon.v[sel]/tot*100)}%`; }
-  spPace(root); spList(root); spPaid(root);
+  spList(root); spPaid(root);
 }
-/* spent so far vs where last month was by the same day (month in progress only), and the self transfers left out */
-/* Insights card: what you paid, a bar against last month (by this date while the month runs), the self-transfer note, then full insights */
-function spPace(root){
-  const mi=SP.mi, prev=SPMON[mi-1], tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
-  let cmp='';
-  if(prev){ const usual=spPrevSame(mi), d=tot-usual, sc=Math.max(tot,usual);
-    cmp=`<div class="sp-cb${d>0?' over':''}" role="img" aria-label="${inr(tot)} against ${inr(usual)} in ${prev.n}"><i class="pv${usual<tot?' top':''}" style="width:${(usual/sc*100).toFixed(1)}%"></i><i class="nw${usual<tot?'':' top'}" style="width:${(tot/sc*100).toFixed(1)}%"></i></div>
-     <div class="sp-cl"><span><i class="nw"></i>${live?'This month':SPMON[mi].n}</span><span><i class="pv"></i>${prev.n}${live?' by today':''} · ${inr(usual)}</span></div>`; }
-  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>${cmp}</div>
-   <button class="sp-ins"><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
-}
-/* month: the title opens a sheet of every month; picking one closes it */
+/* top row: the account filter (title centres on its own text, the chevron hangs off the right) */
 function spMonths(root){
-  const b=root.querySelector('.sp-mb'); if(!b) return;
-  b.querySelector('span').textContent=`${SPMON[SP.mi].n} 2026`; b.setAttribute('aria-label',`${SPMON[SP.mi].n} 2026. Change month`);
+  const a=SPACC[SP.ai], b=root.querySelector('.sp-ab');
+  b.querySelector('span').textContent=a.n; b.setAttribute('aria-label',`${a.n}. Change account`);
+  root.querySelectorAll('.sp-mp[data-mi]').forEach(p=>{ const on=+p.dataset.mi===SP.mi; p.classList.toggle('on',on); p.setAttribute('aria-pressed',on); });
 }
-function spMonthSheet(){
-  const rows=SPMON.map((x,i)=>i).reverse().map(i=>`<button class="ss-ro sp-mrow" role="radio" aria-checked="${SP.mi===i}" data-mi="${i}"><span>${SPMON[i].n} 2026</span>${ssRadio(SP.mi===i)}</button>`).join('');
-  return `<div class="f-sb ss-sc"><h2 class="ss-st">Choose month</h2><div class="ss-ros sp-mros" role="radiogroup" aria-label="Choose month">${rows}</div></div>`;
+function spAccSheet(m){
+  const row=(a,i)=>`<button class="ss-ro sp-arow" role="radio" aria-checked="${SP.ai===i}" data-ai="${i}">${mark(a.k,m,'l40')}<span class="sp-at"><b>${a.n}</b><span>${a.s}</span></span>${ssRadio(SP.ai===i)}</button>`;
+  const grp=(t,f)=>`<div class="sp-ag">${t}</div>`+SPACC.map((a,i)=>f(a)?row(a,i):'').join('');
+  return `<div class="f-sb ss-sc"><h2 class="ss-st">Choose account</h2><div class="ss-ros sp-aros" role="radiogroup" aria-label="Choose account">
+   ${row(SPACC[0],0)}${grp('Bank accounts',a=>a.t==='bank')}${grp('Credit cards',a=>a.t==='cc')}</div></div>`;
+}
+/* the line under the total turns over, forever: comparison → View insights → comparison… */
+function spRotate(root){
+  clearInterval(spRotate.t);
+  const rot=root.querySelector('.sp-rot'), vi=root.querySelector('.sp-vi'); let on=false;
+  spRotate.t=setInterval(()=>{ if(!rot.isConnected) return clearInterval(spRotate.t);
+    if(rot.matches(':hover,:focus-within')&&on) return;
+    on=!on; rot.classList.toggle('alt',on); vi.tabIndex=on?0:-1; vi.setAttribute('aria-hidden',!on); },3000);
 }
 function spSelfSheet(){
   const mi=SP.mi;
   return `<div class="f-sb"><div class="f-txt"><h2>Self transfers aren't counted</h2>
-   <p>Money you move between your own bank accounts isn't spending, so it's left out of your totals. In ${SPMON[mi].n} that was ${inr(SPSELF[mi])}.</p></div></div>
+   <p>Money you move between your own bank accounts isn't spending, so it's left out of your totals. In ${SPMON[mi].n} that was ${inr(spSelf(mi))}.</p></div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="done">Okay</button></div></div>`;
 }
 function spList(root){
-  const mi=SP.mi, sel=SP.sel, mon=SPMON[mi], prev=SPMON[mi-1], tot=spTot(mi), m=st.m;
+  const mi=SP.mi, sel=SP.sel, mon=spMon(mi), prev=mi?spMon(mi-1):null, tot=spTot(mi), m=st.m;
   root.querySelector('.sp-lh .f-sh').textContent=sel<0?'Spending by category':SPCAT[sel].n;
   root.querySelector('.sp-clr').hidden=sel<0;
   let rows;
@@ -1525,24 +1436,24 @@ function spList(root){
       <span class="sp-v"><b>${inr(v)}</b>${prev?spPct(v,prev.v[i]):''}</span></button>`).join('');
   } else {
     const c=SPCAT[sel];
-    rows=spMerch(sel,mi).sort((a,b)=>b.v-a.v).map(x=>`<div class="sp-row mer" style="--c:${c.c}"><span class="sp-av l">${x.n[0]}</span>
+    rows=spMerch(sel,mi).sort((a,b)=>b.v-a.v).map(x=>`<div class="sp-row mer" style="--c:${c.c}"><span class="sp-av">${spIcon(c.k)}</span>
       <span class="sp-d"><b>${x.n}</b><span>${Math.round(x.v/mon.v[sel]*100)}% of this category</span></span><span class="sp-v"><b>${inr(x.v)}</b></span></div>`).join('');
   }
   const L=root.querySelector('.sp-list'); L.innerHTML=rows; L.classList.remove('in'); void L.offsetWidth; L.classList.add('in');
 }
 function spPaid(root){
-  const mi=SP.mi, sel=SP.sel, tot=sel<0?spTot(mi):SPMON[mi].v[sel], cr=spCredit(mi,sel), bk=tot-cr, pc=v=>(v/tot*100).toFixed(1).replace('.0','');
+  const mi=SP.mi, sel=SP.sel, tot=sel<0?spTot(mi):spMon(mi).v[sel], cr=spCredit(mi,sel), bk=tot-cr, pc=v=>(v/tot*100).toFixed(1).replace('.0','');
   root.querySelector('.sp-paid').innerHTML=`<div class="f-sh">How you paid</div>
-   <div class="sp-pbar"><i style="flex:${bk} 0 0"></i>${cr?`<i class="cr" style="flex:${cr} 0 0"></i>`:''}</div>
-   <div class="sp-pr"><i></i><span>Bank account</span><b>${pc(bk)}% · ${inr(bk)}</b></div>
+   <div class="sp-pbar">${bk?`<i style="flex:${bk} 0 0"></i>`:''}${cr?`<i class="cr" style="flex:${cr} 0 0"></i>`:''}</div>
+   <div class="sp-pr"><i></i><span>Bank account</span><b>${bk?pc(bk)+'% · '+inr(bk):'Not used'}</b></div>
    <div class="sp-pr cr"><i></i><span>Credit</span><b>${cr?pc(cr)+'% · '+inr(cr):'Not used'}</b></div>`;
 }
 
 function spMount(root,fromHome){
-  if(fromHome) SP={mi:SPMON.length-1,sel:-1};
+  if(fromHome) SP={mi:SPMON.length-1,sel:-1,ai:0};
   spUpdate(root,!CALMSP.matches);
   if(!CALMSP.matches) requestAnimationFrame(()=>requestAnimationFrame(()=>{ root.querySelector('.sp-bars').classList.add('grow'); spUpdate(root,false); }));
-  spWire(root);
+  spWire(root); spRotate(root);
 }
 
 /* ---------- press and slide (spring-loaded: the selection follows the finger, stays when you lift) ---------- */
@@ -1593,28 +1504,29 @@ function spWire(root){
   bars.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
     const i=Math.max(0,Math.min(SPCAT.length-1,(SP.sel<0?0:SP.sel)+(e.key==='ArrowRight'?1:-1))); SP.sel=i; spUpdate(root,false); bars.children[i].focus(); });
   root.addEventListener('click',e=>{
-    if(e.target.closest('.sp-mb')){ openFlowSheet(spMonthSheet()); return; }
-    const mr=e.target.closest('.sp-mrow'); if(mr){ const i=+mr.dataset.mi, sh=mr.closest('.f-sheet');
-      sh.querySelectorAll('.sp-mrow').forEach(r=>{ const on=r===mr; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
-      setTimeout(()=>{ closeFlowSheet(); if(i!==SP.mi){ SP.mi=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
+    if(e.target.closest('.sp-ab')){ openFlowSheet(spAccSheet(st.m)); return; }
+    const ar=e.target.closest('.sp-arow'); if(ar){ const i=+ar.dataset.ai, sh=ar.closest('.f-sheet');
+      sh.querySelectorAll('.sp-arow').forEach(r=>{ const on=r===ar; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
+      setTimeout(()=>{ closeFlowSheet(); if(i!==SP.ai){ SP.ai=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
+    const mp=e.target.closest('.sp-mp[data-mi]'); if(mp){ const i=+mp.dataset.mi; if(i!==SP.mi){ SP.mi=i; SP.sel=-1; spUpdate(root,false); } return; }
+    if(e.target.closest('.sp-vi')){ openFlowSheet(spInsights()); return; }
     const row=e.target.closest('.sp-row[data-ci]'); if(row){ SP.sel=+row.dataset.ci; spUpdate(root,false); root.querySelector('.sp-read').scrollIntoView({behavior:CALMSP.matches?'auto':'smooth',block:'center'}); return; }
     if(e.target.closest('.sp-clr')){ SP.sel=-1; spUpdate(root,false); return; }
-    if(e.target.closest('.sp-ins')) openFlowSheet(spInsights());
     if(e.target.closest('.sp-self')) openFlowSheet(spSelfSheet());
   });
 }
 
 /* ---------- Insights (plain sentences from the month's numbers) ---------- */
 function spInsights(){
-  const mi=SP.mi, mon=SPMON[mi], prev=SPMON[mi-1], tot=spTot(mi);
+  const mi=SP.mi, mon=spMon(mi), prev=mi?spMon(mi-1):null, tot=spTot(mi);
   const top=mon.v.indexOf(Math.max(...mon.v)), low=mon.v.indexOf(Math.min(...mon.v));
   const items=[[`${SPCAT[top].n} is ${Math.round(mon.v[top]/tot*100)}% of your spends`,`${inr(mon.v[top])} across ${spMerch(top,mi).length} merchants in ${mon.n}.`]];
   if(prev){ const d=tot-spTot(mi-1); const dd=mon.v.map((v,i)=>v-prev.v[i]); const big=dd.reduce((b,v,i)=>Math.abs(v)>Math.abs(dd[b])?i:b,0);
     items.push([`You spent ${inr(Math.abs(d))} ${d>0?'more':'less'} than ${prev.n}`,`The biggest change was ${SPCAT[big].n} (${dd[big]>0?'+':'−'}${inr(Math.abs(dd[big]))}).`]); }
   const cr=spCredit(mi,-1); items.push([`${Math.round(cr/tot*100)}% of your spends went on credit`,`${inr(cr)} through UPI on credit, the rest from your bank account.`]);
   items.push([`${SPCAT[low].n} was your lowest`,`${inr(mon.v[low])} this month.`]);
-  items.push([`${inr(SPSELF[mi])} in self transfers left out`,`Money moved between your own accounts isn’t spending, so it’s not in your totals.`]);
-  return `<div class="f-sb"><div class="sp-it"><h2 style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</h2><p class="sp-ic2">${mon.n} 2026 · based on your UPI payments across all apps</p>
+  items.push([`${inr(spSelf(mi))} in self transfers left out`,`Money moved between your own accounts isn’t spending, so it’s not in your totals.`]);
+  return `<div class="f-sb"><div class="sp-it"><h2 style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</h2><p class="sp-ic2">${mon.n} 2026 · ${SP.ai?SPACC[SP.ai].n+' · ':''}based on your UPI payments across all apps</p>
    ${items.map(([a,b])=>`<div class="sp-ii"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="done">Done</button></div></div>`;
 }
