@@ -34,7 +34,7 @@ function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%1
 const mnRow=(k,ic,label)=>`<button class="mn-r" data-mn="${k}"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span><span class="mn-ch">${ssIcon('chev')}</span></button>`;
 const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span></div>`;
 function menuSheet(m){
-  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div></div>
+  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my" role="img" aria-label="MyUPI">${myMark()}${upi(m)}</span></div></div>
    <div class="mn-bd">
     <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-rc"><div class="mn-rh">Recent chats</div>
