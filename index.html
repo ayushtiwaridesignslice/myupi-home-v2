@@ -969,6 +969,41 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .ai-dock{flex:none;padding:8px 24px 24px;background:var(--bg)}
 .srch.aib{position:relative;left:auto;top:auto;width:100%}
 @media (prefers-reduced-motion:reduce){.ai-sp i,.ai-tl,.ai-sk i{animation:none}.ai-tl{color:var(--t3);background:none}}
+/* ---------- Home search, active state (Figma 222:61399; motion from the reference recording: bar lifts ~280ms, suggestions follow) ---------- */
+.ph:not(.scr)>.srch{z-index:7;transition:transform .3s cubic-bezier(.2,0,0,1),border-color .2s ease-out}
+.ph.as-on>.srch{transform:translateY(-88px);border-color:var(--cta)}  /* top 140 → 52: status bar 44 + App bar/Search padding 8 */
+.ph:not(.scr)>.srch .lead{position:relative}
+.ph:not(.scr)>.srch .lead>i{transition:opacity .14s ease-out,transform .2s cubic-bezier(.2,0,0,1)}
+.ph.as-on>.srch .lead>i{opacity:0;transform:scale(.6) rotate(-45deg)}
+.ph>.srch .asbk,.ph>.srch .asbk:not(:disabled){position:absolute;display:block;inset:0;border:0;padding:14px;background:none;border-radius:100px;opacity:0;pointer-events:none;cursor:pointer;transform:scale(.6);transition:opacity .14s ease-out,transform .2s cubic-bezier(.2,0,0,1)}
+.ph>.srch .asbk i,.ph>.srch .asbk:not(:disabled) i{display:block;width:20px;height:20px;background:var(--t1);-webkit-mask:url(assets/flows/light/search-back.svg) center/20px 20px no-repeat;mask:url(assets/flows/light/search-back.svg) center/20px 20px no-repeat}
+.ph.as-on>.srch .asbk{opacity:1;pointer-events:auto;transform:none;transition-delay:.06s}
+/* Figma shows no send button until there is something to send */
+.ph.as-on>.srch button[type=submit]{transition:opacity .16s ease-out,transform .16s ease-out,background-color .16s ease-out}
+.ph.as-on>.srch button[type=submit]:disabled{opacity:0;transform:scale(.6);pointer-events:none}
+.ph.as .sb{z-index:6}
+.as-bd{position:absolute;inset:0;z-index:5;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s ease-out}
+.ph.as-on .as-bd{opacity:1;pointer-events:auto;transition:opacity .16s cubic-bezier(.2,0,0,1)}
+.as-pn{position:absolute;left:0;top:100px;width:360px;z-index:6;display:flex;flex-direction:column;gap:32px;padding:24px;visibility:hidden;transition:visibility 0s .2s}
+.ph.as-on .as-pn{visibility:visible;transition-delay:0s}
+.as-it{opacity:0;transform:translateY(8px);transition:opacity .12s ease-out,transform .12s ease-out}
+.ph.as-on .as-it{opacity:1;transform:none;transition:opacity .24s ease-out,transform .32s cubic-bezier(.2,0,0,1);transition-delay:calc(.18s + var(--d,0s))}
+.as-sec{display:flex;flex-direction:column;gap:12px}
+.as-lb{font-size:10px;line-height:12px;letter-spacing:.04em;text-transform:uppercase;color:#0000004d}
+.ph.dk .as-lb{color:#ffffff4d}
+.as-chips{display:flex;gap:12px}
+.as-chip{flex:1 0 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 12px;border:1px solid var(--line);border-radius:24px;background:var(--card);font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);cursor:pointer;white-space:nowrap}
+.as-chip i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/16px 16px no-repeat;mask:var(--ic) center/16px 16px no-repeat}
+.as-qs{display:flex;flex-direction:column;gap:16px}
+.as-q{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+.as-q:nth-child(1){--d:.03s}.as-q:nth-child(2){--d:.06s}.as-q:nth-child(3){--d:.09s}
+.as-av{position:relative;width:32px;height:32px;flex:none;border-radius:100px;background:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+.as-av i{position:absolute;left:8px;top:8px;width:16px;height:16px;background:var(--t3);-webkit-mask:var(--ic) center/16px 16px no-repeat;mask:var(--ic) center/16px 16px no-repeat}
+.as-qt{flex:1;min-width:0}
+.as-ch{width:16px;height:16px;flex:none}
+.as-chip:active,.ph.as-on .as-q:active{transform:scale(.98);transition-delay:0s}
+.mob.as-act #stage{background:var(--pbg);transition:background-color .2s ease-out}
+@media (prefers-reduced-motion:reduce){.ph:not(.scr)>.srch,.as-bd,.as-it,.srch .asbk,.ph:not(.scr)>.srch .lead>i{transition:none!important}}
 
 </style>
 </head>
@@ -987,7 +1022,7 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 </div>
 <div class="hint" id="hint" role="status">Tap the logo to switch app, layout or theme</div>
 <script>
-const ASSETS=["assets/dark/imgBell.svg", "assets/dark/imgDevicesMobilePhone.svg", "assets/dark/imgDocumentsContacts.svg", "assets/dark/imgDot.svg", "assets/dark/imgG102.svg", "assets/dark/imgG106.svg", "assets/dark/imgG110.svg", "assets/dark/imgG114.svg", "assets/dark/imgG118.svg", "assets/dark/imgG122.svg", "assets/dark/imgG126.svg", "assets/dark/imgG130.svg", "assets/dark/imgG134.svg", "assets/dark/imgG138.svg", "assets/dark/imgG142.svg", "assets/dark/imgG30.svg", "assets/dark/imgG34.svg", "assets/dark/imgG38.svg", "assets/dark/imgG42.svg", "assets/dark/imgG50.svg", "assets/dark/imgG54.svg", "assets/dark/imgG58.svg", "assets/dark/imgG62.svg", "assets/dark/imgG66.svg", "assets/dark/imgG70.svg", "assets/dark/imgG74.svg", "assets/dark/imgG78.svg", "assets/dark/imgG82.svg", "assets/dark/imgG86.svg", "assets/dark/imgG90.svg", "assets/dark/imgG94.svg", "assets/dark/imgG98.svg", "assets/dark/imgGeneralPrivacy.svg", "assets/dark/imgGeneralShield.svg", "assets/dark/imgGeneralTapToPay.svg", "assets/dark/imgGroup.svg", "assets/dark/imgIcon.svg", "assets/dark/imgIcon1.svg", "assets/dark/imgIcon2.svg", "assets/dark/imgIcon3.svg", "assets/dark/imgImage.svg", "assets/dark/imgImage1.svg", "assets/dark/imgInterfaceAlign.svg", "assets/dark/imgInterfaceChevron.svg", "assets/dark/imgLine1.svg", "assets/dark/imgLogo.svg", "assets/dark/imgLogos.svg", "assets/dark/imgMessagingMessage.svg", "assets/dark/imgMessagingMessage1.svg", "assets/dark/imgSlice.svg", "assets/dark/imgStatusPro.svg", "assets/dark/imgVector.svg", "assets/flows/dark/app-amazonpay.png", "assets/flows/dark/app-cred.png", "assets/flows/dark/app-gpay-40.png", "assets/flows/dark/app-gpay.png", "assets/flows/dark/app-navi.png", "assets/flows/dark/app-phonepe.png", "assets/flows/dark/arrow-in.svg", "assets/flows/dark/arrow-out.svg", "assets/flows/dark/back.svg", "assets/flows/dark/bank-transfer-20.svg", "assets/flows/dark/bank-transfer.svg", "assets/flows/dark/brand-apple.jpg", "assets/flows/dark/brand-groww.png", "assets/flows/dark/brand-hotstar.jpg", "assets/flows/dark/brand-netflix.png", "assets/flows/dark/brand-spotify.png", "assets/flows/dark/check-36.svg", "assets/flows/dark/check-off.svg", "assets/flows/dark/check-on.svg", "assets/flows/dark/dot.svg", "assets/flows/dark/filter.svg", "assets/flows/dark/logo-blue.svg", "assets/flows/dark/logo-hdfc.svg", "assets/flows/dark/logo-hsbc.svg", "assets/flows/dark/logo-karnataka.svg", "assets/flows/dark/logo-slice-40.svg", "assets/flows/dark/logo-slice.svg", "assets/flows/dark/status-error-16.svg", "assets/flows/dark/status-failed-48.svg", "assets/flows/dark/status-pending-16.svg", "assets/flows/dark/status-pending-48.svg", "assets/flows/light/app-amazonpay.png", "assets/flows/light/app-cred.png", "assets/flows/light/app-gpay-40.png", "assets/flows/light/app-gpay.png", "assets/flows/light/app-navi.png", "assets/flows/light/app-phonepe.png", "assets/flows/light/arrow-in.svg", "assets/flows/light/arrow-out.svg", "assets/flows/light/back.svg", "assets/flows/light/bank-transfer-20.svg", "assets/flows/light/bank-transfer.svg", "assets/flows/light/brand-apple.jpg", "assets/flows/light/brand-groww.png", "assets/flows/light/brand-hotstar.jpg", "assets/flows/light/brand-netflix.png", "assets/flows/light/brand-spotify.png", "assets/flows/light/check-36.svg", "assets/flows/light/check-off.svg", "assets/flows/light/check-on.svg", "assets/flows/light/dot.svg", "assets/flows/light/filter.svg", "assets/flows/light/logo-blue.svg", "assets/flows/light/logo-hdfc.svg", "assets/flows/light/logo-hsbc.svg", "assets/flows/light/logo-karnataka.svg", "assets/flows/light/logo-slice-40.svg", "assets/flows/light/logo-slice-white.svg", "assets/flows/light/logo-slice.svg", "assets/flows/light/status-error-16.svg", "assets/flows/light/status-failed-48.svg", "assets/flows/light/status-pending-16.svg", "assets/flows/light/status-pending-48.svg", "assets/hosts/bhim_dark.png", "assets/hosts/bhim_white.png", "assets/hosts/navi_dark.png", "assets/hosts/navi_logo.png", "assets/hosts/paytm_dark.svg", "assets/hosts/paytm_logo.svg", "assets/hosts/phonepe_dark.svg", "assets/hosts/phonepe_logo.svg", "assets/light/imgBell.svg", "assets/light/imgDevicesMobilePhone.svg", "assets/light/imgDocumentsContacts.svg", "assets/light/imgDot.svg", "assets/light/imgG102.svg", "assets/light/imgG106.svg", "assets/light/imgG110.svg", "assets/light/imgG114.svg", "assets/light/imgG118.svg", "assets/light/imgG122.svg", "assets/light/imgG126.svg", "assets/light/imgG130.svg", "assets/light/imgG134.svg", "assets/light/imgG138.svg", "assets/light/imgG142.svg", "assets/light/imgG30.svg", "assets/light/imgG34.svg", "assets/light/imgG38.svg", "assets/light/imgG42.svg", "assets/light/imgG50.svg", "assets/light/imgG54.svg", "assets/light/imgG58.svg", "assets/light/imgG62.svg", "assets/light/imgG66.svg", "assets/light/imgG70.svg", "assets/light/imgG74.svg", "assets/light/imgG78.svg", "assets/light/imgG82.svg", "assets/light/imgG86.svg", "assets/light/imgG90.svg", "assets/light/imgG94.svg", "assets/light/imgG98.svg", "assets/light/imgGeneralPrivacy.svg", "assets/light/imgGeneralShield.svg", "assets/light/imgGeneralTapToPay.svg", "assets/light/imgGroup.svg", "assets/light/imgIcon.svg", "assets/light/imgIcon1.svg", "assets/light/imgIcon2.svg", "assets/light/imgIcon3.svg", "assets/light/imgImage.svg", "assets/light/imgImage1.svg", "assets/light/imgInterfaceChevron.svg", "assets/light/imgLine1.svg", "assets/light/imgLogo.svg", "assets/light/imgLogos.svg", "assets/light/imgMessagingMessage.svg", "assets/light/imgMessagingMessage1.svg", "assets/light/imgSendMask.svg", "assets/light/imgSlice.svg", "assets/light/imgStatusPro.svg", "assets/light/imgTypeCentre.svg", "assets/light/imgVector.svg", "assets/safety/complaint.svg", "assets/safety/switch.svg", "assets/safety/upi-number.svg", "assets/safety/verify.svg", "assets/verify/actions.svg", "assets/verify/search.svg", "assets/verify/tap-to-pay.svg"];
+const ASSETS=["assets/dark/imgBell.svg", "assets/dark/imgDevicesMobilePhone.svg", "assets/dark/imgDocumentsContacts.svg", "assets/dark/imgDot.svg", "assets/dark/imgG102.svg", "assets/dark/imgG106.svg", "assets/dark/imgG110.svg", "assets/dark/imgG114.svg", "assets/dark/imgG118.svg", "assets/dark/imgG122.svg", "assets/dark/imgG126.svg", "assets/dark/imgG130.svg", "assets/dark/imgG134.svg", "assets/dark/imgG138.svg", "assets/dark/imgG142.svg", "assets/dark/imgG30.svg", "assets/dark/imgG34.svg", "assets/dark/imgG38.svg", "assets/dark/imgG42.svg", "assets/dark/imgG50.svg", "assets/dark/imgG54.svg", "assets/dark/imgG58.svg", "assets/dark/imgG62.svg", "assets/dark/imgG66.svg", "assets/dark/imgG70.svg", "assets/dark/imgG74.svg", "assets/dark/imgG78.svg", "assets/dark/imgG82.svg", "assets/dark/imgG86.svg", "assets/dark/imgG90.svg", "assets/dark/imgG94.svg", "assets/dark/imgG98.svg", "assets/dark/imgGeneralPrivacy.svg", "assets/dark/imgGeneralShield.svg", "assets/dark/imgGeneralTapToPay.svg", "assets/dark/imgGroup.svg", "assets/dark/imgIcon.svg", "assets/dark/imgIcon1.svg", "assets/dark/imgIcon2.svg", "assets/dark/imgIcon3.svg", "assets/dark/imgImage.svg", "assets/dark/imgImage1.svg", "assets/dark/imgInterfaceAlign.svg", "assets/dark/imgInterfaceChevron.svg", "assets/dark/imgLine1.svg", "assets/dark/imgLogo.svg", "assets/dark/imgLogos.svg", "assets/dark/imgMessagingMessage.svg", "assets/dark/imgMessagingMessage1.svg", "assets/dark/imgSlice.svg", "assets/dark/imgStatusPro.svg", "assets/dark/imgVector.svg", "assets/flows/dark/app-amazonpay.png", "assets/flows/dark/app-cred.png", "assets/flows/dark/app-gpay-40.png", "assets/flows/dark/app-gpay.png", "assets/flows/dark/app-navi.png", "assets/flows/dark/app-phonepe.png", "assets/flows/dark/arrow-in.svg", "assets/flows/dark/arrow-out.svg", "assets/flows/dark/back.svg", "assets/flows/dark/bank-transfer-20.svg", "assets/flows/dark/bank-transfer.svg", "assets/flows/dark/brand-apple.jpg", "assets/flows/dark/brand-groww.png", "assets/flows/dark/brand-hotstar.jpg", "assets/flows/dark/brand-netflix.png", "assets/flows/dark/brand-spotify.png", "assets/flows/dark/check-36.svg", "assets/flows/dark/check-off.svg", "assets/flows/dark/check-on.svg", "assets/flows/dark/dot.svg", "assets/flows/dark/filter.svg", "assets/flows/dark/logo-blue.svg", "assets/flows/dark/logo-hdfc.svg", "assets/flows/dark/logo-hsbc.svg", "assets/flows/dark/logo-karnataka.svg", "assets/flows/dark/logo-slice-40.svg", "assets/flows/dark/logo-slice.svg", "assets/flows/dark/status-error-16.svg", "assets/flows/dark/status-failed-48.svg", "assets/flows/dark/status-pending-16.svg", "assets/flows/dark/status-pending-48.svg", "assets/flows/light/app-amazonpay.png", "assets/flows/light/app-cred.png", "assets/flows/light/app-gpay-40.png", "assets/flows/light/app-gpay.png", "assets/flows/light/app-navi.png", "assets/flows/light/app-phonepe.png", "assets/flows/light/arrow-in.svg", "assets/flows/light/arrow-out.svg", "assets/flows/light/autopay.svg", "assets/flows/light/back.svg", "assets/flows/light/bank-transfer-20.svg", "assets/flows/light/bank-transfer.svg", "assets/flows/light/brand-apple.jpg", "assets/flows/light/brand-groww.png", "assets/flows/light/brand-hotstar.jpg", "assets/flows/light/brand-netflix.png", "assets/flows/light/brand-spotify.png", "assets/flows/light/camera.svg", "assets/flows/light/check-36.svg", "assets/flows/light/check-off.svg", "assets/flows/light/check-on.svg", "assets/flows/light/dot.svg", "assets/flows/light/filter.svg", "assets/flows/light/gallery.svg", "assets/flows/light/logo-blue.svg", "assets/flows/light/logo-hdfc.svg", "assets/flows/light/logo-hsbc.svg", "assets/flows/light/logo-karnataka.svg", "assets/flows/light/logo-slice-40.svg", "assets/flows/light/logo-slice-white.svg", "assets/flows/light/logo-slice.svg", "assets/flows/light/search-back.svg", "assets/flows/light/status-error-16.svg", "assets/flows/light/status-failed-48.svg", "assets/flows/light/status-pending-16.svg", "assets/flows/light/status-pending-48.svg", "assets/hosts/bhim_dark.png", "assets/hosts/bhim_white.png", "assets/hosts/navi_dark.png", "assets/hosts/navi_logo.png", "assets/hosts/paytm_dark.svg", "assets/hosts/paytm_logo.svg", "assets/hosts/phonepe_dark.svg", "assets/hosts/phonepe_logo.svg", "assets/light/imgBell.svg", "assets/light/imgDevicesMobilePhone.svg", "assets/light/imgDocumentsContacts.svg", "assets/light/imgDot.svg", "assets/light/imgG102.svg", "assets/light/imgG106.svg", "assets/light/imgG110.svg", "assets/light/imgG114.svg", "assets/light/imgG118.svg", "assets/light/imgG122.svg", "assets/light/imgG126.svg", "assets/light/imgG130.svg", "assets/light/imgG134.svg", "assets/light/imgG138.svg", "assets/light/imgG142.svg", "assets/light/imgG30.svg", "assets/light/imgG34.svg", "assets/light/imgG38.svg", "assets/light/imgG42.svg", "assets/light/imgG50.svg", "assets/light/imgG54.svg", "assets/light/imgG58.svg", "assets/light/imgG62.svg", "assets/light/imgG66.svg", "assets/light/imgG70.svg", "assets/light/imgG74.svg", "assets/light/imgG78.svg", "assets/light/imgG82.svg", "assets/light/imgG86.svg", "assets/light/imgG90.svg", "assets/light/imgG94.svg", "assets/light/imgG98.svg", "assets/light/imgGeneralPrivacy.svg", "assets/light/imgGeneralShield.svg", "assets/light/imgGeneralTapToPay.svg", "assets/light/imgGroup.svg", "assets/light/imgIcon.svg", "assets/light/imgIcon1.svg", "assets/light/imgIcon2.svg", "assets/light/imgIcon3.svg", "assets/light/imgImage.svg", "assets/light/imgImage1.svg", "assets/light/imgInterfaceChevron.svg", "assets/light/imgLine1.svg", "assets/light/imgLogo.svg", "assets/light/imgLogos.svg", "assets/light/imgMessagingMessage.svg", "assets/light/imgMessagingMessage1.svg", "assets/light/imgSendMask.svg", "assets/light/imgSlice.svg", "assets/light/imgStatusPro.svg", "assets/light/imgTypeCentre.svg", "assets/light/imgVector.svg", "assets/safety/complaint.svg", "assets/safety/switch.svg", "assets/safety/upi-number.svg", "assets/safety/verify.svg", "assets/verify/actions.svg", "assets/verify/search.svg", "assets/verify/tap-to-pay.svg"];
 const UPI={"p": [["89.98% 95.37% 0.13% 0", "imgG30"], ["89.6% 90.15% 0.01% 4.53%", "imgG34"], ["89.98% 88.31% 0.39% 9.79%", "imgG38"], ["89.98% 84.62% 0.39% 11.64%", "imgG42"], ["89.98% 83.02% 0.39% 15.07%", "imgG38"], ["89.98% 79.33% 0.39% 16.92%", "imgG50"], ["89.98% 74.98% 0.39% 20.39%", "imgG54"], ["89.98% 69.15% 0.39% 27.19%", "imgG58"], ["89.6% 65.81% 0.39% 29.67%", "imgG62"], ["89.98% 61.22% 0.39% 34.85%", "imgG66"], ["89.57% 56.77% 0 37.69%", "imgG70"], ["89.98% 52.48% 0.39% 43.77%", "imgG74"], ["89.6% 47.44% 0.01% 47.24%", "imgG78"], ["89.98% 43.63% 0.39% 52.98%", "imgG82"], ["89.76% 40.61% 0.13% 55.76%", "imgG86"], ["89.98% 36.73% 0.39% 61.37%", "imgG90"], ["89.6% 31.47% 0.01% 63.21%", "imgG94"], ["89.98% 27.66% 0.39% 68.95%", "imgG98"], ["89.98% 24.48% 0.39% 71.77%", "imgG102"], ["89.98% 21.21% 0.39% 75.25%", "imgG106"], ["89.98% 17.35% 0.39% 78.9%", "imgG110"], ["89.6% 14.03% 0.39% 81.46%", "imgG114"], ["89.75% 8.86% 0.13% 86.58%", "imgG118"], ["89.98% 5.27% 0.39% 90.98%", "imgG122"], ["28.92% 15.6% 18.41% 71.94%", "imgG126"], ["29.08% 25.22% 18.18% 36.85%", "imgG130"], ["29.07% 59.39% 18.16% 2.64%", "imgG134"], ["29.01% 0 18.18% 86.13%", "imgG138"], ["29.01% 4.63% 18.18% 81.49%", "imgG142"]], "g": ["0 12.81% 82.42% 13.33%", "imgGroup"]};
 const HOSTS=[
  {k:'slice',n:'slice'},{k:'paytm',n:'Paytm'},{k:'phonepe',n:'PhonePe'},{k:'navi',n:'Navi'},{k:'bhim',n:'BHIM'}];
@@ -2014,20 +2049,69 @@ let AIQ=[]; try{AIQ=JSON.parse(sessionStorage.getItem('myupi-aiq')||'[]')}catch(
 const aiSave=()=>{try{sessionStorage.setItem('myupi-aiq',JSON.stringify(AIQ))}catch(e){}};
 const aiEsc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* one bar for Home and the chat dock: Send stays disabled until something is typed, then takes the host's CTA colour */
-const aiBar=(m,cls='')=>`<form class="srch${cls?' '+cls:''}" style="--spark:url(${A('light','imgIcon1')});--send:url(${A('light','imgSendMask')})"><span class="lead"><i></i></span><input type="text" enterkeyhint="send" autocomplete="off" placeholder="Ask anything about UPI" aria-label="Ask anything about UPI"><button type="submit" aria-label="Send" disabled><i></i></button></form>`;
+const aiBar=(m,cls='')=>`<form class="srch${cls?' '+cls:''}" style="--spark:url(${A('light','imgIcon1')});--send:url(${A('light','imgSendMask')})"><span class="lead"><i></i>${cls?'':'<button type="button" class="asbk" aria-label="Close search" tabindex="-1"><i></i></button>'}</span><input type="text" enterkeyhint="send" autocomplete="off" placeholder="Ask anything about UPI" aria-label="Ask anything about UPI"><button type="submit" aria-label="Send" disabled><i></i></button></form>`;
 const aiTurn=q=>`<div class="ai-turn"><div class="ai-q"><p>${aiEsc(q)}</p></div>
  <div class="ai-a" role="status" aria-label="MyUPI is thinking"><span class="ai-sp"><i></i></span><div class="ai-th"><span class="ai-tl">Thinking</span><span class="ai-sk"><i></i><i></i><i></i></span></div></div></div>`;
 function aiScreen(m){
   return `${fTop(m)}<div class="f-body ai-body" style="--spark:url(${A('light','imgIcon1')})">${AIQ.map(aiTurn).join('')}</div><div class="ai-dock">${aiBar(m,'aib')}</div>`;
 }
 function aiMount(ph){ const b=ph.querySelector('.ai-body'); if(b) b.scrollTop=b.scrollHeight; }
-document.addEventListener('input',e=>{ const f=e.target.closest('.ph .srch'); if(f) f.querySelector('button').disabled=!e.target.value.trim(); });
+document.addEventListener('input',e=>{ const f=e.target.closest('.ph .srch'); if(f) f.querySelector('button[type=submit]').disabled=!e.target.value.trim(); });
 document.addEventListener('submit',e=>{ const f=e.target.closest('.ph .srch'); if(!f) return; e.preventDefault();
   const inp=f.querySelector('input'), q=inp.value.trim(); if(!q) return;
-  AIQ.push(q); aiSave(); inp.value=''; f.querySelector('button').disabled=true; inp.blur();
-  if(st.s!=='ai') return go('ai');
+  AIQ.push(q); aiSave(); inp.value=''; f.querySelector('button[type=submit]').disabled=true; inp.blur();
+  if(st.s!=='ai') return asOn()?asAsk():go('ai');
   const b=document.querySelector('.ph .ai-body'); b.insertAdjacentHTML('beforeend',aiTurn(q)); b.scrollTo({top:b.scrollHeight,behavior:CALM.matches?'auto':'smooth'});
 });
+
+/* ---------- Home search, active state (Figma 222:61399) ----------
+   Focus the Home bar → it lifts into the app bar (brand border, spark turns into back), Home fades under a white page,
+   then attachments + "Try asking" fade up. Back chevron, the phone's back gesture or Esc puts everything back. */
+const AS_Q=[['autopay','assets/flows/light/autopay.svg','Which subscriptions am I paying for?'],
+  ['safe','assets/safety/verify.svg','Pay safe: know more about a payee'],
+  ['myupi',A('light','imgIcon1'),'What can MyUPI do?']];
+let asSkipPop=false;
+const asPh=()=>document.querySelector('#stage > .ph:not(.scr)');
+const asOn=()=>!!asPh()?.classList.contains('as-on');
+function asMarkup(){
+  return `<div class="as-bd" aria-hidden="true"></div><div class="as-pn" role="region" aria-label="Search suggestions">
+   <div class="as-sec as-it"><div class="as-lb">Add attachments</div><div class="as-chips">
+    <button type="button" class="as-chip" data-as="cam"><i style="--ic:url(assets/flows/light/camera.svg)"></i>Open camera</button>
+    <button type="button" class="as-chip" data-as="gal"><i style="--ic:url(assets/flows/light/gallery.svg)"></i>Open gallery</button></div></div>
+   <div class="as-sec"><div class="as-lb as-it">Try asking</div><div class="as-qs">${AS_Q.map(q=>`<button type="button" class="as-q as-it" data-q="${aiEsc(q[2])}"><span class="as-av"><i style="--ic:url(${q[1]})"></i></span><span class="as-qt">${q[2]}</span><img class="as-ch" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`).join('')}</div></div>
+   <input type="file" accept="image/*" capture="environment" class="as-f" data-f="cam" hidden><input type="file" accept="image/*" class="as-f" data-f="gal" hidden></div>`;
+}
+function asOpen(){
+  const ph=asPh(); if(!ph||ph.classList.contains('as-on')) return;
+  if(!ph.querySelector('.as-pn')) ph.insertAdjacentHTML('beforeend',asMarkup());
+  clearTimeout(ph._asT); root.classList.add('as-act'); ph.classList.add('as'); ph.offsetWidth; ph.classList.add('as-on');
+  ph.querySelector(':scope > .srch .asbk').tabIndex=0;
+  history.pushState({as:1},'',location.hash);
+  if(scrollY>0) scrollTo({top:0,behavior:CALM.matches?'auto':'smooth'});
+}
+function asClose(fromPop){
+  const ph=asPh(); if(!ph||!ph.classList.contains('as-on')) return false;
+  const f=ph.querySelector(':scope > .srch'), i=f.querySelector('input');
+  i.value=''; f.querySelector('button[type=submit]').disabled=true; i.blur(); f.querySelector('.asbk').tabIndex=-1;
+  ph.classList.remove('as-on'); root.classList.remove('as-act');
+  ph._asT=setTimeout(()=>ph.classList.remove('as'),CALM.matches?0:360);
+  if(!fromPop){ asSkipPop=true; history.back(); }
+  return true;
+}
+/* leave for the chat: the search's history entry becomes the chat's, so back from the chat lands on Home */
+function asAsk(q){
+  if(q){ AIQ.push(q); aiSave(); }
+  root.classList.remove('as-act');
+  history.replaceState({d:1},'',hashFor({...st,s:'ai'})); st={...st,s:'ai'}; render();
+}
+document.addEventListener('focusin',e=>{ if(st.s==='home'&&e.target.matches('#stage > .ph > .srch input')) asOpen(); });
+document.addEventListener('click',e=>{
+  if(e.target.closest('.ph > .srch .asbk')){ e.preventDefault(); asClose(); return; }
+  const c=e.target.closest('.as-chip'); if(c){ asPh().querySelector(`.as-f[data-f="${c.dataset.as}"]`).click(); return; }
+  const q=e.target.closest('.as-q'); if(q) asAsk(q.dataset.q);
+});
+document.addEventListener('change',e=>{ if(e.target.matches('.as-f')&&e.target.files.length) asAsk('Photo attached'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&asOn()){ e.preventDefault(); asClose(); } });
 
 /* ---------- Autopay + Transactions: interaction (sheets, back, filters) ---------- */
 let fsheet=null;
@@ -2207,7 +2291,7 @@ function maybeHint(){ let seen=false; try{seen=!!localStorage.getItem(KEY+'-hint
 
 addEventListener('resize',paint);
 function syncFromUrl(){ const s=readState(); if(JSON.stringify(s)!==JSON.stringify(st)){st=s;render();} }
-addEventListener('popstate',()=>{ if(closeFlowSheet(true)) return; syncFromUrl(); });
+addEventListener('popstate',()=>{ if(asSkipPop){ asSkipPop=false; return; } if(asClose(true)) return; if(closeFlowSheet(true)) return; syncFromUrl(); });
 addEventListener('hashchange',syncFromUrl);
 render(); maybeHint();
 

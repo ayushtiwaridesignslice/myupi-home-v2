@@ -128,7 +128,7 @@ function maybeHint(){ let seen=false; try{seen=!!localStorage.getItem(KEY+'-hint
 
 addEventListener('resize',paint);
 function syncFromUrl(){ const s=readState(); if(JSON.stringify(s)!==JSON.stringify(st)){st=s;render();} }
-addEventListener('popstate',()=>{ if(closeFlowSheet(true)) return; syncFromUrl(); });
+addEventListener('popstate',()=>{ if(asSkipPop){ asSkipPop=false; return; } if(asClose(true)) return; if(closeFlowSheet(true)) return; syncFromUrl(); });
 addEventListener('hashchange',syncFromUrl);
 render(); maybeHint();
 
