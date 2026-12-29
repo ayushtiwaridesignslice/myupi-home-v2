@@ -36,8 +36,9 @@ function menuSheet(m){
   return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div><button class="mn-new" data-mn="new">${cmIcon('edit')}New chat</button></div>
    <div class="mn-bd">
     <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
-    <div class="mn-sh"><span>Recent chats</span><button class="mn-va" data-mn="chats">View all</button></div>
-    <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
+    <div class="mn-rc"><div class="mn-rh">Recent chats</div>
+     <div class="mn-rl">${[['Recent fraud analysis','Today'],['Missing transaction enquiry','Yesterday'],['Raise complaint: ZOMATO LIMITED','24 Dec ‘26']].map(([t,d])=>`<div class="mn-cr"><span class="mn-av">${cmIcon('msg')}</span><span class="mn-cd"><b>${t}</b><span>${d}</span></span></div>`).join('')}</div>
+     <button class="mn-rva" data-mn="chats">View all</button></div>
     <div class="mn-more"><div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div></div>
    </div>`;
 }

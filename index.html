@@ -994,6 +994,18 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .cm-sq p{font-size:14px;line-height:20px;color:var(--t3)}
 .f-sheet .f-btn.p.cm-go:has(.ss-dots){background:var(--btn);color:var(--btnT)}
 @media (prefers-reduced-motion:reduce){.cm-list.in{animation:none}.mn-side,.mn-scrim{transition-duration:.01s}}
+/* Recent chats: same build as Home's Recent transactions (v2) — Metadata header, 40-avatar rows at 16/24, centred View all */
+.mn-rc{display:flex;flex-direction:column;gap:8px;padding-top:24px}
+.mn-rh{padding:8px 24px;font:400 10px/12px Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+.mn-rl{display:flex;flex-direction:column;align-items:center;width:100%}
+.mn-cr{display:flex;align-items:center;gap:12px;width:100%;padding:16px 24px}
+.mn-av{width:40px;height:40px;flex:none;border-radius:20px;background:var(--sub);display:grid;place-items:center;color:var(--t3)}
+.mn-av svg{width:18px;height:18px;display:block}
+.mn-cd{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.mn-cd b{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-cd span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap}
+.mn-rva{align-self:center;border:0;background:none;padding:16px 0;border-radius:100px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--cta);cursor:pointer}
+.mn-rva:active{opacity:.7}
 
 /* ---------- Ask MyUPI ---------- */
 .srch .lead{flex:none}
@@ -1966,8 +1978,9 @@ function menuSheet(m){
   return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div><button class="mn-new" data-mn="new">${cmIcon('edit')}New chat</button></div>
    <div class="mn-bd">
     <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
-    <div class="mn-sh"><span>Recent chats</span><button class="mn-va" data-mn="chats">View all</button></div>
-    <div class="mn-card">${['Recent fraud analysis','Missing transaction enquiry','Raise complaint: ZOMATO LIMITED'].map(t=>mnInfo('msg',t)).join('')}</div>
+    <div class="mn-rc"><div class="mn-rh">Recent chats</div>
+     <div class="mn-rl">${[['Recent fraud analysis','Today'],['Missing transaction enquiry','Yesterday'],['Raise complaint: ZOMATO LIMITED','24 Dec ‘26']].map(([t,d])=>`<div class="mn-cr"><span class="mn-av">${cmIcon('msg')}</span><span class="mn-cd"><b>${t}</b><span>${d}</span></span></div>`).join('')}</div>
+     <button class="mn-rva" data-mn="chats">View all</button></div>
     <div class="mn-more"><div class="mn-card">${mnInfo('profile','Profile')}${mnInfo('info','About MyUPI')}${mnInfo('star','Rate MyUPI')}</div></div>
    </div>`;
 }
