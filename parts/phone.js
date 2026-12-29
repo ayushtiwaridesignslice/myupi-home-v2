@@ -57,7 +57,7 @@ const txRowH=(t,m)=>tlState()==='v2'?txRow2(t,m):txRow(t,m);
 /* UPI Safety (Figma 131:7698): the quick actions moved here as DLS List item/Standard rows */
 /* monochrome tiles (Figma Home v2 193:27058): Background/Secondary + Outline subtle ring, icon Text&Icons tertiary */
 const SAFE=[['verify','Verify payee','','vf'],['upi-number','UPI number','',''],['complaint','Raise a complaint','','rc'],['switch','Safety switch','','ss']];
-const safety=m=>`<div class="man"><div class="shd shd-r"><span>UPI Safety</span><button class="hva">View history</button></div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
+const safety=m=>`<div class="man"><div class="shd shd-r"><span>UPI Safety</span><button class="hva">View history<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.0689 2.9122C10.7162 2.58481 10.1445 2.58482 9.79192 2.91223L4.93112 7.42563C4.57851 7.75304 4.57852 8.28385 4.93113 8.61124L9.75238 13.0878C10.105 13.4152 10.6767 13.4152 11.0293 13.0878C11.3819 12.7604 11.3819 12.2296 11.0293 11.9022L6.84652 8.01842L11.0689 4.09783C11.4215 3.77042 11.4215 3.2396 11.0689 2.9122Z" fill-rule="evenodd" clip-rule="evenodd"/></svg></button></div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
 
 function phone(h,m,v){
   const top=`<div class="grad"></div>
