@@ -14,13 +14,11 @@
 .sp-hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 24px 0;text-align:center}
 .sp-hero p{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
 .sp-tot{font:500 40px/56px Rubik,sans-serif;letter-spacing:-.01em;color:var(--t1);font-variant-numeric:tabular-nums}
-.sp-cmp{height:28px;padding-top:4px;overflow:hidden;max-width:100%}
+.sp-cmp{height:28px;overflow:hidden;max-width:100%}
 .sp-rot{display:flex;flex-direction:column;align-items:center;transition:transform .45s cubic-bezier(.32,.72,0,1)}
-.sp-rot>*{flex:none;height:20px;transition:opacity .3s}
-.sp-rot.alt{transform:translateY(-20px)}
-.sp-rot.alt .sp-cl1,.sp-rot:not(.alt) .sp-vi{opacity:0}
+.sp-rot>*{flex:none;height:28px;padding-top:4px;box-sizing:border-box}
 .sp-cl1{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--iBl);white-space:nowrap}
-.sp-vi{display:flex;align-items:center;gap:4px;padding:0;border:0;background:none;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-vi{display:flex;align-items:center;gap:4px;padding:4px 0 0;border:0;background:none;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sp-vi:active{opacity:.6}
 .sp-sh,.sp-vc{width:16px;height:16px;flex:none}
 .sp-sh{background:var(--cta);-webkit-mask:var(--shm) center/16px 16px no-repeat;mask:var(--shm) center/16px 16px no-repeat}
@@ -55,11 +53,17 @@
 .sp-bars.scrub .sp-bar{transition-duration:.55s,.12s,.15s,.12s,.15s}
 
 /* month strip (slice's month tracker): Caption labels, the month shown is a filled pill, months to come are disabled */
-.sp-mons{display:flex;gap:4px;padding:16px 24px 0}
-.sp-mp{flex:1;min-width:0;height:28px;padding:0;border:0;border-radius:100px;background:none;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s}
-.sp-mp.on{background:var(--cta);color:#fff;font-weight:500}
-.sp-mp:disabled{color:var(--dis2);cursor:default}
-.sp-mp:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+.sp-mons{position:relative;display:flex;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.sp-mons::-webkit-scrollbar{display:none}
+.sp-mons.drag{scroll-snap-type:none;cursor:grabbing}
+.sp-msp{flex:none;width:calc(50% - 30px)}
+.sp-mp{flex:none;width:60px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;scroll-snap-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-mp span{padding:4px 12px;border-radius:100px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);transition:background-color .2s,color .2s}
+.sp-mp.on span{background:var(--cta);color:#fff;font-weight:500}
+.sp-mp:disabled{cursor:default}
+.sp-mp:disabled span{color:var(--dis2)}
+.sp-mp:focus-visible{outline:none}.sp-mp:focus-visible span{outline:2px solid var(--cta);outline-offset:2px}
 
 /* hint: 16 top, Caption tertiary */
 .sp-hint{padding:16px 24px 0;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3);text-align:center;transition:opacity .3s}
@@ -122,5 +126,5 @@
 
 @media (prefers-reduced-motion:reduce){
   .sp-bar,.sp-pbar i{transition:none!important}.sp-list.in{animation:none!important}
-  .sp-rot{transition:none}.sp-rot.alt{transform:translateY(-20px)}
+  .sp-rot{transition:none!important}
 }

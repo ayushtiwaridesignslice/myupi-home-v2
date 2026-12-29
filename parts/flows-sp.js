@@ -73,16 +73,16 @@ const spH=(v,mx=SPMAX)=>Math.round(BAR_MIN+(BAR_H-BAR_MIN)*v/mx); /* each month 
 function spendsScreen(m){
   const cols=SPCAT.map((c,i)=>`<button class="sp-col" data-i="${i}" style="--c:${c.c}" aria-label="${c.n}" aria-pressed="false">
      <span class="sp-bar"><span class="sp-ic">${spIcon(c.k)}</span></span></button>`).join('');
-  const mons=[...SPMON.map((x,i)=>`<button class="sp-mp" data-mi="${i}" aria-label="${x.n} 2026">${x.n.slice(0,3)}</button>`),
-    ...SPNEXT.map(n=>`<button class="sp-mp" disabled aria-label="${n} 2027, not yet">${n.slice(0,3)}</button>`)].join('');
+  const mons=[...SPMON.map((x,i)=>`<button class="sp-mp" data-mi="${i}" aria-label="${x.n} 2026"><span>${x.n.slice(0,3)}</span></button>`),
+    ...SPNEXT.map(n=>`<button class="sp-mp" disabled aria-label="${n} 2027, not yet"><span>${n.slice(0,3)}</span></button>`)].join('');
   return `${fTop(m)}<div class="f-body sp">
    <div class="sp-acc"><button class="sp-ab" aria-haspopup="dialog"><span></span><i style="--chv:url(${FA('light','chevron-down-16.svg')})"></i></button></div>
    <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1>
     <div class="sp-cmp"><div class="sp-rot"><span class="sp-cl1"></span>
-     <button class="sp-vi" tabindex="-1" aria-hidden="true"><i class="sp-sh" style="--shm:url(${FA('light','shimmer.svg')})"></i><span>View insights</span><i class="sp-vc" style="--chv:url(${FA('light','chevron-left-16.svg')})"></i></button></div></div></div>
+     <button class="sp-vi" tabindex="-1" aria-hidden="true"><i class="sp-sh" style="--shm:url(${FA('light','shimmer.svg')})"></i><span>View insights</span><i class="sp-vc" style="--chv:url(${FA('light','chevron-left-16.svg')})"></i></button><span class="sp-cl1" aria-hidden="true"></span></div></div></div>
    <div class="sp-read" aria-live="polite"><b></b><span></span></div>
    <div class="sp-bars" role="group" aria-label="Spends by category. Press and slide to compare">${cols}</div>
-   <div class="sp-mons" role="group" aria-label="Month">${mons}</div>
+   <div class="sp-mons" role="group" aria-label="Month"><i class="sp-msp"></i>${mons}<i class="sp-msp"></i></div>
    <div class="sp-hint">Press and slide across the bars</div>
    <div class="sp-cat"><div class="sp-lh"><span class="f-sh">Spending by category</span><button class="sp-clr" hidden>Show all</button></div>
    <div class="sp-list"></div></div>
@@ -107,7 +107,8 @@ function spUpdate(root,first){
   const mi=SP.mi, sel=SP.sel, mon=spMon(mi), prev=SPMON[mi-1], tot=spTot(mi);
   spMonths(root);
   tweenNum(root.querySelector('.sp-tot'),tot);
-  root.querySelector('.sp-cl1').textContent=prev?(d=>`${inr(Math.abs(d))} ${d>0?'more':'less'} than last month`)(tot-spPrevSame(mi)):'First month on MyUPI';
+  const cl=prev?(d=>`${inr(Math.abs(d))} ${d>0?'more':'less'} than last month`)(tot-spPrevSame(mi)):'First month on MyUPI';
+  root.querySelectorAll('.sp-cl1').forEach(e=>e.textContent=cl);
   /* bars */
   root.querySelector('.sp-bars').classList.toggle('has',sel>=0);
   root.querySelectorAll('.sp-col').forEach((col,i)=>{
@@ -137,10 +138,31 @@ function spAccSheet(m){
 /* the line under the total turns over, forever: comparison → View insights → comparison… */
 function spRotate(root){
   clearInterval(spRotate.t);
-  const rot=root.querySelector('.sp-rot'), vi=root.querySelector('.sp-vi'); let on=false;
+  const rot=root.querySelector('.sp-rot'), vi=root.querySelector('.sp-vi'); let i=0;
+  const set=(n,anim)=>{ rot.style.transition=anim?'':'none'; rot.style.transform=`translateY(${-28*n}px)`; if(!anim) void rot.offsetHeight; rot.style.transition=''; };
   spRotate.t=setInterval(()=>{ if(!rot.isConnected) return clearInterval(spRotate.t);
-    if(rot.matches(':hover,:focus-within')&&on) return;
-    on=!on; rot.classList.toggle('alt',on); vi.tabIndex=on?0:-1; vi.setAttribute('aria-hidden',!on); },3000);
+    if(i===1&&rot.matches(':hover,:focus-within')) return;
+    i++; set(i,true); vi.tabIndex=i===1?0:-1; vi.setAttribute('aria-hidden',i!==1);
+    if(i===2) setTimeout(()=>{ if(i===2){ i=0; set(0,false); } },500);
+  },3000);
+}
+/* month strip (as in slice): the month shown sits in the middle; swipe or tap a month to bring it to the middle, it loads when it settles */
+function spStrip(root){
+  const sc=root.querySelector('.sp-mons'), pills=[...sc.querySelectorAll('.sp-mp')], live=pills.filter(p=>!p.disabled);
+  const centre=(p,smooth)=>sc.scrollTo({left:p.offsetLeft-(sc.clientWidth-p.offsetWidth)/2,behavior:smooth&&!CALMSP.matches?'smooth':'auto'});
+  const near=()=>{ const c=sc.scrollLeft+sc.clientWidth/2; return pills.reduce((b,p)=>Math.abs(p.offsetLeft+p.offsetWidth/2-c)<Math.abs(b.offsetLeft+b.offsetWidth/2-c)?p:b); };
+  const mark=p=>{ const q=p.disabled?live[live.length-1]:p; pills.forEach(x=>x.classList.toggle('on',x===q)); };
+  let t=0, drag=null;
+  const settle=()=>{ if(drag) return; const p=near();
+    if(p.disabled) return centre(live[live.length-1],true);
+    const i=+p.dataset.mi; if(i!==SP.mi){ SP.mi=i; SP.sel=-1; spUpdate(root,false); } };
+  sc.addEventListener('scroll',()=>{ mark(near()); clearTimeout(t); t=setTimeout(settle,140); },{passive:true});
+  /* mouse: drag the strip like a finger would */
+  sc.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; drag={x:e.clientX,l:sc.scrollLeft,moved:false}; sc.classList.add('drag'); });
+  addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>4) drag.moved=true; sc.scrollLeft=drag.l-dx; });
+  addEventListener('pointerup',()=>{ if(!drag) return; const m=drag.moved; drag=null; sc.classList.remove('drag'); if(m){ sc.dataset.dragged='1'; setTimeout(()=>delete sc.dataset.dragged,50); centre(near().disabled?live[live.length-1]:near(),true); } });
+  spStrip.centre=centre;
+  requestAnimationFrame(()=>centre(pills[SP.mi],false));
 }
 function spSelfSheet(){
   const mi=SP.mi;
@@ -176,7 +198,7 @@ function spMount(root,fromHome){
   if(fromHome) SP={mi:SPMON.length-1,sel:-1,ai:0};
   spUpdate(root,!CALMSP.matches);
   if(!CALMSP.matches) requestAnimationFrame(()=>requestAnimationFrame(()=>{ root.querySelector('.sp-bars').classList.add('grow'); spUpdate(root,false); }));
-  spWire(root); spRotate(root);
+  spWire(root); spRotate(root); spStrip(root);
 }
 
 /* ---------- press and slide (spring-loaded: the selection follows the finger, stays when you lift) ---------- */
@@ -231,7 +253,7 @@ function spWire(root){
     const ar=e.target.closest('.sp-arow'); if(ar){ const i=+ar.dataset.ai, sh=ar.closest('.f-sheet');
       sh.querySelectorAll('.sp-arow').forEach(r=>{ const on=r===ar; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
       setTimeout(()=>{ closeFlowSheet(); if(i!==SP.ai){ SP.ai=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
-    const mp=e.target.closest('.sp-mp[data-mi]'); if(mp){ const i=+mp.dataset.mi; if(i!==SP.mi){ SP.mi=i; SP.sel=-1; spUpdate(root,false); } return; }
+    const mp=e.target.closest('.sp-mp[data-mi]'); if(mp){ if(!mp.parentNode.dataset.dragged) spStrip.centre(mp,true); return; }
     if(e.target.closest('.sp-vi')){ openFlowSheet(spInsights()); return; }
     const row=e.target.closest('.sp-row[data-ci]'); if(row){ SP.sel=+row.dataset.ci; spUpdate(root,false); root.querySelector('.sp-read').scrollIntoView({behavior:CALMSP.matches?'auto':'smooth',block:'center'}); return; }
     if(e.target.closest('.sp-clr')){ SP.sel=-1; spUpdate(root,false); return; }
