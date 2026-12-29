@@ -641,6 +641,9 @@ img{display:block;-webkit-user-drag:none}
 .sp-pc .sp-ins{position:relative;border-top:0}
 .sp-pc .sp-ins::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--line)}
 .ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#3a3e44}
+/* month title centres on its own text; the chevron hangs off the right edge and doesn't count toward centring */
+.sp-mb{position:relative;padding:8px 12px}
+.sp-mb i{position:absolute;left:calc(100% - 8px);top:50%;margin-top:-8px}
 
 /* ---------- Verify payee scanner (always on camera, so always dark; the result sheet follows the app theme) ---------- */
 .ph.scr.f-verify{background:#000;position:relative;overflow:hidden;color:#fff}
