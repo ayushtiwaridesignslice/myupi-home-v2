@@ -112,7 +112,7 @@ function spPace(root){
   const mi=SP.mi, prev=SPMON[mi-1], tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
   let cmp='';
   if(prev){ const usual=spPrevSame(mi), d=tot-usual, sc=Math.max(tot,usual);
-    cmp=`<div class="sp-cb${d>0?' over':''}" role="img" aria-label="${inr(tot)} against ${inr(usual)} in ${prev.n}"><i class="nw" style="width:${(tot/sc*100).toFixed(1)}%"></i><i class="pv" style="width:${(usual/sc*100).toFixed(1)}%"></i></div>
+    cmp=`<div class="sp-cb${d>0?' over':''}" role="img" aria-label="${inr(tot)} against ${inr(usual)} in ${prev.n}"><i class="pv${usual<tot?' top':''}" style="width:${(usual/sc*100).toFixed(1)}%"></i><i class="nw${usual<tot?'':' top'}" style="width:${(tot/sc*100).toFixed(1)}%"></i></div>
      <div class="sp-cl"><span><i class="nw"></i>${live?'This month':SPMON[mi].n}</span><span><i class="pv"></i>${prev.n}${live?' by today':''} · ${inr(usual)}</span></div>`; }
   el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>${cmp}
     <button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means">Excludes ${inr(SPSELF[mi])} in self transfers<span class="sp-in">${SPINFO}</span></button></div>

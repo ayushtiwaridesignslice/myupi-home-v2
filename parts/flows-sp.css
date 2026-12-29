@@ -204,3 +204,12 @@
 .sp-cl .pv{background:var(--slate)}
 @media (prefers-reduced-motion:reduce){.sp-cb i{transition:none}}
 .ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#ffffff33}
+
+/* 2026-12-29c: one bar, like How you paid — last month and this month share a 12px track; the shorter one sits on top */
+.sp-cb{position:relative;display:block;height:12px;margin:12px 0 8px}
+.sp-cb i{position:absolute;left:0;top:0;height:12px;border-radius:8px}
+.sp-cb i.top{z-index:1}
+/* divider above View full insights: inset 16 like the content, not edge to edge */
+.sp-pc .sp-ins{position:relative;border-top:0}
+.sp-pc .sp-ins::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--line)}
+.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#3a3e44}
