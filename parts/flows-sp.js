@@ -53,7 +53,7 @@ const spCount=(mi,ci)=>ci<0?SPCAT.reduce((a,_,i)=>a+spMerch(i,mi).length,0):spMe
 
 /* bar heights: one fixed scale for every month, so switching months shows real growth or shrink */
 const BAR_H=208, BAR_MIN=52;
-const spH=v=>Math.round(BAR_MIN+(BAR_H-BAR_MIN)*v/SPMAX);
+const spH=(v,mx=SPMAX)=>Math.round(BAR_MIN+(BAR_H-BAR_MIN)*v/mx); /* each month scales to its own top category: no month-to-month comparison */
 
 function spendsScreen(m){
   const mi=SP.mi;
@@ -94,7 +94,7 @@ function spUpdate(root,first){
   /* bars */
   root.querySelector('.sp-bars').classList.toggle('has',sel>=0);
   root.querySelectorAll('.sp-col').forEach((col,i)=>{
-    const h=spH(mon.v[i]), ph=prev?spH(prev.v[i]):0;
+    const h=spH(mon.v[i],Math.max(...mon.v)), ph=0;
     col.style.setProperty('--h',(first?BAR_MIN:h)+'px');
     col.style.setProperty('--ph',(prev&&ph>h?ph:0)+'px');
     col.classList.toggle('on',i===sel); col.setAttribute('aria-pressed',i===sel);
@@ -107,19 +107,12 @@ function spUpdate(root,first){
   spPace(root); spList(root); spPaid(root);
 }
 /* spent so far vs where last month was by the same day (month in progress only), and the self transfers left out */
-/* Insights card (same build as How you paid): header · bar · rows · View full insights.
-   Bar: spent so far against where last month was by today (a past month: against last month's total). */
+/* Insights card: one line of what you paid, the self-transfer note, and the way into full insights */
 function spPace(root){
-  const mi=SP.mi, prev=SPMON[mi-1], tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
-  let bar='', usualRow='', over=false;
-  if(prev){ const usual=spPrevSame(mi), scale=Math.max(tot,usual,spTot(mi-1))*1.08; over=tot>usual;
-    bar=`<div class="sp-ptr" role="img" aria-label="${inr(tot)} spent. ${prev.n} was at ${inr(usual)}${live?` by day ${SPDAY}`:''}"><i class="f" style="width:${(tot/scale*100).toFixed(1)}%"></i><i class="mk" style="left:${(usual/scale*100).toFixed(1)}%"></i></div>`;
-    usualRow=`<div class="sp-pr sp-um"><span class="sp-lg"><i></i></span><span>${live?'Usual by today':prev.n}</span><b>${inr(usual)}</b></div>`; }
-  el.classList.toggle('over',over);
-  el.innerHTML=`<div class="f-sh">Insights</div>${bar}
-   <div class="sp-pr sp-sf"><span class="sp-lg"><i></i></span><span>${live?'You paid so far':'You paid'}</span><b>${inr(tot)}</b></div>${usualRow}
-   <button class="sp-pr sp-self" aria-label="Excluded self transfers, ${inr(SPSELF[mi])}. What this means"><span class="sp-lg sp-si">${SPSELFI}</span><span>Excluded self transfers</span><b>${inr(SPSELF[mi])}</b></button>
-   <button class="sp-pr sp-ins" style="--spark:url(${A('light','imgIcon1')})"><span class="sp-lg"><i></i></span><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
+  const mi=SP.mi, tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
+  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>
+    <button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means">Excludes ${inr(SPSELF[mi])} in self transfers<span class="sp-in">${SPINFO}</span></button></div>
+   <button class="sp-ins" style="--spark:url(${A('light','imgIcon1')})"><i></i><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
 }
 /* month strip: the month sits centred, its neighbours peek in from the edges; swipe or tap to move */
 function spMonths(root){

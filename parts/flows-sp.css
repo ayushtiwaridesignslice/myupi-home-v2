@@ -175,26 +175,21 @@
 .sp-mo.on span{display:inline}
 /* hero → readout: without the button, Display total + comparison get a 48 gap to the readout */
 .sp-read{padding-top:48px}
-/* Insights card: identical build to How you paid (.sp-paid) */
-.sp-pc{display:block;margin:32px 24px 0;padding:16px 0 4px;border-radius:16px;border:1px solid var(--line);background:var(--card);gap:0}
-.sp-pc .f-sh{padding:0 16px}
-.sp-pc .sp-ptr{height:12px;margin:16px 16px 12px;border-radius:8px;background:var(--slate)}
-.sp-pc .sp-ptr .f{border-radius:8px;background:var(--pos)}
-.sp-pc.over .sp-ptr .f{background:var(--warn)}
-.sp-pc .sp-ptr .mk{top:-4px;width:2px;height:20px;margin-left:-1px;border-radius:1px;background:var(--t1)}
-.sp-pc .sp-pr{width:100%;appearance:none;border:0;background:none;text-align:left;font-family:Rubik,sans-serif}
-.sp-pc button.sp-pr{cursor:pointer}
-.sp-pc button.sp-pr:active{background:var(--sub)}
-.sp-lg{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--t3)}
-.sp-lg svg{width:16px;height:16px;display:block}
-.sp-sf .sp-lg i{width:8px;height:8px;border-radius:50%;background:var(--pos)}
-.sp-pc.over .sp-sf .sp-lg i{background:var(--warn)}
-.sp-um .sp-lg i{width:2px;height:12px;border-radius:1px;background:var(--t1)}
-.sp-pc .sp-ins .sp-lg i{width:16px;height:16px;background:var(--cta);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
-.sp-chv{width:20px;height:20px;flex:none}
-.sp-pc .sp-pr .sp-lg{flex:0 0 16px}
-.sp-pc .sp-pr>span:nth-child(2){flex:1;min-width:0}
-.sp-pc .sp-self{gap:12px;padding:12px 16px;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
-.sp-pc .sp-self b{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
-.sp-pc .sp-ins{margin:0;height:auto;border:0;border-radius:0;background:none;padding:12px 16px;gap:12px;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+/* 2026-12-29b: last month's hatch is gone from the bars */
+.sp-hatch{display:none}
+/* top rhythm, text to text: month → hero 32 · comparison → readout 32 · readout → tallest bar 20 (it titles the chart) */
+.sp-mo{padding:8px 0}
+.sp-hero{padding-top:24px}
+.sp-read{padding:32px 24px 4px}
+/* Insights card: small and flat. Line Body Small (amount Medium primary), note Caption tertiary, then a divided action row */
+.sp-pc{display:block;margin:32px 24px 0;padding:0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden;gap:0}
+.sp-ib{display:flex;flex-direction:column;gap:4px;padding:16px}
+.sp-ip{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+.sp-ip b{font-weight:500;color:var(--t1)}
+.sp-pc .sp-self{display:flex;align-items:center;gap:4px;width:auto;padding:0;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
+.sp-pc .sp-self .sp-in{width:14px;height:14px;color:var(--t3)}
+.sp-pc .sp-ins{display:flex;align-items:center;gap:8px;width:100%;margin:0;height:auto;padding:12px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);text-align:left;cursor:pointer}
+.sp-pc .sp-ins i{width:16px;height:16px;flex:none;background:var(--t3);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.sp-pc .sp-ins span{flex:1}
 .sp-pc .sp-ins:active{transform:none;background:var(--sub)}
+.sp-chv{width:16px;height:16px;flex:none}
