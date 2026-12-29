@@ -114,8 +114,7 @@ function spPace(root){
   if(prev){ const usual=spPrevSame(mi), d=tot-usual, sc=Math.max(tot,usual);
     cmp=`<div class="sp-cb${d>0?' over':''}" role="img" aria-label="${inr(tot)} against ${inr(usual)} in ${prev.n}"><i class="pv${usual<tot?' top':''}" style="width:${(usual/sc*100).toFixed(1)}%"></i><i class="nw${usual<tot?'':' top'}" style="width:${(tot/sc*100).toFixed(1)}%"></i></div>
      <div class="sp-cl"><span><i class="nw"></i>${live?'This month':SPMON[mi].n}</span><span><i class="pv"></i>${prev.n}${live?' by today':''} · ${inr(usual)}</span></div>`; }
-  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>${cmp}
-    <button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means">Excludes ${inr(SPSELF[mi])} in self transfers<span class="sp-in">${SPINFO}</span></button></div>
+  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>${cmp}</div>
    <button class="sp-ins"><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
 }
 /* month: the title opens a sheet of every month; picking one closes it */
@@ -232,6 +231,7 @@ function spInsights(){
     items.push([`You spent ${inr(Math.abs(d))} ${d>0?'more':'less'} than ${prev.n}`,`The biggest change was ${SPCAT[big].n} (${dd[big]>0?'+':'−'}${inr(Math.abs(dd[big]))}).`]); }
   const cr=spCredit(mi,-1); items.push([`${Math.round(cr/tot*100)}% of your spends went on credit`,`${inr(cr)} through UPI on credit, the rest from your bank account.`]);
   items.push([`${SPCAT[low].n} was your lowest`,`${inr(mon.v[low])} this month.`]);
+  items.push([`${inr(SPSELF[mi])} in self transfers left out`,`Money moved between your own accounts isn’t spending, so it’s not in your totals.`]);
   return `<div class="f-sb"><div class="sp-it"><h2 style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</h2><p class="sp-ic2">${mon.n} 2026 · based on your UPI payments across all apps</p>
    ${items.map(([a,b])=>`<div class="sp-ii"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="done">Done</button></div></div>`;

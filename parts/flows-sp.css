@@ -220,3 +220,11 @@
 .sp-cb .nw,.sp-cb.over .nw,.sp-cl .nw,.sp-cb.over+.sp-cl .nw{background:var(--iBl)}
 .sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:var(--blS)}
 .sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,var(--iBl) 35%,var(--bg))}
+/* 2026-12-29d: Insights card, cleaner — line · bar · legend at 16/12 rhythm; Retail & shopping blues (icon blue on its light bar tint) */
+.sp-pc .sp-ib{gap:0;padding:16px 16px 20px}
+.sp-pc .sp-cb{margin:16px 0 12px}
+.sp-pc .sp-cl{margin:0}
+.sp-cb .nw,.sp-cb.over .nw,.sp-cl .nw,.sp-cb.over+.sp-cl .nw{background:#257de0}
+.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,#257de0 18%,var(--bg))}
+.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,#257de0 26%,var(--bg))}
+.sp-pc .sp-ins{padding:14px 16px}
