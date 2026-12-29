@@ -604,9 +604,9 @@ img{display:block;-webkit-user-drag:none}
 .sp-read{padding-top:48px}
 /* 2026-12-29b: last month's hatch is gone from the bars */
 .sp-hatch{display:none}
-/* top rhythm, text to text: month → hero 32 · comparison → readout 32 · readout → tallest bar 20 (it titles the chart) */
-.sp-hero{padding-top:24px}
-.sp-read{padding:32px 24px 4px}
+/* top rhythm, text to text: month → hero 40 · comparison → readout 40 · readout → tallest bar 24 */
+.sp-hero{padding-top:32px}
+.sp-read{padding:40px 24px 8px}
 /* Insights card: small and flat. Line Body Small (amount Medium primary), note Caption tertiary, then a divided action row */
 .sp-pc{display:block;margin:32px 24px 0;padding:0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden;gap:0}
 .sp-ib{display:flex;flex-direction:column;gap:4px;padding:16px}
@@ -619,6 +619,19 @@ img{display:block;-webkit-user-drag:none}
 .sp-pc .sp-ins span{flex:1}
 .sp-pc .sp-ins:active{transform:none;background:var(--sub)}
 .sp-chv{width:16px;height:16px;flex:none}
+
+/* Insights comparison: two 8px lines, this month (warning when ahead of last month, positive when behind) over last month (slate) */
+.sp-cb{display:flex;flex-direction:column;gap:4px;margin:12px 0 8px}
+.sp-cb i{display:block;height:8px;border-radius:4px;transition:width .45s cubic-bezier(.32,.72,0,1)}
+.sp-cb .nw{background:var(--pos)}.sp-cb.over .nw{background:var(--warn)}
+.sp-cb .pv{background:var(--slate)}
+.sp-cl{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap}
+.sp-cl span{display:flex;align-items:center;gap:6px}
+.sp-cl i{width:8px;height:8px;border-radius:50%;flex:none}
+.sp-cl .nw{background:var(--pos)}.sp-cb.over+.sp-cl .nw{background:var(--warn)}
+.sp-cl .pv{background:var(--slate)}
+@media (prefers-reduced-motion:reduce){.sp-cb i{transition:none}}
+.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#ffffff33}
 
 /* ---------- Verify payee scanner (always on camera, so always dark; the result sheet follows the app theme) ---------- */
 .ph.scr.f-verify{background:#000;position:relative;overflow:hidden;color:#fff}
@@ -1411,12 +1424,16 @@ function spUpdate(root,first){
   spPace(root); spList(root); spPaid(root);
 }
 /* spent so far vs where last month was by the same day (month in progress only), and the self transfers left out */
-/* Insights card: one line of what you paid, the self-transfer note, and the way into full insights */
+/* Insights card: what you paid, a bar against last month (by this date while the month runs), the self-transfer note, then full insights */
 function spPace(root){
-  const mi=SP.mi, tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
-  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>
+  const mi=SP.mi, prev=SPMON[mi-1], tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
+  let cmp='';
+  if(prev){ const usual=spPrevSame(mi), d=tot-usual, sc=Math.max(tot,usual);
+    cmp=`<div class="sp-cb${d>0?' over':''}" role="img" aria-label="${inr(tot)} against ${inr(usual)} in ${prev.n}"><i class="nw" style="width:${(tot/sc*100).toFixed(1)}%"></i><i class="pv" style="width:${(usual/sc*100).toFixed(1)}%"></i></div>
+     <div class="sp-cl"><span><i class="nw"></i>${live?'This month':SPMON[mi].n}</span><span><i class="pv"></i>${prev.n}${live?' by today':''} · ${inr(usual)}</span></div>`; }
+  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>${cmp}
     <button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means">Excludes ${inr(SPSELF[mi])} in self transfers<span class="sp-in">${SPINFO}</span></button></div>
-   <button class="sp-ins" style="--spark:url(${A('light','imgIcon1')})"><i></i><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
+   <button class="sp-ins"><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
 }
 /* month: the title opens a sheet of every month; picking one closes it */
 function spMonths(root){

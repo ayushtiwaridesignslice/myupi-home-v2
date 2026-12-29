@@ -107,12 +107,16 @@ function spUpdate(root,first){
   spPace(root); spList(root); spPaid(root);
 }
 /* spent so far vs where last month was by the same day (month in progress only), and the self transfers left out */
-/* Insights card: one line of what you paid, the self-transfer note, and the way into full insights */
+/* Insights card: what you paid, a bar against last month (by this date while the month runs), the self-transfer note, then full insights */
 function spPace(root){
-  const mi=SP.mi, tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
-  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>
+  const mi=SP.mi, prev=SPMON[mi-1], tot=spTot(mi), el=root.querySelector('.sp-pc'), live=spLive(mi);
+  let cmp='';
+  if(prev){ const usual=spPrevSame(mi), d=tot-usual, sc=Math.max(tot,usual);
+    cmp=`<div class="sp-cb${d>0?' over':''}" role="img" aria-label="${inr(tot)} against ${inr(usual)} in ${prev.n}"><i class="nw" style="width:${(tot/sc*100).toFixed(1)}%"></i><i class="pv" style="width:${(usual/sc*100).toFixed(1)}%"></i></div>
+     <div class="sp-cl"><span><i class="nw"></i>${live?'This month':SPMON[mi].n}</span><span><i class="pv"></i>${prev.n}${live?' by today':''} · ${inr(usual)}</span></div>`; }
+  el.innerHTML=`<div class="sp-ib"><p class="sp-ip">${live?'You’ve paid':'You paid'} <b>${inr(tot)}</b> ${live?'so far':'in '+SPMON[mi].n}</p>${cmp}
     <button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means">Excludes ${inr(SPSELF[mi])} in self transfers<span class="sp-in">${SPINFO}</span></button></div>
-   <button class="sp-ins" style="--spark:url(${A('light','imgIcon1')})"><i></i><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
+   <button class="sp-ins"><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
 }
 /* month: the title opens a sheet of every month; picking one closes it */
 function spMonths(root){

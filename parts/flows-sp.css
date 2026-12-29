@@ -176,9 +176,9 @@
 .sp-read{padding-top:48px}
 /* 2026-12-29b: last month's hatch is gone from the bars */
 .sp-hatch{display:none}
-/* top rhythm, text to text: month → hero 32 · comparison → readout 32 · readout → tallest bar 20 (it titles the chart) */
-.sp-hero{padding-top:24px}
-.sp-read{padding:32px 24px 4px}
+/* top rhythm, text to text: month → hero 40 · comparison → readout 40 · readout → tallest bar 24 */
+.sp-hero{padding-top:32px}
+.sp-read{padding:40px 24px 8px}
 /* Insights card: small and flat. Line Body Small (amount Medium primary), note Caption tertiary, then a divided action row */
 .sp-pc{display:block;margin:32px 24px 0;padding:0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden;gap:0}
 .sp-ib{display:flex;flex-direction:column;gap:4px;padding:16px}
@@ -191,3 +191,16 @@
 .sp-pc .sp-ins span{flex:1}
 .sp-pc .sp-ins:active{transform:none;background:var(--sub)}
 .sp-chv{width:16px;height:16px;flex:none}
+
+/* Insights comparison: two 8px lines, this month (warning when ahead of last month, positive when behind) over last month (slate) */
+.sp-cb{display:flex;flex-direction:column;gap:4px;margin:12px 0 8px}
+.sp-cb i{display:block;height:8px;border-radius:4px;transition:width .45s cubic-bezier(.32,.72,0,1)}
+.sp-cb .nw{background:var(--pos)}.sp-cb.over .nw{background:var(--warn)}
+.sp-cb .pv{background:var(--slate)}
+.sp-cl{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap}
+.sp-cl span{display:flex;align-items:center;gap:6px}
+.sp-cl i{width:8px;height:8px;border-radius:50%;flex:none}
+.sp-cl .nw{background:var(--pos)}.sp-cb.over+.sp-cl .nw{background:var(--warn)}
+.sp-cl .pv{background:var(--slate)}
+@media (prefers-reduced-motion:reduce){.sp-cb i{transition:none}}
+.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:#ffffff33}
