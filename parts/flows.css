@@ -148,3 +148,5 @@
 /* UPI transactions: month header carries the month’s total spent, right aligned */
 .scr .f-msh{display:flex;justify-content:space-between;align-items:center}
 .scr .f-msh .f-mt{font:inherit;letter-spacing:inherit;color:var(--t3);font-variant-numeric:tabular-nums} /* same Metadata 10/12 Regular as the month, tertiary */
+/* month totals hidden for now (user, 2026-12-29): divider shows the month only */
+.scr .f-msh .f-mt{display:none}
