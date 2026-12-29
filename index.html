@@ -2092,7 +2092,7 @@ function cmList(){
   return rows.length?rows.map(({c,i})=>cmCard(c,i)).join(''):`<div class="cm-empty"><b>Nothing here yet</b><span>${CM.tab==='done'?'Actioned complaints show up here':'Complaints being looked into show up here'}</span></div>`;
 }
 function complaintsScreen(m){
-  const top=fTop(m).replace(/<\/div><\/div>$/,`<button class="cm-new" data-cmgo="rc">${cmIcon('add')}New complaint</button></div></div>`);
+  const top=fTop(m).replace(/<\/div><\/div>$/,`<button class="cm-new" data-cmgo="rc">${cmIcon('add')}Raise complaint</button></div></div>`);
   return `${top}<div class="f-body">${fHead('My complaints','Raise and track status of all UPI complaints')}
    <div class="cm-tabs" role="tablist" aria-label="Filter complaints">${CMTABS.map(([k,l])=>`<button role="tab" aria-selected="${CM.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
    <div class="cm-list">${cmList()}</div></div>`;
