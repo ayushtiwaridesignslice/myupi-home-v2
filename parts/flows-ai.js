@@ -46,7 +46,7 @@ function asOpen(){
 function asClose(fromPop){
   const ph=asPh(); if(!ph||!ph.classList.contains('as-on')) return false;
   const f=ph.querySelector(':scope > .srch'), i=f.querySelector('input');
-  i.value=''; f.querySelector('button[type=submit]').disabled=true; i.blur(); f.querySelector('.asbk').tabIndex=-1;
+  i.value=''; f.querySelector('button[type=submit]').disabled=true; i.blur(); if(f.contains(document.activeElement)) document.activeElement.blur(); /* the back arrow kept focus → :focus-within stroke stayed on the closed bar */ f.querySelector('.asbk').tabIndex=-1;
   ph.classList.remove('as-on'); root.classList.remove('as-act');
   ph._asT=setTimeout(()=>ph.classList.remove('as'),CALM.matches?0:240);
   if(!fromPop){ asSkipPop=true; history.back(); }

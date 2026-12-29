@@ -152,3 +152,6 @@ button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
 .hva svg{width:12px;height:12px;flex:none;transform:rotate(180deg);fill:currentColor}
 /* View history + chevron wear the header's own colour token (Text/Tertiary) */
 .hva{color:var(--t3)}
+/* Logo V2 tagline font, switchable in the preview sheet: 1 Space Grotesk 500 · 6 Darker Grotesque 600 (upright, 10/12, Text/Tertiary) */
+.lg-tag.lf-space{font:normal 500 10px/12px 'Space Grotesk',sans-serif;letter-spacing:.02em}
+.lg-tag.lf-darker{font:normal 600 10px/12px 'Darker Grotesque',sans-serif;letter-spacing:.02em}

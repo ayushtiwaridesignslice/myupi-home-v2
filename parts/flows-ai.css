@@ -65,3 +65,5 @@
 .as-chip:active,.ph.as-on .as-q:active{transform:scale(.98);transition-delay:0s}
 .mob.as-act #stage{background:var(--pbg);transition:background-color .2s ease-out}
 @media (prefers-reduced-motion:reduce){.ph:not(.scr)>.srch,.as-bd,.as-it,.srch .asbk,.ph:not(.scr)>.srch .lead>i{transition:none!important}}
+/* closed Home bar never keeps the focus stroke (focus can linger on the back arrow after closing) */
+.ph:not(.scr):not(.as-on)>.srch:focus-within{border-color:var(--line)}

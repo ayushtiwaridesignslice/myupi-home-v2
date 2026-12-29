@@ -20,7 +20,7 @@ var d=document.documentElement,c=m==='dark'?'#090b0c':'#fff';d.style.backgroundC
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;1,400&family=Roboto:ital,wght@0,400;0,600;0,800;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@500&family=Darker+Grotesque:wght@600&family=Roboto:ital,wght@0,400;0,600;0,800;1,700&display=swap" rel="stylesheet">
 <style>
 /* ---------- phone: values from Figma (DLS 2.0 tokens) ---------- */
 .ph{--bg:#fff;--t1:#000000e6;--t2:#000000b3;--t3:#00000080;--line:#0000000d;--lineB:#00000033;--sub:#f6f9fc;--card:#fff;--slate:#eaebed;--dis:#eaebed;--pos:#00a63e;--my:#000000e6;--ring:#fff;--plus:#f6f9fc;--g0:116.5px;--g1:220px;--txav:#f6f9fc;--orS:#fff0e0;--blS:#e6edf9;--sGr:#e0f4e8;--sVa:#fae2fa;--iGr:#00a63e;--iVa:#d30ad7;--iBl:#2b6acf;--more:#eaebed;--tint:var(--tl);--cta:var(--cl);
@@ -176,6 +176,9 @@ button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
 .hva svg{width:12px;height:12px;flex:none;transform:rotate(180deg);fill:currentColor}
 /* View history + chevron wear the header's own colour token (Text/Tertiary) */
 .hva{color:var(--t3)}
+/* Logo V2 tagline font, switchable in the preview sheet: 1 Space Grotesk 500 · 6 Darker Grotesque 600 (upright, 10/12, Text/Tertiary) */
+.lg-tag.lf-space{font:normal 500 10px/12px 'Space Grotesk',sans-serif;letter-spacing:.02em}
+.lg-tag.lf-darker{font:normal 600 10px/12px 'Darker Grotesque',sans-serif;letter-spacing:.02em}
 
 /* ---------- app shell (playable build) ---------- */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -1059,6 +1062,8 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .as-chip:active,.ph.as-on .as-q:active{transform:scale(.98);transition-delay:0s}
 .mob.as-act #stage{background:var(--pbg);transition:background-color .2s ease-out}
 @media (prefers-reduced-motion:reduce){.ph:not(.scr)>.srch,.as-bd,.as-it,.srch .asbk,.ph:not(.scr)>.srch .lead>i{transition:none!important}}
+/* closed Home bar never keeps the focus stroke (focus can linger on the back arrow after closing) */
+.ph:not(.scr):not(.as-on)>.srch:focus-within{border-color:var(--line)}
 
 </style>
 </head>
@@ -1071,6 +1076,7 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
   <p class="sd">Pick the host app, layout and theme.</p>
   <div class="grp"><div class="gl">App</div><div class="hosts"></div></div>
   <div class="grp"><div class="gl">Logo</div><div class="seg2"><button data-k="lg" data-v="v1">V1</button><button data-k="lg" data-v="v2">V2</button></div></div>
+  <div class="grp"><div class="gl">Logo V2 tagline font</div><div class="seg2"><button data-k="lf" data-v="space">Space Grotesk</button><button data-k="lf" data-v="darker">Darker Grotesque</button></div></div>
   <div class="grp"><div class="gl">Transaction list item</div><div class="seg2"><button data-k="t" data-v="v1">V1</button><button data-k="t" data-v="v2">V2</button></div></div>
   <div class="grp"><div class="gl">Theme</div><div class="seg2"><button data-k="m" data-v="light">Light</button><button data-k="m" data-v="dark">Dark</button></div></div>
   <div class="grp"><div class="gl">Zomato payment in Transactions</div><div class="seg2 three"><button data-k="z" data-v="ok">Success</button><button data-k="z" data-v="failed">Failed</button><button data-k="z" data-v="pending">Pending</button></div></div>
@@ -1081,7 +1087,7 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 const ASSETS=["assets/dark/imgBell.svg", "assets/dark/imgDevicesMobilePhone.svg", "assets/dark/imgDocumentsContacts.svg", "assets/dark/imgDot.svg", "assets/dark/imgG102.svg", "assets/dark/imgG106.svg", "assets/dark/imgG110.svg", "assets/dark/imgG114.svg", "assets/dark/imgG118.svg", "assets/dark/imgG122.svg", "assets/dark/imgG126.svg", "assets/dark/imgG130.svg", "assets/dark/imgG134.svg", "assets/dark/imgG138.svg", "assets/dark/imgG142.svg", "assets/dark/imgG30.svg", "assets/dark/imgG34.svg", "assets/dark/imgG38.svg", "assets/dark/imgG42.svg", "assets/dark/imgG50.svg", "assets/dark/imgG54.svg", "assets/dark/imgG58.svg", "assets/dark/imgG62.svg", "assets/dark/imgG66.svg", "assets/dark/imgG70.svg", "assets/dark/imgG74.svg", "assets/dark/imgG78.svg", "assets/dark/imgG82.svg", "assets/dark/imgG86.svg", "assets/dark/imgG90.svg", "assets/dark/imgG94.svg", "assets/dark/imgG98.svg", "assets/dark/imgGeneralPrivacy.svg", "assets/dark/imgGeneralShield.svg", "assets/dark/imgGeneralTapToPay.svg", "assets/dark/imgGroup.svg", "assets/dark/imgIcon.svg", "assets/dark/imgIcon1.svg", "assets/dark/imgIcon2.svg", "assets/dark/imgIcon3.svg", "assets/dark/imgImage.svg", "assets/dark/imgImage1.svg", "assets/dark/imgInterfaceAlign.svg", "assets/dark/imgInterfaceChevron.svg", "assets/dark/imgLine1.svg", "assets/dark/imgLogo.svg", "assets/dark/imgLogos.svg", "assets/dark/imgMessagingMessage.svg", "assets/dark/imgMessagingMessage1.svg", "assets/dark/imgSlice.svg", "assets/dark/imgStatusPro.svg", "assets/dark/imgVector.svg", "assets/flows/dark/app-amazonpay.png", "assets/flows/dark/app-cred.png", "assets/flows/dark/app-gpay-40.png", "assets/flows/dark/app-gpay.png", "assets/flows/dark/app-navi.png", "assets/flows/dark/app-phonepe.png", "assets/flows/dark/arrow-in.svg", "assets/flows/dark/arrow-out.svg", "assets/flows/dark/back.svg", "assets/flows/dark/bank-transfer-20.svg", "assets/flows/dark/bank-transfer.svg", "assets/flows/dark/brand-apple.jpg", "assets/flows/dark/brand-groww.png", "assets/flows/dark/brand-hotstar.jpg", "assets/flows/dark/brand-netflix.png", "assets/flows/dark/brand-spotify.png", "assets/flows/dark/check-36.svg", "assets/flows/dark/check-off.svg", "assets/flows/dark/check-on.svg", "assets/flows/dark/dot.svg", "assets/flows/dark/filter.svg", "assets/flows/dark/logo-blue.svg", "assets/flows/dark/logo-hdfc.svg", "assets/flows/dark/logo-hsbc.svg", "assets/flows/dark/logo-karnataka.svg", "assets/flows/dark/logo-slice-40.svg", "assets/flows/dark/logo-slice.svg", "assets/flows/dark/status-error-16.svg", "assets/flows/dark/status-failed-48.svg", "assets/flows/dark/status-pending-16.svg", "assets/flows/dark/status-pending-48.svg", "assets/flows/light/app-amazonpay.png", "assets/flows/light/app-cred.png", "assets/flows/light/app-gpay-40.png", "assets/flows/light/app-gpay.png", "assets/flows/light/app-navi.png", "assets/flows/light/app-phonepe.png", "assets/flows/light/arrow-in.svg", "assets/flows/light/arrow-out.svg", "assets/flows/light/autopay.svg", "assets/flows/light/back.svg", "assets/flows/light/bank-transfer-20.svg", "assets/flows/light/bank-transfer.svg", "assets/flows/light/brand-apple.jpg", "assets/flows/light/brand-groww.png", "assets/flows/light/brand-hotstar.jpg", "assets/flows/light/brand-netflix.png", "assets/flows/light/brand-spotify.png", "assets/flows/light/camera.svg", "assets/flows/light/check-36.svg", "assets/flows/light/check-off.svg", "assets/flows/light/check-on.svg", "assets/flows/light/chevron-down-16.svg", "assets/flows/light/chevron-left-16.svg", "assets/flows/light/dot.svg", "assets/flows/light/filter.svg", "assets/flows/light/gallery.svg", "assets/flows/light/logo-blue.svg", "assets/flows/light/logo-hdfc.svg", "assets/flows/light/logo-hsbc.svg", "assets/flows/light/logo-karnataka.svg", "assets/flows/light/logo-slice-40.svg", "assets/flows/light/logo-slice-white.svg", "assets/flows/light/logo-slice.svg", "assets/flows/light/search-back.svg", "assets/flows/light/shimmer.svg", "assets/flows/light/status-error-16.svg", "assets/flows/light/status-failed-48.svg", "assets/flows/light/status-pending-16.svg", "assets/flows/light/status-pending-48.svg", "assets/hosts/bhim_dark.png", "assets/hosts/bhim_white.png", "assets/hosts/navi_dark.png", "assets/hosts/navi_logo.png", "assets/hosts/paytm_dark.svg", "assets/hosts/paytm_logo.svg", "assets/hosts/phonepe_dark.svg", "assets/hosts/phonepe_logo.svg", "assets/light/imgBell.svg", "assets/light/imgDevicesMobilePhone.svg", "assets/light/imgDocumentsContacts.svg", "assets/light/imgDot.svg", "assets/light/imgG102.svg", "assets/light/imgG106.svg", "assets/light/imgG110.svg", "assets/light/imgG114.svg", "assets/light/imgG118.svg", "assets/light/imgG122.svg", "assets/light/imgG126.svg", "assets/light/imgG130.svg", "assets/light/imgG134.svg", "assets/light/imgG138.svg", "assets/light/imgG142.svg", "assets/light/imgG30.svg", "assets/light/imgG34.svg", "assets/light/imgG38.svg", "assets/light/imgG42.svg", "assets/light/imgG50.svg", "assets/light/imgG54.svg", "assets/light/imgG58.svg", "assets/light/imgG62.svg", "assets/light/imgG66.svg", "assets/light/imgG70.svg", "assets/light/imgG74.svg", "assets/light/imgG78.svg", "assets/light/imgG82.svg", "assets/light/imgG86.svg", "assets/light/imgG90.svg", "assets/light/imgG94.svg", "assets/light/imgG98.svg", "assets/light/imgGeneralPrivacy.svg", "assets/light/imgGeneralShield.svg", "assets/light/imgGeneralTapToPay.svg", "assets/light/imgGroup.svg", "assets/light/imgIcon.svg", "assets/light/imgIcon1.svg", "assets/light/imgIcon2.svg", "assets/light/imgIcon3.svg", "assets/light/imgImage.svg", "assets/light/imgImage1.svg", "assets/light/imgInterfaceChevron.svg", "assets/light/imgLine1.svg", "assets/light/imgLogo.svg", "assets/light/imgLogos.svg", "assets/light/imgMessagingMessage.svg", "assets/light/imgMessagingMessage1.svg", "assets/light/imgSendMask.svg", "assets/light/imgSlice.svg", "assets/light/imgStatusPro.svg", "assets/light/imgTypeCentre.svg", "assets/light/imgVector.svg", "assets/safety/complaint.svg", "assets/safety/switch.svg", "assets/safety/upi-number.svg", "assets/safety/verify.svg", "assets/verify/actions.svg", "assets/verify/search.svg", "assets/verify/tap-to-pay.svg"];
 const UPI={"p": [["89.98% 95.37% 0.13% 0", "imgG30"], ["89.6% 90.15% 0.01% 4.53%", "imgG34"], ["89.98% 88.31% 0.39% 9.79%", "imgG38"], ["89.98% 84.62% 0.39% 11.64%", "imgG42"], ["89.98% 83.02% 0.39% 15.07%", "imgG38"], ["89.98% 79.33% 0.39% 16.92%", "imgG50"], ["89.98% 74.98% 0.39% 20.39%", "imgG54"], ["89.98% 69.15% 0.39% 27.19%", "imgG58"], ["89.6% 65.81% 0.39% 29.67%", "imgG62"], ["89.98% 61.22% 0.39% 34.85%", "imgG66"], ["89.57% 56.77% 0 37.69%", "imgG70"], ["89.98% 52.48% 0.39% 43.77%", "imgG74"], ["89.6% 47.44% 0.01% 47.24%", "imgG78"], ["89.98% 43.63% 0.39% 52.98%", "imgG82"], ["89.76% 40.61% 0.13% 55.76%", "imgG86"], ["89.98% 36.73% 0.39% 61.37%", "imgG90"], ["89.6% 31.47% 0.01% 63.21%", "imgG94"], ["89.98% 27.66% 0.39% 68.95%", "imgG98"], ["89.98% 24.48% 0.39% 71.77%", "imgG102"], ["89.98% 21.21% 0.39% 75.25%", "imgG106"], ["89.98% 17.35% 0.39% 78.9%", "imgG110"], ["89.6% 14.03% 0.39% 81.46%", "imgG114"], ["89.75% 8.86% 0.13% 86.58%", "imgG118"], ["89.98% 5.27% 0.39% 90.98%", "imgG122"], ["28.92% 15.6% 18.41% 71.94%", "imgG126"], ["29.08% 25.22% 18.18% 36.85%", "imgG130"], ["29.07% 59.39% 18.16% 2.64%", "imgG134"], ["29.01% 0 18.18% 86.13%", "imgG138"], ["29.01% 4.63% 18.18% 81.49%", "imgG142"]], "g": ["0 12.81% 82.42% 13.33%", "imgGroup"]};
 const HOSTS=[
- {k:'slice',n:'slice'},{k:'paytm',n:'Paytm'},{k:'phonepe',n:'PhonePe'},{k:'navi',n:'Navi'},{k:'bhim',n:'BHIM'}];
+ {k:'slice',n:'slice'},{k:'bhim',n:'BHIM'},{k:'paytm',n:'Paytm'},{k:'phonepe',n:'PhonePe'},{k:'navi',n:'Navi'}];
 const A=(m,f)=>`assets/${m}/${f}.svg`;
 function logo(h,m){
   const d=m==='dark';
@@ -1103,7 +1109,10 @@ function upi(m){
 const LGKEY='myupi-home-logo';
 function lgState(){ try{const t=localStorage.getItem(LGKEY); if(['v1','v2'].includes(t)) return t;}catch(e){} return 'v1'; }
 function setLG(t){ try{localStorage.setItem(LGKEY,t)}catch(e){} }
-function lgTag(){ return lgState()==='v2'?'<span class="lg-tag">Activity from all UPI apps</span>':''; }
+const LFKEY='myupi-home-tagfont';
+function lfState(){ try{const t=localStorage.getItem(LFKEY); if(['space','darker'].includes(t)) return t;}catch(e){} return 'space'; }
+function setLF(t){ try{localStorage.setItem(LFKEY,t)}catch(e){} }
+function lgTag(){ return lgState()==='v2'?`<span class="lg-tag lf-${lfState()}">Activity from all UPI apps</span>`:''; }
 /* v2 cards (Figma 131:7605): Spends left, Autopay right — same header block and the same footer block (infographic + one caption line) on both, so they line up */
 const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
 const APS=[['brand-netflix.png','nf'],['brand-spotify.png',''],['brand-apple.jpg','apple']];
@@ -2242,7 +2251,7 @@ function asOpen(){
 function asClose(fromPop){
   const ph=asPh(); if(!ph||!ph.classList.contains('as-on')) return false;
   const f=ph.querySelector(':scope > .srch'), i=f.querySelector('input');
-  i.value=''; f.querySelector('button[type=submit]').disabled=true; i.blur(); f.querySelector('.asbk').tabIndex=-1;
+  i.value=''; f.querySelector('button[type=submit]').disabled=true; i.blur(); if(f.contains(document.activeElement)) document.activeElement.blur(); /* the back arrow kept focus → :focus-within stroke stayed on the closed bar */ f.querySelector('.asbk').tabIndex=-1;
   ph.classList.remove('as-on'); root.classList.remove('as-act');
   ph._asT=setTimeout(()=>ph.classList.remove('as'),CALM.matches?0:240);
   if(!fromPop){ asSkipPop=true; history.back(); }
@@ -2398,7 +2407,7 @@ function back(){ if(history.state&&history.state.d) history.back(); else { st={.
 function syncSheet(){
   sheet.classList.toggle('dk',st.m==='dark');
   sheet.querySelector('.hosts').innerHTML=HOSTS.map(x=>`<button class="hc" data-k="h" data-v="${x.k}" aria-pressed="${x.k===st.h}" aria-label="${x.n}"><span class="lock">${logo(x.k,st.m)}</span></button>`).join('');
-  sheet.querySelectorAll('.seg2 button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='z'?zState():b.dataset.k==='t'?tlState():b.dataset.k==='lg'?lgState():st[b.dataset.k])===b.dataset.v));
+  sheet.querySelectorAll('.seg2 button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='z'?zState():b.dataset.k==='t'?tlState():b.dataset.k==='lg'?lgState():b.dataset.k==='lf'?lfState():st[b.dataset.k])===b.dataset.v));
 }
 let lastFocus=null;
 function openSheet(){ lastFocus=document.activeElement; clearTimeout(sheet._t); sheet.classList.add('shown'); void sheet.offsetWidth; root.classList.add('open'); sheet.setAttribute('aria-hidden','false'); hideHint(true);
@@ -2409,6 +2418,7 @@ sheet.addEventListener('click',e=>{
   if(b.classList.contains('done')) return closeSheet();
   if(b.dataset.k==='z'){ setZ(b.dataset.v); syncSheet(); return; }
   if(b.dataset.k==='lg'){ setLG(b.dataset.v); syncSheet(); render(); return; }
+  if(b.dataset.k==='lf'){ setLF(b.dataset.v); syncSheet(); render(); return; }
   if(b.dataset.k==='t'){ setTL(b.dataset.v); syncSheet(); if(st.s==='txn'||st.s==='home') render(); return; }
   const k=b.dataset.k; if(!k||st[k]===b.dataset.v) return;
   st={...st,[k]:b.dataset.v}; render();
