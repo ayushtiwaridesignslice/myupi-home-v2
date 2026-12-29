@@ -153,6 +153,10 @@ var d=document.documentElement,c=m==='dark'?'#090b0c':'#fff';d.style.backgroundC
 .v2 .man{position:static}
 button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
 .bar .k .ri span,.bar .k>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Logo V2: a line set to the lockup's own width, in the lockup's italic, so it reads as part of the mark */
+.lock{position:relative}
+.lg-tag{position:absolute;left:0;right:0;top:100%;margin-top:3px;font:italic 500 8.5px/10px Roboto,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap;text-align:justify;text-align-last:justify;pointer-events:none}
+.lg-tag{right:auto;text-align:left;text-align-last:auto;font:italic 500 9px/11px Roboto,sans-serif;letter-spacing:.03em;margin-top:4px}
 
 /* ---------- app shell (playable build) ---------- */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -1108,6 +1112,7 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
   <h2 id="sh-t">Preview</h2>
   <p class="sd">Pick the host app, layout and theme.</p>
   <div class="grp"><div class="gl">App</div><div class="hosts"></div></div>
+  <div class="grp"><div class="gl">Logo</div><div class="seg2"><button data-k="lg" data-v="v1">V1</button><button data-k="lg" data-v="v2">V2</button></div></div>
   <div class="grp"><div class="gl">Transaction list item</div><div class="seg2"><button data-k="t" data-v="v1">V1</button><button data-k="t" data-v="v2">V2</button></div></div>
   <div class="grp"><div class="gl">Theme</div><div class="seg2"><button data-k="m" data-v="light">Light</button><button data-k="m" data-v="dark">Dark</button></div></div>
   <div class="grp"><div class="gl">Zomato payment in Transactions</div><div class="seg2 three"><button data-k="z" data-v="ok">Success</button><button data-k="z" data-v="failed">Failed</button><button data-k="z" data-v="pending">Pending</button></div></div>
@@ -1133,9 +1138,14 @@ function logo(h,m){
 function upi(m){
   const ins=s=>s.split(' ').map(v=>v==='0'?'0':v);
   let o=UPI.p.map(([s,f])=>{const [t,r,b,l]=ins(s);return `<i class="f" style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,f)}" alt=""></i>`}).join('');
-  const [t,r,b,l]=ins(UPI.g[0]);
-  return `<span class="upi" role="img" aria-label="UPI">${o}<i style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,UPI.g[1])}" alt=""></i></span>`;
+  /* Figma 222:61134: the "powered by" line above the UPI mark is gone */
+  return `<span class="upi" role="img" aria-label="UPI">${o}</span>`;
 }
+/* preview-only logo variation: V1 host | MyUPI · V2 adds a "Data from all UPI apps" line set under the lockup */
+const LGKEY='myupi-home-logo';
+function lgState(){ try{const t=localStorage.getItem(LGKEY); if(['v1','v2'].includes(t)) return t;}catch(e){} return 'v1'; }
+function setLG(t){ try{localStorage.setItem(LGKEY,t)}catch(e){} }
+function lgTag(){ return lgState()==='v2'?'<span class="lg-tag">Data from all UPI apps</span>':''; }
 /* v2 cards (Figma 131:7605): Spends left, Autopay right — same header block and the same footer block (infographic + one caption line) on both, so they line up */
 const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
 const APS=[['brand-netflix.png','nf'],['brand-spotify.png',''],['brand-apple.jpg','apple']];
@@ -1177,7 +1187,7 @@ function phone(h,m,v){
   <div style="position:absolute;left:0;top:0;width:360px">
    <div class="sb"><span class="tm">9:41</span><img class="st" src="${A(m,'imgStatusPro')}" alt=""></div>
    <div class="ab"><button class="ib" style="border:0;background:none" aria-label="Menu"><img src="${A(m,m==='light'?'imgTypeCentre':'imgInterfaceAlign')}" alt=""></button>
-    <div class="lock">${logo(h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div>
+    <div class="lock">${logo(h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span>${lgTag()}</div>
     <button class="ib" style="border:0;background:none" aria-label="Notifications"><img src="${A(m,'imgBell')}" alt=""></button></div>
   </div>
   ${aiBar(m)}`;
@@ -2003,7 +2013,7 @@ function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%1
 const mnRow=(k,ic,label)=>`<button class="mn-r" data-mn="${k}"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span><span class="mn-ch">${ssIcon('chev')}</span></button>`;
 const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span></div>`;
 function menuSheet(m){
-  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div><button class="mn-new" data-mn="new">${cmIcon('edit')}New chat</button></div>
+  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span>${lgTag()}</div><button class="mn-new" data-mn="new">${cmIcon('edit')}New chat</button></div>
    <div class="mn-bd">
     <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-rc"><div class="mn-rh">Recent chats</div>
@@ -2359,7 +2369,7 @@ function back(){ if(history.state&&history.state.d) history.back(); else { st={.
 function syncSheet(){
   sheet.classList.toggle('dk',st.m==='dark');
   sheet.querySelector('.hosts').innerHTML=HOSTS.map(x=>`<button class="hc" data-k="h" data-v="${x.k}" aria-pressed="${x.k===st.h}" aria-label="${x.n}"><span class="lock">${logo(x.k,st.m)}</span></button>`).join('');
-  sheet.querySelectorAll('.seg2 button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='z'?zState():b.dataset.k==='t'?tlState():st[b.dataset.k])===b.dataset.v));
+  sheet.querySelectorAll('.seg2 button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='z'?zState():b.dataset.k==='t'?tlState():b.dataset.k==='lg'?lgState():st[b.dataset.k])===b.dataset.v));
 }
 let lastFocus=null;
 function openSheet(){ lastFocus=document.activeElement; clearTimeout(sheet._t); sheet.classList.add('shown'); void sheet.offsetWidth; root.classList.add('open'); sheet.setAttribute('aria-hidden','false'); hideHint(true);
@@ -2369,6 +2379,7 @@ sheet.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.classList.contains('done')) return closeSheet();
   if(b.dataset.k==='z'){ setZ(b.dataset.v); syncSheet(); return; }
+  if(b.dataset.k==='lg'){ setLG(b.dataset.v); syncSheet(); render(); return; }
   if(b.dataset.k==='t'){ setTL(b.dataset.v); syncSheet(); if(st.s==='txn'||st.s==='home') render(); return; }
   const k=b.dataset.k; if(!k||st[k]===b.dataset.v) return;
   st={...st,[k]:b.dataset.v}; render();

@@ -129,3 +129,7 @@
 .v2 .man{position:static}
 button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
 .bar .k .ri span,.bar .k>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Logo V2: a line set to the lockup's own width, in the lockup's italic, so it reads as part of the mark */
+.lock{position:relative}
+.lg-tag{position:absolute;left:0;right:0;top:100%;margin-top:3px;font:italic 500 8.5px/10px Roboto,sans-serif;letter-spacing:.02em;color:var(--t2);white-space:nowrap;text-align:justify;text-align-last:justify;pointer-events:none}
+.lg-tag{right:auto;text-align:left;text-align-last:auto;font:italic 500 9px/11px Roboto,sans-serif;letter-spacing:.03em;margin-top:4px}

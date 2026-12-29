@@ -15,9 +15,14 @@ function logo(h,m){
 function upi(m){
   const ins=s=>s.split(' ').map(v=>v==='0'?'0':v);
   let o=UPI.p.map(([s,f])=>{const [t,r,b,l]=ins(s);return `<i class="f" style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,f)}" alt=""></i>`}).join('');
-  const [t,r,b,l]=ins(UPI.g[0]);
-  return `<span class="upi" role="img" aria-label="UPI">${o}<i style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,UPI.g[1])}" alt=""></i></span>`;
+  /* Figma 222:61134: the "powered by" line above the UPI mark is gone */
+  return `<span class="upi" role="img" aria-label="UPI">${o}</span>`;
 }
+/* preview-only logo variation: V1 host | MyUPI · V2 adds a "Data from all UPI apps" line set under the lockup */
+const LGKEY='myupi-home-logo';
+function lgState(){ try{const t=localStorage.getItem(LGKEY); if(['v1','v2'].includes(t)) return t;}catch(e){} return 'v1'; }
+function setLG(t){ try{localStorage.setItem(LGKEY,t)}catch(e){} }
+function lgTag(){ return lgState()==='v2'?'<span class="lg-tag">Data from all UPI apps</span>':''; }
 /* v2 cards (Figma 131:7605): Spends left, Autopay right — same header block and the same footer block (infographic + one caption line) on both, so they line up */
 const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
 const APS=[['brand-netflix.png','nf'],['brand-spotify.png',''],['brand-apple.jpg','apple']];
@@ -59,7 +64,7 @@ function phone(h,m,v){
   <div style="position:absolute;left:0;top:0;width:360px">
    <div class="sb"><span class="tm">9:41</span><img class="st" src="${A(m,'imgStatusPro')}" alt=""></div>
    <div class="ab"><button class="ib" style="border:0;background:none" aria-label="Menu"><img src="${A(m,m==='light'?'imgTypeCentre':'imgInterfaceAlign')}" alt=""></button>
-    <div class="lock">${logo(h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div>
+    <div class="lock">${logo(h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span>${lgTag()}</div>
     <button class="ib" style="border:0;background:none" aria-label="Notifications"><img src="${A(m,'imgBell')}" alt=""></button></div>
   </div>
   ${aiBar(m)}`;
