@@ -144,7 +144,7 @@ function spRotate(root){
     if(i===1&&rot.matches(':hover,:focus-within')) return;
     i++; set(i,true); vi.tabIndex=i===1?0:-1; vi.setAttribute('aria-hidden',i!==1);
     if(i===2) setTimeout(()=>{ if(i===2){ i=0; set(0,false); } },500);
-  },3000);
+  },1000);
 }
 /* month strip (as in slice): the month shown sits in the middle; swipe or tap a month to bring it to the middle, it loads when it settles */
 function spStrip(root){
