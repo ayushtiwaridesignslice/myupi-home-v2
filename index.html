@@ -174,6 +174,8 @@ button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
 .hva i{transform:none}
 /* chevron: the DLS Interface/Chevron path inline, full brand colour (the asset files carry 50% opacity) */
 .hva svg{width:12px;height:12px;flex:none;transform:rotate(180deg);fill:currentColor}
+/* View history + chevron wear the header's own colour token (Text/Tertiary) */
+.hva{color:var(--t3)}
 
 /* ---------- app shell (playable build) ---------- */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -844,6 +846,8 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .cm-tabs.hs-tabs button{flex:none}
 .hs-card>.f-mk{box-shadow:inset 0 0 0 1px var(--line)}
 .cm-tabs.hs-tabs{position:relative}
+/* history: tabs sit 24 below the subtitle, cards 24 below the tabs (same rhythm both sides) */
+.cm-tabs.hs-tabs{padding-bottom:24px}
 
 /* ---------- Side menu + My complaints (slice DLS 2.0): white page, outline cards on Card BG, no shadows ---------- */
 .ph.scr{--infS:#e6edf9;--inf:#2b6acf;--ter:#f6f9fc}

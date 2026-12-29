@@ -148,3 +148,5 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .cm-tabs.hs-tabs button{flex:none}
 .hs-card>.f-mk{box-shadow:inset 0 0 0 1px var(--line)}
 .cm-tabs.hs-tabs{position:relative}
+/* history: tabs sit 24 below the subtitle, cards 24 below the tabs (same rhythm both sides) */
+.cm-tabs.hs-tabs{padding-bottom:24px}
