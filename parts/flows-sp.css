@@ -216,3 +216,7 @@
 /* month title centres on its own text; the chevron hangs off the right edge and doesn't count toward centring */
 .sp-mb{position:relative;padding:8px 12px}
 .sp-mb i{position:absolute;left:calc(100% - 8px);top:50%;margin-top:-8px}
+/* comparison is always this month vs last month: two shades of one blue (Decorative/Bold/Blue over Decorative/Subtle/Blue) */
+.sp-cb .nw,.sp-cb.over .nw,.sp-cl .nw,.sp-cb.over+.sp-cl .nw{background:var(--iBl)}
+.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:var(--blS)}
+.sp-cb .pv,.sp-cl .pv,.ph.dk .sp-cb .pv,.ph.dk .sp-cl .pv{background:color-mix(in srgb,var(--iBl) 35%,var(--bg))}
