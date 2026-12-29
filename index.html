@@ -116,6 +116,13 @@ var d=document.documentElement,c=m==='dark'?'#090b0c':'#fff';d.style.backgroundC
 .app.sl>div{border:0}
 .app.sl .lg{left:-.13px;top:-.13px;background:#d30ad7;overflow:hidden}
 .app.sl .lg img{position:absolute;inset:37.5% 18.54% 40.41% 18.75%;width:auto;height:auto}
+/* transaction list item V2: 44 avatar, 16 icon, 16 logo badge at left 28 / top 28 with a 0.3px outline; app name under the amount */
+.tx.tx2{gap:16px}
+.tx.tx2 .av{position:relative;width:44px;height:44px;border-radius:22px}
+.tx.tx2 .av>img{width:16px;height:16px}
+.tx.tx2 .av .app{position:absolute;left:28px;top:28px;box-shadow:0 0 0 .3px #00000033}
+.tx.tx2 .app.sw .lg img{position:absolute;inset:37.5% 18.54% 40.41% 18.75%;width:auto;height:auto}
+.tx.tx2 .tapp{font-size:12px;line-height:16px;color:var(--t2);white-space:nowrap;text-align:right}
 .va{border:0;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--cta);padding:16px 0;border-radius:100px;cursor:pointer}
 .tc .va{position:absolute;left:50%;top:251px;transform:translateX(-50%)}
 
@@ -1027,6 +1034,11 @@ function app(k,m){
 const txRow=(t,m)=>`<button class="tx"><span class="av"><img ${t[4]?`class="in" src="${A(m,'imgIcon3')}"`:`src="${A(m,'imgIcon2')}"`} alt="${t[4]?'Received':'Paid'}"></span>
   <span class="d"><b>${t[0]}</b><span class="sub">${t[1]}<img src="${A(m,'imgDot')}" alt="">${t[2]}</span></span>
   <span class="v"><b${t[4]?' class="pos"':''}>${t[3]}</b>${app(t[5],m)}</span></button>`;
+/* Transaction list item V2 (same as the Transactions screen V2): logo badge on the avatar, date only, app name under the amount */
+const txRow2=(t,m)=>`<button class="tx tx2"><span class="av"><img ${t[4]?`class="in" src="${A(m,'imgIcon3')}"`:`src="${A(m,'imgIcon2')}"`} alt="${t[4]?'Received':'Paid'}">${t[5]==='sl'?`<span class="app sw"><div><div class="lg"><img src="assets/flows/light/logo-slice-white.svg" alt=""></div></div></span>`:app(t[5],m)}</span>
+  <span class="d"><b>${t[0]}</b><span class="sub">${t[1]}</span></span>
+  <span class="v"><b${t[4]?' class="pos"':''}>${t[3]}</b><span class="tapp">${t[2]}</span></span></button>`;
+const txRowH=(t,m)=>tlState()==='v2'?txRow2(t,m):txRow(t,m);
 /* UPI Safety (Figma 131:7698): the quick actions moved here as DLS List item/Standard rows */
 /* monochrome tiles (Figma Home v2 193:27058): Background/Secondary + Outline subtle ring, icon Text&Icons tertiary */
 const SAFE=[['verify','Verify payee','','vf'],['upi-number','UPI number','',''],['complaint','Raise a complaint','','rc'],['switch','Safety switch','','ss']];
@@ -1043,8 +1055,8 @@ function phone(h,m,v){
   ${aiBar(m)}`;
   let body;
   if(v==='v1') body=`${cards(m)}
-   <div class="tc"><div class="tt">Recent transactions</div><div class="ls">${TXS.map(t=>txRow(t,m)).join('')}</div><button class="va">View all</button></div>${safety(m)}`;
-  else body=`<div class="flow">${cards(m)}<div class="grp"><div class="blk"><div class="shd">Recent transactions</div><div class="lst">${TXS.map(t=>txRow(t,m)).join('')}<button class="va">View all</button></div></div><div class="blk" style="gap:0">${safety(m)}</div></div></div>`;
+   <div class="tc"><div class="tt">Recent transactions</div><div class="ls">${TXS.map(t=>txRowH(t,m)).join('')}</div><button class="va">View all</button></div>${safety(m)}`;
+  else body=`<div class="flow">${cards(m)}<div class="grp"><div class="blk"><div class="shd">Recent transactions</div><div class="lst">${TXS.map(t=>txRowH(t,m)).join('')}<button class="va">View all</button></div></div><div class="blk" style="gap:0">${safety(m)}</div></div></div>`;
   return `<div class="ph ${v} h-${h} ${m==='dark'?'dk':''}">${top}${body}</div>`;
 }
 
@@ -2161,7 +2173,7 @@ sheet.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.classList.contains('done')) return closeSheet();
   if(b.dataset.k==='z'){ setZ(b.dataset.v); syncSheet(); return; }
-  if(b.dataset.k==='t'){ setTL(b.dataset.v); syncSheet(); if(st.s==='txn') render(); return; }
+  if(b.dataset.k==='t'){ setTL(b.dataset.v); syncSheet(); if(st.s==='txn'||st.s==='home') render(); return; }
   const k=b.dataset.k; if(!k||st[k]===b.dataset.v) return;
   st={...st,[k]:b.dataset.v}; render();
   sheet.querySelector(`[data-k="${k}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true});

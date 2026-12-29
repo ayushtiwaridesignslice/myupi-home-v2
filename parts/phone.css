@@ -92,6 +92,13 @@
 .app.sl>div{border:0}
 .app.sl .lg{left:-.13px;top:-.13px;background:#d30ad7;overflow:hidden}
 .app.sl .lg img{position:absolute;inset:37.5% 18.54% 40.41% 18.75%;width:auto;height:auto}
+/* transaction list item V2: 44 avatar, 16 icon, 16 logo badge at left 28 / top 28 with a 0.3px outline; app name under the amount */
+.tx.tx2{gap:16px}
+.tx.tx2 .av{position:relative;width:44px;height:44px;border-radius:22px}
+.tx.tx2 .av>img{width:16px;height:16px}
+.tx.tx2 .av .app{position:absolute;left:28px;top:28px;box-shadow:0 0 0 .3px #00000033}
+.tx.tx2 .app.sw .lg img{position:absolute;inset:37.5% 18.54% 40.41% 18.75%;width:auto;height:auto}
+.tx.tx2 .tapp{font-size:12px;line-height:16px;color:var(--t2);white-space:nowrap;text-align:right}
 .va{border:0;background:none;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--cta);padding:16px 0;border-radius:100px;cursor:pointer}
 .tc .va{position:absolute;left:50%;top:251px;transform:translateX(-50%)}
 

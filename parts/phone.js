@@ -44,6 +44,11 @@ function app(k,m){
 const txRow=(t,m)=>`<button class="tx"><span class="av"><img ${t[4]?`class="in" src="${A(m,'imgIcon3')}"`:`src="${A(m,'imgIcon2')}"`} alt="${t[4]?'Received':'Paid'}"></span>
   <span class="d"><b>${t[0]}</b><span class="sub">${t[1]}<img src="${A(m,'imgDot')}" alt="">${t[2]}</span></span>
   <span class="v"><b${t[4]?' class="pos"':''}>${t[3]}</b>${app(t[5],m)}</span></button>`;
+/* Transaction list item V2 (same as the Transactions screen V2): logo badge on the avatar, date only, app name under the amount */
+const txRow2=(t,m)=>`<button class="tx tx2"><span class="av"><img ${t[4]?`class="in" src="${A(m,'imgIcon3')}"`:`src="${A(m,'imgIcon2')}"`} alt="${t[4]?'Received':'Paid'}">${t[5]==='sl'?`<span class="app sw"><div><div class="lg"><img src="assets/flows/light/logo-slice-white.svg" alt=""></div></div></span>`:app(t[5],m)}</span>
+  <span class="d"><b>${t[0]}</b><span class="sub">${t[1]}</span></span>
+  <span class="v"><b${t[4]?' class="pos"':''}>${t[3]}</b><span class="tapp">${t[2]}</span></span></button>`;
+const txRowH=(t,m)=>tlState()==='v2'?txRow2(t,m):txRow(t,m);
 /* UPI Safety (Figma 131:7698): the quick actions moved here as DLS List item/Standard rows */
 /* monochrome tiles (Figma Home v2 193:27058): Background/Secondary + Outline subtle ring, icon Text&Icons tertiary */
 const SAFE=[['verify','Verify payee','','vf'],['upi-number','UPI number','',''],['complaint','Raise a complaint','','rc'],['switch','Safety switch','','ss']];
@@ -60,7 +65,7 @@ function phone(h,m,v){
   ${aiBar(m)}`;
   let body;
   if(v==='v1') body=`${cards(m)}
-   <div class="tc"><div class="tt">Recent transactions</div><div class="ls">${TXS.map(t=>txRow(t,m)).join('')}</div><button class="va">View all</button></div>${safety(m)}`;
-  else body=`<div class="flow">${cards(m)}<div class="grp"><div class="blk"><div class="shd">Recent transactions</div><div class="lst">${TXS.map(t=>txRow(t,m)).join('')}<button class="va">View all</button></div></div><div class="blk" style="gap:0">${safety(m)}</div></div></div>`;
+   <div class="tc"><div class="tt">Recent transactions</div><div class="ls">${TXS.map(t=>txRowH(t,m)).join('')}</div><button class="va">View all</button></div>${safety(m)}`;
+  else body=`<div class="flow">${cards(m)}<div class="grp"><div class="blk"><div class="shd">Recent transactions</div><div class="lst">${TXS.map(t=>txRowH(t,m)).join('')}<button class="va">View all</button></div></div><div class="blk" style="gap:0">${safety(m)}</div></div></div>`;
   return `<div class="ph ${v} h-${h} ${m==='dark'?'dk':''}">${top}${body}</div>`;
 }

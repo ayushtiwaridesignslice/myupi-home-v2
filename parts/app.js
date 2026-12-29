@@ -94,7 +94,7 @@ sheet.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.classList.contains('done')) return closeSheet();
   if(b.dataset.k==='z'){ setZ(b.dataset.v); syncSheet(); return; }
-  if(b.dataset.k==='t'){ setTL(b.dataset.v); syncSheet(); if(st.s==='txn') render(); return; }
+  if(b.dataset.k==='t'){ setTL(b.dataset.v); syncSheet(); if(st.s==='txn'||st.s==='home') render(); return; }
   const k=b.dataset.k; if(!k||st[k]===b.dataset.v) return;
   st={...st,[k]:b.dataset.v}; render();
   sheet.querySelector(`[data-k="${k}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true});
