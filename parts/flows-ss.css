@@ -81,6 +81,10 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .ss-ib b{font-weight:500;color:var(--t1)}
 .ss-ib a{display:flex;align-items:center;gap:4px;margin-top:8px;font-weight:500;color:var(--btn);text-decoration:none}
 .ss-ib a svg{width:16px;height:16px}
+/* paused-account sheet: bank site link between the subtext and the info box (Figma 164:6225) */
+.ss-site{display:flex;align-items:center;gap:4px;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--btn);text-decoration:none}
+.ss-site svg{width:16px;height:16px;flex:none}
+.ss-ibp{margin-top:12px}
 
 /* OTP: DLS PIN field — circular slots, 2px outline-bold idle, host colour on focus, dot once entered (the digit shows for a moment first) */
 .ss-pin{position:relative;display:block;margin:8px 24px 0}

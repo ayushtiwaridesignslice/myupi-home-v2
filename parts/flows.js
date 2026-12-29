@@ -48,6 +48,14 @@ function txRowF(t,i,m){
    <span class="f-d"><b>${t.n}</b><span class="f-sub"><span>${t.d}</span><img src="${FA(m,'dot.svg')}" alt=""><span>${t.a}</span></span></span>
    <span class="f-v"><b class="${pos?'pos':''}">${t.v}</b>${t.st==='failed'?'<em>Failed</em>':t.st==='pending'?'<em>Pending</em>':mark(t.mk,m)}</span></button>`;
 }
+/* Transaction list V2 (Figma 222:60473 / 222:60752): bank mark sits on the debit/credit avatar, app name under the amount */
+function txRowF2(t,i,m){
+  const pos=t.dir==='in'&&t.st!=='failed'&&t.st!=='pending';
+  return `<button class="f-tx f-tx2${t.st?' '+t.st:''}" data-tx="${i}">
+   <span class="f-av"><img class="${t.dir==='in'?'in':''}" src="${FA(m,t.st==='failed'?'status-error-16.svg':t.st==='pending'?'status-pending-16.svg':'arrow-out.svg')}" alt="${t.dir==='in'?'Received':'Paid'}">${t.mk==='slice'?`<span class="f-mk f-mk2"><i style="inset:37.5% 18.54% 40.41% 18.75%"><img src="${FA('light','logo-slice-white.svg')}" alt=""></i></span>`:mark(t.mk,m,'f-mk2')}</span>
+   <span class="f-d"><b>${t.n}</b><span class="f-sub"><span>${t.d}</span></span></span>
+   <span class="f-v"><b class="${pos?'pos':''}">${t.v}</b>${t.st==='failed'?'<em>Failed</em>':t.st==='pending'?'<em>Pending</em>':`<span class="f-tapp">${t.a}</span>`}</span></button>`;
+}
 function flow(s,m){
   const inner=s==='ai'?aiScreen(m):s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):autopayScreen(m);
   return `<div class="ph scr f-${s} h-${st.h} ${m==='dark'?'dk':''}">${inner}</div>`;
@@ -57,7 +65,7 @@ function flow(s,m){
 function txnRows(){ const z=zState(); return TXN.map((t,i)=>i===0&&z!=='ok'?{...t,st:z}:t); }
 function txnScreen(m){
   let mon='', rows='';
-  txnRows().forEach((t,i)=>{ if(t.mon!==mon){mon=t.mon; rows+=`<div class="f-sh">${mon}</div>`;} rows+=txRowF(t,i,m); });
+  txnRows().forEach((t,i)=>{ if(t.mon!==mon){mon=t.mon; rows+=`<div class="f-sh">${mon}</div>`;} rows+=tlState()==='v2'?txRowF2(t,i,m):txRowF(t,i,m); });
   return `${fTop(m,'','',true)}<div class="f-body">${fHead('UPI transactions','Across all upi app and bank accounts')}${rows}</div>`;
 }
 const pair=(l,v,mk)=>`<div class="f-pr"><span>${l}</span><b>${mk||''}<span>${v}</span></b></div>`;
@@ -78,4 +86,8 @@ function txSheet(t,m){
 const ZKEY='myupi-home-zomato';
 function zState(){ try{const z=localStorage.getItem(ZKEY); if(['ok','failed','pending'].includes(z)) return z;}catch(e){} return 'ok'; }
 function setZ(z){ try{localStorage.setItem(ZKEY,z)}catch(e){} }
+/* preview-only: transaction list item variation (V1 current, V2 bank mark on the avatar) */
+const TLKEY='myupi-home-txlist';
+function tlState(){ try{const t=localStorage.getItem(TLKEY); if(['v1','v2'].includes(t)) return t;}catch(e){} return 'v1'; }
+function setTL(t){ try{localStorage.setItem(TLKEY,t)}catch(e){} }
 let APPL={};

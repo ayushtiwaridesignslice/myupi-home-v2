@@ -18,6 +18,11 @@
 .scr .f-tx.failed .f-v b,.scr .f-tx.pending .f-v b{color:var(--dis2)}
 .scr .f-v em{font-style:normal;font-size:12px;line-height:16px;color:var(--neg)}
 .scr .f-tx.pending .f-v em{color:var(--warn)}
+/* list item V2: 16px bank mark on the avatar's bottom-right (left 28, top 28), white disc, 0.3px outline */
+.scr .f-tx2 .f-av{position:relative}
+.scr .f-tx2 .f-av .f-mk2{position:absolute;left:28px;top:28px;width:16px;height:16px;box-shadow:0 0 0 .3px #00000033}
+.scr .f-tx2 .f-av .f-mk2 img{width:100%;height:100%}
+.scr .f-tx2 .f-tapp{font-size:12px;line-height:16px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96px;text-align:right}
 
 /* screen tokens (light; dark overrides below) */
 .ph.scr{--ov:#0000004d;--t4:#00000066;--dis2:#0000004d;--negS:#f9e4e5;--warnS:#fff0e0;--neg:#ce1d26;--warn:#ff8100;--olB:#00000033;--btn:#d30ad7;--btnT:#fff;--okC:#2bab3f;--sbg:var(--bg)}

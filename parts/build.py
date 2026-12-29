@@ -51,7 +51,7 @@ var d=document.documentElement,c=m==='dark'?'#090b0c':'#fff';d.style.backgroundC
   <h2 id="sh-t">Preview</h2>
   <p class="sd">Pick the host app, layout and theme.</p>
   <div class="grp"><div class="gl">App</div><div class="hosts"></div></div>
-  <div class="grp"><div class="gl">Layout</div><div class="seg2"><button data-k="v" data-v="v1">With cards</button><button data-k="v" data-v="v2">No cards</button></div></div>
+  <div class="grp"><div class="gl">Transaction list item</div><div class="seg2"><button data-k="t" data-v="v1">V1</button><button data-k="t" data-v="v2">V2</button></div></div>
   <div class="grp"><div class="gl">Theme</div><div class="seg2"><button data-k="m" data-v="light">Light</button><button data-k="m" data-v="dark">Dark</button></div></div>
   <div class="grp"><div class="gl">Zomato payment in Transactions</div><div class="seg2 three"><button data-k="z" data-v="ok">Success</button><button data-k="z" data-v="failed">Failed</button><button data-k="z" data-v="pending">Pending</button></div></div>
   <button class="done">Done</button>
