@@ -90,8 +90,8 @@
 .sp-ch{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
 .sp-ch.up{color:var(--neg)}
 .sp-ch.dn{color:var(--pos)}
-/* merchants of the chosen category: Body Normal name + amount, amount centred */
-.sp-row.mer .sp-d b,.sp-row.mer .sp-v b{font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em}
+/* merchants of the chosen category: same type as the category rows, amount centred */
+.sp-row.mer .sp-d b,.sp-row.mer .sp-v b{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em} /* same Body Small as the category rows */
 .sp-row.mer .sp-v{justify-content:center}
 
 /* how you paid: 24 around, card 16 top/bottom, 24 inside */
