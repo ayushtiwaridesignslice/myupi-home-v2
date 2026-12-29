@@ -89,7 +89,8 @@ const ZKEY='myupi-home-zomato';
 function zState(){ try{const z=localStorage.getItem(ZKEY); if(['ok','failed','pending'].includes(z)) return z;}catch(e){} return 'ok'; }
 function setZ(z){ try{localStorage.setItem(ZKEY,z)}catch(e){} }
 /* preview-only: transaction list item variation (V1 current, V2 bank mark on the avatar) */
-const TLKEY='myupi-home-txlist';
-function tlState(){ try{const t=localStorage.getItem(TLKEY); if(['v1','v2'].includes(t)) return t;}catch(e){} return 'v1'; }
+/* V2 (bank mark on the sent/received avatar) is the standard; new key so any older saved V1 choice doesn't bring the old rows back */
+const TLKEY='myupi-home-txlist2';
+function tlState(){ try{const t=localStorage.getItem(TLKEY); if(['v1','v2'].includes(t)) return t;}catch(e){} return 'v2'; }
 function setTL(t){ try{localStorage.setItem(TLKEY,t)}catch(e){} }
 let APPL={};
