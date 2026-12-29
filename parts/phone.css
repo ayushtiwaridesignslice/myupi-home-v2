@@ -114,7 +114,7 @@
 .mr .ma.sf i{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:var(--icc);-webkit-mask:var(--ic) center/20px 20px no-repeat;mask:var(--ic) center/20px 20px no-repeat}
 .mr .ma.gr{background:var(--sGr);--icc:var(--iGr)}.mr .ma.va{background:var(--sVa);--icc:var(--iVa)}.mr .ma.sf.or{background:var(--orS);--icc:#ff8100}.mr .ma.sf.bl{background:var(--blS);--icc:var(--iBl)}
 .mr .ma img{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%)}
-.mr span{flex:1;min-width:0;font-size:16px;line-height:24px;color:var(--t1)}
+.mr span{flex:1;min-width:0;font-size:14px;line-height:20px;color:var(--t1)}  /* Figma 222:61316: Body Small */
 .mr .ch{width:24px;height:24px;position:relative;overflow:hidden;flex:none}
 .mr .ch img{position:absolute;right:0;top:50%;transform:translateY(-50%);width:20px;height:20px}
 .man{position:absolute;left:0;top:736px;width:361px;display:flex;flex-direction:column;gap:8px}

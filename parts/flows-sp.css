@@ -162,3 +162,39 @@
 .sp-si svg,.sp-in svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.sp-ptr .f{transition:none}}
 .sp-cmp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* ---------- 2026-12-29: month strip replaces the arrows; Insights button folded into an Insights card ---------- */
+/* month strip: selected month H4 primary, neighbours Body Small tertiary peeking in, edges fade out */
+.sp-mon{display:block;position:relative;padding:8px 0 0;overflow:hidden;touch-action:pan-y;-webkit-mask:linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%)}
+.sp-mt{display:flex;align-items:center;gap:24px;width:max-content;transform:translateX(calc(var(--x,0px) + var(--dx,0px)));transition:transform .36s cubic-bezier(.32,.72,0,1)}
+.sp-mt.drag{transition:none}
+.sp-mo{appearance:none;border:0;background:none;padding:10px 0;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3);white-space:nowrap;cursor:pointer;transition:color .2s}
+.sp-mo b{font-weight:inherit}
+.sp-mo span{display:none}
+.sp-mo.on{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:default}
+.sp-mo.on span{display:inline}
+/* hero → readout: without the button, Display total + comparison get a 48 gap to the readout */
+.sp-read{padding-top:48px}
+/* Insights card: identical build to How you paid (.sp-paid) */
+.sp-pc{display:block;margin:32px 24px 0;padding:16px 0 4px;border-radius:16px;border:1px solid var(--line);background:var(--card);gap:0}
+.sp-pc .f-sh{padding:0 16px}
+.sp-pc .sp-ptr{height:12px;margin:16px 16px 12px;border-radius:8px;background:var(--slate)}
+.sp-pc .sp-ptr .f{border-radius:8px;background:var(--pos)}
+.sp-pc.over .sp-ptr .f{background:var(--warn)}
+.sp-pc .sp-ptr .mk{top:-4px;width:2px;height:20px;margin-left:-1px;border-radius:1px;background:var(--t1)}
+.sp-pc .sp-pr{width:100%;appearance:none;border:0;background:none;text-align:left;font-family:Rubik,sans-serif}
+.sp-pc button.sp-pr{cursor:pointer}
+.sp-pc button.sp-pr:active{background:var(--sub)}
+.sp-lg{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--t3)}
+.sp-lg svg{width:16px;height:16px;display:block}
+.sp-sf .sp-lg i{width:8px;height:8px;border-radius:50%;background:var(--pos)}
+.sp-pc.over .sp-sf .sp-lg i{background:var(--warn)}
+.sp-um .sp-lg i{width:2px;height:12px;border-radius:1px;background:var(--t1)}
+.sp-pc .sp-ins .sp-lg i{width:16px;height:16px;background:var(--cta);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.sp-chv{width:20px;height:20px;flex:none}
+.sp-pc .sp-pr .sp-lg{flex:0 0 16px}
+.sp-pc .sp-pr>span:nth-child(2){flex:1;min-width:0}
+.sp-pc .sp-self{gap:12px;padding:12px 16px;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-pc .sp-self b{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+.sp-pc .sp-ins{margin:0;height:auto;border:0;border-radius:0;background:none;padding:12px 16px;gap:12px;font:400 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-pc .sp-ins:active{transform:none;background:var(--sub)}
