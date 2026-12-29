@@ -1975,7 +1975,7 @@ const HSSS=[{k:'blue',n:'SBI',no:'6317',at:'28 Dec 2026, 1:04 PM'}];
 const hsIco=f=>`<span class="hs-ic"><i style="--ic:url(assets/safety/${f}.svg)"></i></span>`;
 function hsList(m){
   if(HS.tab==='vp') return HSVP.map(([id,at])=>`<div class="hs-card">${hsIco('verify')}<span class="hs-d"><b>${id}</b><span>${at}</span></span></div>`).join('');
-  if(HS.tab==='ss') return HSSS.map(a=>`<div class="hs-card">${mark(a.k,m,'l40')}<span class="hs-d"><b>${a.n}</b><span class="hs-no">xx${a.no}</span><span>${a.at}</span></span><span class="ss-tag">Paused</span></div>`).join('');
+  if(HS.tab==='ss') return HSSS.map(a=>`<div class="hs-card">${mark(a.k,m,'l40')}<span class="hs-d"><b>${a.n} xx${a.no}</b><span>${a.at}</span></span><span class="ss-tag">Paused</span></div>`).join('');
   return `<div class="hs-card hs-empty">${hsIco('upi-number')}<b>No history yet</b><span>Changes to your UPI number will show up here</span></div>`;
 }
 function histScreen(m){
