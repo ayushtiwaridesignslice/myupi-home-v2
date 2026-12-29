@@ -115,7 +115,7 @@ function cmReasonSheet(ti){
 function cmDoneSheet(c,m){
   return `<div class="f-sb"><div class="f-hero"><span class="f-st ok"><img src="${FA(m,'check-36.svg')}" alt=""></span>
     <div class="f-txt"><h2>Complaint raised</h2><p>We’ve shared it with your bank. You can track it in My complaints.</p><small>Complaint #${c.id}</small></div></div></div>
-   <div class="f-bg"><div class="f-btns two"><button class="f-btn o" data-act="cmlist">Close</button><button class="f-btn p" data-act="cmview">View complaint</button></div></div>`;
+   <div class="f-bg"><div class="f-btns two"><button class="f-btn o" data-act="cmlist">Close</button><button class="f-btn p" data-act="cmview">View</button></div></div>`;
 }
 function cmOpenReason(ti){
   const have=CMPS.findIndex(c=>c.tx===ti);
