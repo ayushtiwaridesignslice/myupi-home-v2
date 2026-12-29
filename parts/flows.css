@@ -145,3 +145,6 @@
 .ap-hero b{font:500 32px/40px Rubik,sans-serif;color:var(--t1)}
 .ap-hero span{font-size:12px;line-height:16px;color:var(--t3)}
 .ap-tag.ps{background:var(--warnS);color:var(--warn)}
+/* UPI transactions: month header carries the month's total spent, right aligned (Caption secondary) */
+.scr .f-msh{display:flex;justify-content:space-between;align-items:center}
+.scr .f-msh .f-mt{font:400 12px/12px Rubik,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--t2);font-variant-numeric:tabular-nums}

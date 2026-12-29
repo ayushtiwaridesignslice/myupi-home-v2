@@ -20,7 +20,7 @@ var d=document.documentElement,c=m==='dark'?'#090b0c':'#fff';d.style.backgroundC
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=Roboto:ital,wght@0,400;0,600;0,800;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;1,400&family=Roboto:ital,wght@0,400;0,600;0,800;1,700&display=swap" rel="stylesheet">
 <style>
 /* ---------- phone: values from Figma (DLS 2.0 tokens) ---------- */
 .ph{--bg:#fff;--t1:#000000e6;--t2:#000000b3;--t3:#00000080;--line:#0000000d;--lineB:#00000033;--sub:#f6f9fc;--card:#fff;--slate:#eaebed;--dis:#eaebed;--pos:#00a63e;--my:#000000e6;--ring:#fff;--plus:#f6f9fc;--g0:116.5px;--g1:220px;--txav:#f6f9fc;--orS:#fff0e0;--blS:#e6edf9;--sGr:#e0f4e8;--sVa:#fae2fa;--iGr:#00a63e;--iVa:#d30ad7;--iBl:#2b6acf;--more:#eaebed;--tint:var(--tl);--cta:var(--cl);
@@ -162,6 +162,12 @@ button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
 /* UPI Safety list (Figma 242:63689, 2026-12-29): rows 8 top/bottom (56 tall), 12 between rows, 8 under the header */
 .man>div:last-child{display:flex;flex-direction:column;gap:12px}
 .man .mr{padding:8px 24px}
+/* UPI Safety header: View history text button (Button Small, brand colour), same morphology as View all */
+.shd-r{display:flex;justify-content:space-between;align-items:center}
+.hva{border:0;background:none;padding:0;margin:-4px 0;font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--cta);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hva:active{opacity:.6}
+/* logo V2 tagline: "Activity from all UPI apps" — real Rubik Italic (the old one was a faux-slanted Roboto), centred under the lockup */
+.lg-tag{left:50%;right:auto;transform:translateX(-50%);margin-top:4px;font:italic 400 10px/12px Rubik,sans-serif;letter-spacing:.01em;color:var(--t3);text-align:center;white-space:nowrap}
 
 /* ---------- app shell (playable build) ---------- */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -434,6 +440,9 @@ img{display:block;-webkit-user-drag:none}
 .ap-hero b{font:500 32px/40px Rubik,sans-serif;color:var(--t1)}
 .ap-hero span{font-size:12px;line-height:16px;color:var(--t3)}
 .ap-tag.ps{background:var(--warnS);color:var(--warn)}
+/* UPI transactions: month header carries the month's total spent, right aligned (Caption secondary) */
+.scr .f-msh{display:flex;justify-content:space-between;align-items:center}
+.scr .f-msh .f-mt{font:400 12px/12px Rubik,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--t2);font-variant-numeric:tabular-nums}
 
 /* ---------- Spends analytics (rebuilt 2026-12-29 from Figma 242:64884 light / 242:64540 dark) ----------
    DLS 2.0 type: H4 16/20 M · Display 40/56 M −1% · Button Normal 16/24 M · Body Normal 16/24 R · Body Small 14/20 R
@@ -805,6 +814,31 @@ a.f-btn{display:flex;align-items:center;justify-content:center;text-decoration:n
 .ss-kp i[data-k="⌫"]{background:transparent;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.ss-dots i,.ss-ftx.nudge,.ss-pin.er~.ss-msg{animation:none}}
 
+/* ---------- UPI Safety history ---------- */
+.hs-list{display:flex;flex-direction:column;gap:12px;padding:0 24px 32px}
+.hs-list.in{animation:ss-in .24s cubic-bezier(.32,.72,0,1) both}
+/* card: Card BG, Outline subtle, radius 16, 16 padding; title Button Small primary, details Caption (secondary / tertiary) */
+.hs-card{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);letter-spacing:.02em}
+.hs-card>.f-mk{flex:none}
+.hs-d{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.hs-d b{font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-d span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
+.hs-d .hs-no{color:var(--t2)}
+.hs-card .ss-tag{align-self:flex-start}
+.hs-ic{position:relative;flex:none;width:40px;height:40px;border-radius:100px;background:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+.hs-ic i{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:var(--t3);-webkit-mask:var(--ic) center/20px 20px no-repeat;mask:var(--ic) center/20px 20px no-repeat}
+/* empty: centred, H4-ish title Button Small + Caption tertiary */
+.hs-empty{flex-direction:column;gap:8px;padding:32px 24px;text-align:center}
+.hs-empty .hs-ic{margin-bottom:4px}
+.hs-empty b{font:500 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.hs-empty span{font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3)}
+/* three tabs are wider than the screen: they scroll sideways, edge to edge */
+.cm-tabs.hs-tabs{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.cm-tabs.hs-tabs::-webkit-scrollbar{display:none}
+.cm-tabs.hs-tabs button{flex:none}
+.hs-card>.f-mk{box-shadow:inset 0 0 0 1px var(--line)}
+.cm-tabs.hs-tabs{position:relative}
+
 /* ---------- Side menu + My complaints (slice DLS 2.0): white page, outline cards on Card BG, no shadows ---------- */
 .ph.scr{--infS:#e6edf9;--inf:#2b6acf;--ter:#f6f9fc}
 .ph.scr.dk{--infS:#081325;--inf:#5e8edb;--ter:#ffffff1a}
@@ -1051,7 +1085,7 @@ function upi(m){
 const LGKEY='myupi-home-logo';
 function lgState(){ try{const t=localStorage.getItem(LGKEY); if(['v1','v2'].includes(t)) return t;}catch(e){} return 'v1'; }
 function setLG(t){ try{localStorage.setItem(LGKEY,t)}catch(e){} }
-function lgTag(){ return lgState()==='v2'?'<span class="lg-tag">Data from all UPI apps</span>':''; }
+function lgTag(){ return lgState()==='v2'?'<span class="lg-tag">Activity from all UPI apps</span>':''; }
 /* v2 cards (Figma 131:7605): Spends left, Autopay right — same header block and the same footer block (infographic + one caption line) on both, so they line up */
 const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
 const APS=[['brand-netflix.png','nf'],['brand-spotify.png',''],['brand-apple.jpg','apple']];
@@ -1086,7 +1120,7 @@ const txRowH=(t,m)=>tlState()==='v2'?txRow2(t,m):txRow(t,m);
 /* UPI Safety (Figma 131:7698): the quick actions moved here as DLS List item/Standard rows */
 /* monochrome tiles (Figma Home v2 193:27058): Background/Secondary + Outline subtle ring, icon Text&Icons tertiary */
 const SAFE=[['verify','Verify payee','','vf'],['upi-number','UPI number','',''],['complaint','Raise a complaint','','rc'],['switch','Safety switch','','ss']];
-const safety=m=>`<div class="man"><div class="shd">UPI Safety</div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
+const safety=m=>`<div class="man"><div class="shd shd-r"><span>UPI Safety</span><button class="hva">View history</button></div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
 
 function phone(h,m,v){
   const top=`<div class="grad"></div>
@@ -1163,15 +1197,17 @@ function txRowF2(t,i,m){
    <span class="f-v"><b class="${pos?'pos':''}">${t.v}</b>${t.st==='failed'?'<em>Failed</em>':t.st==='pending'?'<em>Pending</em>':`<span class="f-tapp">${t.a}</span>`}</span></button>`;
 }
 function flow(s,m){
-  const inner=s==='ai'?aiScreen(m):s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):autopayScreen(m);
+  const inner=s==='ai'?aiScreen(m):s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):s==='hist'?histScreen(m):autopayScreen(m);
   return `<div class="ph scr f-${s} h-${st.h} ${m==='dark'?'dk':''}">${inner}</div>`;
 }
 
 /* first payment's status can be switched in the preview sheet (Success / Failed / Pending: Figma's three states) */
 function txnRows(){ const z=zState(); return TXN.map((t,i)=>i===0&&z!=='ok'?{...t,st:z}:t); }
+/* money spent: completed payments out (failed / pending and money received don't count) */
+const txSpent=t=>t.dir==='out'&&!t.st?+t.v.replace(/[^\d]/g,''):0;
 function txnScreen(m){
   let mon='', rows='';
-  txnRows().forEach((t,i)=>{ if(t.mon!==mon){mon=t.mon; rows+=`<div class="f-sh">${mon}</div>`;} rows+=tlState()==='v2'?txRowF2(t,i,m):txRowF(t,i,m); });
+  txnRows().forEach((t,i)=>{ if(t.mon!==mon){mon=t.mon; rows+=`<div class="f-sh f-msh"><span>${mon}</span><span class="f-mt"></span></div>`;} rows+=tlState()==='v2'?txRowF2(t,i,m):txRowF(t,i,m); });
   return `${fTop(m,'','',true)}<div class="f-body">${fHead('UPI transactions','Across all upi app and bank accounts')}${rows}</div>`;
 }
 const pair=(l,v,mk)=>`<div class="f-pr"><span>${l}</span><b>${mk||''}<span>${v}</span></b></div>`;
@@ -1267,7 +1303,9 @@ function applyFilters(){
   const body=stage.querySelector('.scr.f-txn .f-body'); if(!body) return;
   const rows=[...body.querySelectorAll('.f-tx')]; let shown=0;
   rows.forEach(r=>{ const i=+r.dataset.tx, ok=txMatch(TXN[i],i); r.hidden=!ok; if(ok) shown++; });
-  body.querySelectorAll('.f-sh').forEach(h=>{ let n=h.nextElementSibling, any=false; while(n&&!n.classList.contains('f-sh')){ if(n.classList.contains('f-tx')&&!n.hidden) any=true; n=n.nextElementSibling; } h.hidden=!any; });
+  const tr=txnRows();
+  body.querySelectorAll('.f-sh').forEach(h=>{ let n=h.nextElementSibling, any=false, sum=0; while(n&&!n.classList.contains('f-sh')){ if(n.classList.contains('f-tx')&&!n.hidden){ any=true; sum+=txSpent(tr[+n.dataset.tx]); } n=n.nextElementSibling; } h.hidden=!any;
+    const mt=h.querySelector('.f-mt'); if(mt) mt.textContent='₹'+sum.toLocaleString('en-IN'); }); /* month total = what was spent in the rows shown */
   body.querySelector('.f-empty')?.remove();
   if(!shown) body.insertAdjacentHTML('beforeend',`<div class="f-empty"><b>No transactions</b><span>Nothing matches these filters</span><button class="f-btn o" data-act="fclearlist">Clear filters</button></div>`);
   const fb=stage.querySelector('.scr .f-filter'); fb?.classList.toggle('on',Object.values(FSEL).some(v=>v.length));
@@ -1918,6 +1956,30 @@ function ssOtpMount(ph){
   paint(); inp.focus({preventScroll:true});
 }
 
+/* ---------- UPI Safety history (opens from Home › UPI Safety › View history) ----------
+   DLS 2.0: App bar, H2 title + Body Small subtitle, Tabs (pill), cards on Card BG with Outline subtle, Tag · Warning · Subtle */
+const HS={tab:'vp'};
+const HSTABS=[['vp','Verify payee'],['ss','Safety switch'],['un','UPI number']];
+const HSVP=[['neharao@okhdfc','25 Dec 2026, 2:42 AM'],['metromart@ybl','24 Dec 2026, 1:41 PM']];
+const HSSS=[{k:'blue',n:'SBI',no:'6317',at:'28 Dec 2026, 1:04 PM'}];
+const hsIco=f=>`<span class="hs-ic"><i style="--ic:url(assets/safety/${f}.svg)"></i></span>`;
+function hsList(m){
+  if(HS.tab==='vp') return HSVP.map(([id,at])=>`<div class="hs-card">${hsIco('verify')}<span class="hs-d"><b>${id}</b><span>${at}</span></span></div>`).join('');
+  if(HS.tab==='ss') return HSSS.map(a=>`<div class="hs-card">${mark(a.k,m,'l40')}<span class="hs-d"><b>${a.n}</b><span class="hs-no">xx${a.no}</span><span>${a.at}</span></span><span class="ss-tag">Paused</span></div>`).join('');
+  return `<div class="hs-card hs-empty">${hsIco('upi-number')}<b>No history yet</b><span>Changes to your UPI number will show up here</span></div>`;
+}
+function histScreen(m){
+  return `${fTop(m)}<div class="f-body">${fHead('Recent history','Your UPI safety activity across all UPI apps')}
+   <div class="cm-tabs hs-tabs" role="tablist" aria-label="History">${HSTABS.map(([k,l])=>`<button role="tab" aria-selected="${HS.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+   <div class="hs-list">${hsList(m)}</div></div>`;
+}
+function hsMount(ph){
+  ph.addEventListener('click',e=>{ const t=e.target.closest('.cm-tabs [data-tab]'); if(!t||t.dataset.tab===HS.tab) return; HS.tab=t.dataset.tab;
+    ph.querySelectorAll('.cm-tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
+    const tb=t.parentNode; tb.scrollTo({left:t.offsetLeft-(tb.clientWidth-t.offsetWidth)/2,behavior:CALM.matches?'auto':'smooth'}); /* bring the tab fully into view */
+    const L=ph.querySelector('.hs-list'); L.innerHTML=hsList(st.m); L.classList.remove('in'); void L.offsetWidth; L.classList.add('in'); });
+}
+
 /* ---------- Side menu + My complaints + Raise a complaint (NPCI's flow redrawn in slice DLS 2.0) ----------
    Home ☰ → menu (white page, outline cards on Card BG, no shadows) → My complaints (DLS pill tabs: All / Under review / Resolved)
    → complaint detail (details card, your complaint, status timeline). Raise a complaint: pick a payment → reason sheet (DLS radio)
@@ -2225,7 +2287,7 @@ function flowsInit(){
 /* ---------- playable app ---------- */
 const TINT={slice:['#FAF3F8','#130611'],paytm:['#F1F8FC','#00101A'],navi:['#F6F3F8','#0D0612'],phonepe:['#F6F2FA','#0D0618'],bhim:['#FCF5EE','#140A03']};
 const CTA={slice:['#D30AD7','#D30AD7'],paytm:['#00B9F1','#00B9F1'],navi:['#7A2E9E','#C08AD8'],phonepe:['#5F259F','#A77BE0'],bhim:['#F47920','#F47920']};
-const OK={h:HOSTS.map(x=>x.k),v:['v1','v2'],m:['light','dark'],s:['home','txn','autopay','spends','verify','safety','sotp','cmp','cmpd','rc','ai']};
+const OK={h:HOSTS.map(x=>x.k),v:['v1','v2'],m:['light','dark'],s:['home','txn','autopay','spends','verify','safety','sotp','cmp','cmpd','rc','ai','hist']};
 const CALM=matchMedia('(prefers-reduced-motion: reduce)');
 const KEY='myupi-home-state';
 const root=document.documentElement;
@@ -2286,6 +2348,7 @@ function render(){
   if(st.s==='sotp') ssOtpMount(ph);
   if(['cmp','cmpd','rc'].includes(st.s)) cmMount(ph);
   if(st.s==='ai') aiMount(ph);
+  if(st.s==='hist') hsMount(ph);
   if(prev&&prev!==st.s&&!CALM.matches) ph.classList.add(st.s==='home'||(prev==='sotp'&&st.s==='safety')?'pop':'push');
   tickTime();
   if(st.s==='home'){
@@ -2332,6 +2395,7 @@ stage.addEventListener('click',e=>{
   if(e.target.closest('.ph .xc.ap')) return go('autopay');
   if(e.target.closest('.ph .mr.vf')) return go('verify');
   if(e.target.closest('.ph .mr.ss')) return go('safety');
+  if(e.target.closest('.ph .hva')) return go('hist');
   if(e.target.closest('.ph .xc[aria-label^="Spends"]')) return go('spends');
   if(e.target.closest('.ph .va, .ph .tx')) return go('txn');
 });

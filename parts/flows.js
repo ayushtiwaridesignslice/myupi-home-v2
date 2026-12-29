@@ -57,15 +57,17 @@ function txRowF2(t,i,m){
    <span class="f-v"><b class="${pos?'pos':''}">${t.v}</b>${t.st==='failed'?'<em>Failed</em>':t.st==='pending'?'<em>Pending</em>':`<span class="f-tapp">${t.a}</span>`}</span></button>`;
 }
 function flow(s,m){
-  const inner=s==='ai'?aiScreen(m):s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):autopayScreen(m);
+  const inner=s==='ai'?aiScreen(m):s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):s==='hist'?histScreen(m):autopayScreen(m);
   return `<div class="ph scr f-${s} h-${st.h} ${m==='dark'?'dk':''}">${inner}</div>`;
 }
 
 /* first payment's status can be switched in the preview sheet (Success / Failed / Pending: Figma's three states) */
 function txnRows(){ const z=zState(); return TXN.map((t,i)=>i===0&&z!=='ok'?{...t,st:z}:t); }
+/* money spent: completed payments out (failed / pending and money received don't count) */
+const txSpent=t=>t.dir==='out'&&!t.st?+t.v.replace(/[^\d]/g,''):0;
 function txnScreen(m){
   let mon='', rows='';
-  txnRows().forEach((t,i)=>{ if(t.mon!==mon){mon=t.mon; rows+=`<div class="f-sh">${mon}</div>`;} rows+=tlState()==='v2'?txRowF2(t,i,m):txRowF(t,i,m); });
+  txnRows().forEach((t,i)=>{ if(t.mon!==mon){mon=t.mon; rows+=`<div class="f-sh f-msh"><span>${mon}</span><span class="f-mt"></span></div>`;} rows+=tlState()==='v2'?txRowF2(t,i,m):txRowF(t,i,m); });
   return `${fTop(m,'','',true)}<div class="f-body">${fHead('UPI transactions','Across all upi app and bank accounts')}${rows}</div>`;
 }
 const pair=(l,v,mk)=>`<div class="f-pr"><span>${l}</span><b>${mk||''}<span>${v}</span></b></div>`;

@@ -67,7 +67,9 @@ function applyFilters(){
   const body=stage.querySelector('.scr.f-txn .f-body'); if(!body) return;
   const rows=[...body.querySelectorAll('.f-tx')]; let shown=0;
   rows.forEach(r=>{ const i=+r.dataset.tx, ok=txMatch(TXN[i],i); r.hidden=!ok; if(ok) shown++; });
-  body.querySelectorAll('.f-sh').forEach(h=>{ let n=h.nextElementSibling, any=false; while(n&&!n.classList.contains('f-sh')){ if(n.classList.contains('f-tx')&&!n.hidden) any=true; n=n.nextElementSibling; } h.hidden=!any; });
+  const tr=txnRows();
+  body.querySelectorAll('.f-sh').forEach(h=>{ let n=h.nextElementSibling, any=false, sum=0; while(n&&!n.classList.contains('f-sh')){ if(n.classList.contains('f-tx')&&!n.hidden){ any=true; sum+=txSpent(tr[+n.dataset.tx]); } n=n.nextElementSibling; } h.hidden=!any;
+    const mt=h.querySelector('.f-mt'); if(mt) mt.textContent='₹'+sum.toLocaleString('en-IN'); }); /* month total = what was spent in the rows shown */
   body.querySelector('.f-empty')?.remove();
   if(!shown) body.insertAdjacentHTML('beforeend',`<div class="f-empty"><b>No transactions</b><span>Nothing matches these filters</span><button class="f-btn o" data-act="fclearlist">Clear filters</button></div>`);
   const fb=stage.querySelector('.scr .f-filter'); fb?.classList.toggle('on',Object.values(FSEL).some(v=>v.length));

@@ -189,3 +189,27 @@ function ssOtpMount(ph){
   go.addEventListener('click',submit);
   paint(); inp.focus({preventScroll:true});
 }
+
+/* ---------- UPI Safety history (opens from Home › UPI Safety › View history) ----------
+   DLS 2.0: App bar, H2 title + Body Small subtitle, Tabs (pill), cards on Card BG with Outline subtle, Tag · Warning · Subtle */
+const HS={tab:'vp'};
+const HSTABS=[['vp','Verify payee'],['ss','Safety switch'],['un','UPI number']];
+const HSVP=[['neharao@okhdfc','25 Dec 2026, 2:42 AM'],['metromart@ybl','24 Dec 2026, 1:41 PM']];
+const HSSS=[{k:'blue',n:'SBI',no:'6317',at:'28 Dec 2026, 1:04 PM'}];
+const hsIco=f=>`<span class="hs-ic"><i style="--ic:url(assets/safety/${f}.svg)"></i></span>`;
+function hsList(m){
+  if(HS.tab==='vp') return HSVP.map(([id,at])=>`<div class="hs-card">${hsIco('verify')}<span class="hs-d"><b>${id}</b><span>${at}</span></span></div>`).join('');
+  if(HS.tab==='ss') return HSSS.map(a=>`<div class="hs-card">${mark(a.k,m,'l40')}<span class="hs-d"><b>${a.n}</b><span class="hs-no">xx${a.no}</span><span>${a.at}</span></span><span class="ss-tag">Paused</span></div>`).join('');
+  return `<div class="hs-card hs-empty">${hsIco('upi-number')}<b>No history yet</b><span>Changes to your UPI number will show up here</span></div>`;
+}
+function histScreen(m){
+  return `${fTop(m)}<div class="f-body">${fHead('Recent history','Your UPI safety activity across all UPI apps')}
+   <div class="cm-tabs hs-tabs" role="tablist" aria-label="History">${HSTABS.map(([k,l])=>`<button role="tab" aria-selected="${HS.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+   <div class="hs-list">${hsList(m)}</div></div>`;
+}
+function hsMount(ph){
+  ph.addEventListener('click',e=>{ const t=e.target.closest('.cm-tabs [data-tab]'); if(!t||t.dataset.tab===HS.tab) return; HS.tab=t.dataset.tab;
+    ph.querySelectorAll('.cm-tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
+    const tb=t.parentNode; tb.scrollTo({left:t.offsetLeft-(tb.clientWidth-t.offsetWidth)/2,behavior:CALM.matches?'auto':'smooth'}); /* bring the tab fully into view */
+    const L=ph.querySelector('.hs-list'); L.innerHTML=hsList(st.m); L.classList.remove('in'); void L.offsetWidth; L.classList.add('in'); });
+}

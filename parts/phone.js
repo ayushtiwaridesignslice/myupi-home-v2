@@ -22,7 +22,7 @@ function upi(m){
 const LGKEY='myupi-home-logo';
 function lgState(){ try{const t=localStorage.getItem(LGKEY); if(['v1','v2'].includes(t)) return t;}catch(e){} return 'v1'; }
 function setLG(t){ try{localStorage.setItem(LGKEY,t)}catch(e){} }
-function lgTag(){ return lgState()==='v2'?'<span class="lg-tag">Data from all UPI apps</span>':''; }
+function lgTag(){ return lgState()==='v2'?'<span class="lg-tag">Activity from all UPI apps</span>':''; }
 /* v2 cards (Figma 131:7605): Spends left, Autopay right — same header block and the same footer block (infographic + one caption line) on both, so they line up */
 const SPB=[[46,'#257de0'],[10,'#f47230'],[6,'#00b894'],[1,'#f2a600'],[37,'#c9cdd4']];
 const APS=[['brand-netflix.png','nf'],['brand-spotify.png',''],['brand-apple.jpg','apple']];
@@ -57,7 +57,7 @@ const txRowH=(t,m)=>tlState()==='v2'?txRow2(t,m):txRow(t,m);
 /* UPI Safety (Figma 131:7698): the quick actions moved here as DLS List item/Standard rows */
 /* monochrome tiles (Figma Home v2 193:27058): Background/Secondary + Outline subtle ring, icon Text&Icons tertiary */
 const SAFE=[['verify','Verify payee','','vf'],['upi-number','UPI number','',''],['complaint','Raise a complaint','','rc'],['switch','Safety switch','','ss']];
-const safety=m=>`<div class="man"><div class="shd">UPI Safety</div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
+const safety=m=>`<div class="man"><div class="shd shd-r"><span>UPI Safety</span><button class="hva">View history</button></div><div>${SAFE.map(r=>`<button class="mr${r[3]?' '+r[3]:''}"><span class="ma sf ${r[2]}"><i style="--ic:url(assets/safety/${r[0]}.svg)"></i></span><span>${r[1]}</span><span class="ch"><img src="${A(m,'imgInterfaceChevron')}" alt=""></span></button>`).join('')}</div></div>`;
 
 function phone(h,m,v){
   const top=`<div class="grad"></div>
