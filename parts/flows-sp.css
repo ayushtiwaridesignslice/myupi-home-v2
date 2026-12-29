@@ -128,3 +128,12 @@
   .sp-bar,.sp-pbar i{transition:none!important}.sp-list.in{animation:none!important}
   .sp-rot{transition:none!important}
 }
+/* month strip matched to slice Analytics (Figma e8jxwhMIYUUVlmC2zwUTwZ 2170:43777): 56 pitch (32 column + 24 gap), 24 row 12 under the graph,
+   Caption Regular everywhere (selected too), pill 4/12 radius 16, months to come in Background/Disabled, no edge fade */
+.sp-mons{margin-top:12px;-webkit-mask:none;mask:none}
+.sp-msp{width:calc(50% - 28px)}
+.sp-mp{width:56px;height:24px}
+.sp-mp span{padding:4px 12px;border-radius:16px;font:400 12px/16px Rubik,sans-serif;letter-spacing:.02em}
+.sp-mp.on span{font-weight:400}
+.sp-mp:disabled span{color:#e7e7e7}
+.dk .sp-mp:disabled span{color:#ffffff33}
