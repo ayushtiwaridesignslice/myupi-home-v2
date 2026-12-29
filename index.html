@@ -179,8 +179,6 @@ button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
 /* Logo V2 tagline font, switchable in the preview sheet: 1 Space Grotesk 500 · 6 Darker Grotesque 600 (upright, 10/12, Text/Tertiary) */
 .lg-tag.lf-space{font:normal 500 10px/12px 'Space Grotesk',sans-serif;letter-spacing:.02em}
 .lg-tag.lf-darker{font:normal 600 10px/12px 'Darker Grotesque',sans-serif;letter-spacing:.02em}
-/* MyUPI lockup: "My" is an inline mark in UPI's letter geometry, same colour as the UPI letters; ~3px before UPI */
-.my .mym{display:block;flex:none;fill:var(--my);overflow:visible}
 
 /* ---------- app shell (playable build) ---------- */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -1101,8 +1099,6 @@ function logo(h,m){
     case 'bhim': return `<img class="hl lg-bhim" src="assets/hosts/${d?'bhim_white.png':'bhim_dark.png'}" alt="BHIM">`;
   }
 }
-/* "My" drawn in the UPI mark's own geometry (stroke 2.08, bar 2.06, slant 2.893/10.535, cap 10.55): M = two arches like P/U, y = U with a descender; baseline matches UPI's (16.38 of 20) */
-function myMark(){ return `<svg class="mym" viewBox="0 0 29.91 20" width="29.91" height="20" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 16.38)" d="M0.0 0L2.609 9.5Q2.897 10.55 3.687 10.55L18.477 10.55Q19.377 10.55 19.199 9.9L16.48 0L14.4 0L16.731 8.49L11.611 8.49L9.28 0L7.2 0L9.531 8.49L4.411 8.49L2.08 0ZM20.605 7.3L22.685 7.3L21.246 2.06L26.086 2.06L27.525 7.3L29.605 7.3L26.721 -3.2L18.921 -3.2L19.487 -1.1400000000000001L25.207 -1.1400000000000001L25.52 0L19.39 0Q18.66 0 18.888 1.047Z"/></svg>`; }
 function upi(m){
   const ins=s=>s.split(' ').map(v=>v==='0'?'0':v);
   let o=UPI.p.map(([s,f])=>{const [t,r,b,l]=ins(s);return `<i class="f" style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,f)}" alt=""></i>`}).join('');
@@ -1158,7 +1154,7 @@ function phone(h,m,v){
   <div style="position:absolute;left:0;top:0;width:360px">
    <div class="sb"><span class="tm">9:41</span><img class="st" src="${A(m,'imgStatusPro')}" alt=""></div>
    <div class="ab"><button class="ib" style="border:0;background:none" aria-label="Menu"><img src="${A(m,m==='light'?'imgTypeCentre':'imgInterfaceAlign')}" alt=""></button>
-    <div class="lock">${logo(h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my" role="img" aria-label="MyUPI">${myMark()}${upi(m)}</span>${lgTag()}</div>
+    <div class="lock">${logo(h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span>${lgTag()}</div>
     <button class="ib" style="border:0;background:none" aria-label="Notifications"><img src="${A(m,'imgBell')}" alt=""></button></div>
   </div>
   ${aiBar(m)}`;
@@ -2056,7 +2052,7 @@ function cmNow(){ const d=new Date(), h=d.getHours(); return `28 Dec 2026, ${h%1
 const mnRow=(k,ic,label)=>`<button class="mn-r" data-mn="${k}"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span><span class="mn-ch">${ssIcon('chev')}</span></button>`;
 const mnInfo=(ic,label)=>`<div class="mn-r st"><span class="mn-i">${cmIcon(ic)}</span><span class="mn-l">${label}</span></div>`;
 function menuSheet(m){
-  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my" role="img" aria-label="MyUPI">${myMark()}${upi(m)}</span></div></div>
+  return `<div class="mn-hd"><div class="lock">${logo(st.h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span></div></div>
    <div class="mn-bd">
     <div class="mn-card">${mnRow('cmp','file','My complaints')}</div>
     <div class="mn-rc"><div class="mn-rh">Recent chats</div>

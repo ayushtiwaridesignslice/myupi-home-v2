@@ -12,8 +12,6 @@ function logo(h,m){
     case 'bhim': return `<img class="hl lg-bhim" src="assets/hosts/${d?'bhim_white.png':'bhim_dark.png'}" alt="BHIM">`;
   }
 }
-/* "My" drawn in the UPI mark's own geometry (stroke 2.08, bar 2.06, slant 2.893/10.535, cap 10.55): M = two arches like P/U, y = U with a descender; baseline matches UPI's (16.38 of 20) */
-function myMark(){ return `<svg class="mym" viewBox="0 0 29.91 20" width="29.91" height="20" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 16.38)" d="M0.0 0L2.609 9.5Q2.897 10.55 3.687 10.55L18.477 10.55Q19.377 10.55 19.199 9.9L16.48 0L14.4 0L16.731 8.49L11.611 8.49L9.28 0L7.2 0L9.531 8.49L4.411 8.49L2.08 0ZM20.605 7.3L22.685 7.3L21.246 2.06L26.086 2.06L27.525 7.3L29.605 7.3L26.721 -3.2L18.921 -3.2L19.487 -1.1400000000000001L25.207 -1.1400000000000001L25.52 0L19.39 0Q18.66 0 18.888 1.047Z"/></svg>`; }
 function upi(m){
   const ins=s=>s.split(' ').map(v=>v==='0'?'0':v);
   let o=UPI.p.map(([s,f])=>{const [t,r,b,l]=ins(s);return `<i class="f" style="top:${t};right:${r};bottom:${b};left:${l}"><img src="${A(m,f)}" alt=""></i>`}).join('');
@@ -69,7 +67,7 @@ function phone(h,m,v){
   <div style="position:absolute;left:0;top:0;width:360px">
    <div class="sb"><span class="tm">9:41</span><img class="st" src="${A(m,'imgStatusPro')}" alt=""></div>
    <div class="ab"><button class="ib" style="border:0;background:none" aria-label="Menu"><img src="${A(m,m==='light'?'imgTypeCentre':'imgInterfaceAlign')}" alt=""></button>
-    <div class="lock">${logo(h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my" role="img" aria-label="MyUPI">${myMark()}${upi(m)}</span>${lgTag()}</div>
+    <div class="lock">${logo(h,m)}<span class="vl"><div><div><img src="${A(m,'imgLine1')}" alt=""></div></div></span><span class="my"><b>My</b>${upi(m)}</span>${lgTag()}</div>
     <button class="ib" style="border:0;background:none" aria-label="Notifications"><img src="${A(m,'imgBell')}" alt=""></button></div>
   </div>
   ${aiBar(m)}`;
