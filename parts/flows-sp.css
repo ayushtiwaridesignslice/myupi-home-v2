@@ -128,3 +128,9 @@
   .sp-bar,.sp-pbar i{transition:none!important}.sp-list.in{animation:none!important}
   .sp-rot{transition:none!important}
 }
+
+/* Insights page: rows 16/24 padding, title 16/24 Medium Text/Primary, body 14/20 Regular Text/Secondary, 4 between */
+.sp-ilist{display:flex;flex-direction:column;padding-bottom:32px}
+.sp-irow{display:flex;flex-direction:column;gap:4px;padding:16px 24px;letter-spacing:.02em}
+.sp-irow b{font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-irow span{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}

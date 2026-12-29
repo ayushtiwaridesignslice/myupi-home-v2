@@ -585,6 +585,12 @@ img{display:block;-webkit-user-drag:none}
   .sp-rot{transition:none!important}
 }
 
+/* Insights page: rows 16/24 padding, title 16/24 Medium Text/Primary, body 14/20 Regular Text/Secondary, 4 between */
+.sp-ilist{display:flex;flex-direction:column;padding-bottom:32px}
+.sp-irow{display:flex;flex-direction:column;gap:4px;padding:16px 24px;letter-spacing:.02em}
+.sp-irow b{font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
+.sp-irow span{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+
 /* ---------- Verify payee scanner (always on camera, so always dark; the result sheet follows the app theme) ---------- */
 .ph.scr.f-verify{background:#000;position:relative;overflow:hidden;color:#fff}
 .f-verify .f-top{background:transparent;z-index:6}
@@ -1209,7 +1215,7 @@ function txRowF2(t,i,m){
    <span class="f-v"><b class="${pos?'pos':''}">${t.v}</b>${t.st==='failed'?'<em>Failed</em>':t.st==='pending'?'<em>Pending</em>':`<span class="f-tapp">${t.a}</span>`}</span></button>`;
 }
 function flow(s,m){
-  const inner=s==='ai'?aiScreen(m):s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):s==='hist'?histScreen(m):autopayScreen(m);
+  const inner=s==='ai'?aiScreen(m):s==='cmp'?complaintsScreen(m):s==='cmpd'?complaintScreen(m):s==='rc'?raiseScreen(m):s==='txn'?txnScreen(m):s==='spends'?spendsScreen(m):s==='verify'?verifyScreen(m):s==='safety'?safetyScreen(m):s==='sotp'?otpScreen(m):s==='hist'?histScreen(m):s==='spi'?spInsightsScreen(m):autopayScreen(m);
   return `<div class="ph scr f-${s} h-${st.h} ${m==='dark'?'dk':''}">${inner}</div>`;
 }
 
@@ -1588,7 +1594,7 @@ function spWire(root){
       sh.querySelectorAll('.sp-arow').forEach(r=>{ const on=r===ar; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
       setTimeout(()=>{ closeFlowSheet(); if(i!==SP.ai){ SP.ai=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
     const mp=e.target.closest('.sp-mp[data-mi]'); if(mp){ if(!mp.parentNode.dataset.dragged) spStrip.centre(mp,true); return; }
-    if(e.target.closest('.sp-vi')){ openFlowSheet(spInsights()); return; }
+    if(e.target.closest('.sp-vi')){ go('spi'); return; }
     const row=e.target.closest('.sp-row[data-ci]'); if(row){ SP.sel=+row.dataset.ci; spUpdate(root,false); root.querySelector('.sp-read').scrollIntoView({behavior:CALMSP.matches?'auto':'smooth',block:'center'}); return; }
     if(e.target.closest('.sp-clr')){ SP.sel=-1; spUpdate(root,false); return; }
     if(e.target.closest('.sp-self')) openFlowSheet(spSelfSheet());
@@ -1596,7 +1602,13 @@ function spWire(root){
 }
 
 /* ---------- Insights (plain sentences from the month's numbers) ---------- */
-function spInsights(){
+/* Insights page (from Spends › View insights): App bar, H2 title + subtitle, then a plain list — title 16/24 Medium (Text/Primary), body 14/20 Regular (Text/Secondary) */
+function spInsightsScreen(m){
+  const items=spInsightItems(), mon=spMon(SP.mi);
+  return `${fTop(m)}<div class="f-body">${fHead('Insights',`${mon.n} 2026 · ${SP.ai?SPACC[SP.ai].n+' · ':''}based on your UPI payments across all apps`)}
+   <div class="sp-ilist">${items.map(([a,b])=>`<div class="sp-irow"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`;
+}
+function spInsightItems(){
   const mi=SP.mi, mon=spMon(mi), prev=mi?spMon(mi-1):null, tot=spTot(mi);
   const top=mon.v.indexOf(Math.max(...mon.v)), low=mon.v.indexOf(Math.min(...mon.v));
   const items=[[`${SPCAT[top].n} is ${Math.round(mon.v[top]/tot*100)}% of your spends`,`${inr(mon.v[top])} across ${spMerch(top,mi).length} merchants in ${mon.n}.`]];
@@ -1605,6 +1617,9 @@ function spInsights(){
   const cr=spCredit(mi,-1); items.push([`${Math.round(cr/tot*100)}% of your spends went on credit`,`${inr(cr)} through UPI on credit, the rest from your bank account.`]);
   items.push([`${SPCAT[low].n} was your lowest`,`${inr(mon.v[low])} this month.`]);
   items.push([`${inr(spSelf(mi))} in self transfers left out`,`Money moved between your own accounts isn’t spending, so it’s not in your totals.`]);
+  return items;
+}
+function spInsights(){ const mon=spMon(SP.mi), items=spInsightItems();
   return `<div class="f-sb"><div class="sp-it"><h2 style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</h2><p class="sp-ic2">${mon.n} 2026 · ${SP.ai?SPACC[SP.ai].n+' · ':''}based on your UPI payments across all apps</p>
    ${items.map(([a,b])=>`<div class="sp-ii"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="done">Done</button></div></div>`;
@@ -2299,7 +2314,7 @@ function flowsInit(){
 /* ---------- playable app ---------- */
 const TINT={slice:['#FAF3F8','#130611'],paytm:['#F1F8FC','#00101A'],navi:['#F6F3F8','#0D0612'],phonepe:['#F6F2FA','#0D0618'],bhim:['#FCF5EE','#140A03']};
 const CTA={slice:['#D30AD7','#D30AD7'],paytm:['#00B9F1','#00B9F1'],navi:['#7A2E9E','#C08AD8'],phonepe:['#5F259F','#A77BE0'],bhim:['#F47920','#F47920']};
-const OK={h:HOSTS.map(x=>x.k),v:['v1','v2'],m:['light','dark'],s:['home','txn','autopay','spends','verify','safety','sotp','cmp','cmpd','rc','ai','hist']};
+const OK={h:HOSTS.map(x=>x.k),v:['v1','v2'],m:['light','dark'],s:['home','txn','autopay','spends','verify','safety','sotp','cmp','cmpd','rc','ai','hist','spi']};
 const CALM=matchMedia('(prefers-reduced-motion: reduce)');
 const KEY='myupi-home-state';
 const root=document.documentElement;
@@ -2352,7 +2367,7 @@ function render(){
   const ph=stage.querySelector('.ph');
   fsheet=null;
   if(st.s==='txn'){ if(prev!=='txn') FSEL={}; applyFilters(); }
-  if(st.s==='spends') spMount(ph,prev!=='spends');
+  if(st.s==='spends') spMount(ph,prev!=='spends'&&prev!=='spi'); /* back from Insights keeps the month/account picked */
   if(prev==='verify'&&st.s!=='verify') vpStop();
   if(st.s==='verify') vpMount(ph);
   if(prev==='sotp'&&st.s!=='sotp') ssStop();
@@ -2361,7 +2376,7 @@ function render(){
   if(['cmp','cmpd','rc'].includes(st.s)) cmMount(ph);
   if(st.s==='ai') aiMount(ph);
   if(st.s==='hist') hsMount(ph);
-  if(prev&&prev!==st.s&&!CALM.matches) ph.classList.add(st.s==='home'||(prev==='sotp'&&st.s==='safety')?'pop':'push');
+  if(prev&&prev!==st.s&&!CALM.matches) ph.classList.add(st.s==='home'||(prev==='sotp'&&st.s==='safety')||(prev==='spi'&&st.s==='spends')?'pop':'push');
   tickTime();
   if(st.s==='home'){
     const lk=ph.querySelector('.lock');

@@ -254,7 +254,7 @@ function spWire(root){
       sh.querySelectorAll('.sp-arow').forEach(r=>{ const on=r===ar; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
       setTimeout(()=>{ closeFlowSheet(); if(i!==SP.ai){ SP.ai=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
     const mp=e.target.closest('.sp-mp[data-mi]'); if(mp){ if(!mp.parentNode.dataset.dragged) spStrip.centre(mp,true); return; }
-    if(e.target.closest('.sp-vi')){ openFlowSheet(spInsights()); return; }
+    if(e.target.closest('.sp-vi')){ go('spi'); return; }
     const row=e.target.closest('.sp-row[data-ci]'); if(row){ SP.sel=+row.dataset.ci; spUpdate(root,false); root.querySelector('.sp-read').scrollIntoView({behavior:CALMSP.matches?'auto':'smooth',block:'center'}); return; }
     if(e.target.closest('.sp-clr')){ SP.sel=-1; spUpdate(root,false); return; }
     if(e.target.closest('.sp-self')) openFlowSheet(spSelfSheet());
@@ -262,7 +262,13 @@ function spWire(root){
 }
 
 /* ---------- Insights (plain sentences from the month's numbers) ---------- */
-function spInsights(){
+/* Insights page (from Spends › View insights): App bar, H2 title + subtitle, then a plain list — title 16/24 Medium (Text/Primary), body 14/20 Regular (Text/Secondary) */
+function spInsightsScreen(m){
+  const items=spInsightItems(), mon=spMon(SP.mi);
+  return `${fTop(m)}<div class="f-body">${fHead('Insights',`${mon.n} 2026 · ${SP.ai?SPACC[SP.ai].n+' · ':''}based on your UPI payments across all apps`)}
+   <div class="sp-ilist">${items.map(([a,b])=>`<div class="sp-irow"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`;
+}
+function spInsightItems(){
   const mi=SP.mi, mon=spMon(mi), prev=mi?spMon(mi-1):null, tot=spTot(mi);
   const top=mon.v.indexOf(Math.max(...mon.v)), low=mon.v.indexOf(Math.min(...mon.v));
   const items=[[`${SPCAT[top].n} is ${Math.round(mon.v[top]/tot*100)}% of your spends`,`${inr(mon.v[top])} across ${spMerch(top,mi).length} merchants in ${mon.n}.`]];
@@ -271,6 +277,9 @@ function spInsights(){
   const cr=spCredit(mi,-1); items.push([`${Math.round(cr/tot*100)}% of your spends went on credit`,`${inr(cr)} through UPI on credit, the rest from your bank account.`]);
   items.push([`${SPCAT[low].n} was your lowest`,`${inr(mon.v[low])} this month.`]);
   items.push([`${inr(spSelf(mi))} in self transfers left out`,`Money moved between your own accounts isn’t spending, so it’s not in your totals.`]);
+  return items;
+}
+function spInsights(){ const mon=spMon(SP.mi), items=spInsightItems();
   return `<div class="f-sb"><div class="sp-it"><h2 style="--spark:url(${A('light','imgIcon1')})"><i></i>Insights</h2><p class="sp-ic2">${mon.n} 2026 · ${SP.ai?SPACC[SP.ai].n+' · ':''}based on your UPI payments across all apps</p>
    ${items.map(([a,b])=>`<div class="sp-ii"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
    <div class="f-bg"><div class="f-btns"><button class="f-btn p" data-act="done">Done</button></div></div>`;
