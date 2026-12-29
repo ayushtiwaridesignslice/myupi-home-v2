@@ -31,23 +31,23 @@
 .srch.aib{position:relative;left:auto;top:auto;width:100%}
 @media (prefers-reduced-motion:reduce){.ai-sp i,.ai-tl,.ai-sk i{animation:none}.ai-tl{color:var(--t3);background:none}}
 /* ---------- Home search, active state (Figma 222:61399; motion from the reference recording: bar lifts ~280ms, suggestions follow) ---------- */
-.ph:not(.scr)>.srch{z-index:7;transition:transform .3s cubic-bezier(.2,0,0,1),border-color .2s ease-out}
-.ph.as-on>.srch{transform:translateY(-88px);border-color:var(--cta)}  /* top 140 → 52: status bar 44 + App bar/Search padding 8 */
+.ph:not(.scr)>.srch{z-index:7;transition:transform .2s cubic-bezier(.2,0,0,1),border-color .16s ease-out}  /* closing: quicker */
+.ph.as-on>.srch{transform:translateY(-88px);border-color:var(--cta);transition:transform .3s cubic-bezier(.2,0,0,1),border-color .2s ease-out}  /* top 140 → 52: status bar 44 + App bar/Search padding 8 */
 .ph:not(.scr)>.srch .lead{position:relative}
 .ph:not(.scr)>.srch .lead>i{transition:opacity .14s ease-out,transform .2s cubic-bezier(.2,0,0,1)}
 .ph.as-on>.srch .lead>i{opacity:0;transform:scale(.6) rotate(-45deg)}
 .ph>.srch .asbk,.ph>.srch .asbk:not(:disabled){position:absolute;display:block;inset:0;border:0;padding:14px;background:none;border-radius:100px;opacity:0;pointer-events:none;cursor:pointer;transform:scale(.6);transition:opacity .14s ease-out,transform .2s cubic-bezier(.2,0,0,1)}
 .ph>.srch .asbk i,.ph>.srch .asbk:not(:disabled) i{display:block;width:20px;height:20px;background:var(--t1);-webkit-mask:url(assets/flows/light/search-back.svg) center/20px 20px no-repeat;mask:url(assets/flows/light/search-back.svg) center/20px 20px no-repeat}
 .ph.as-on>.srch .asbk{opacity:1;pointer-events:auto;transform:none;transition-delay:.06s}
-/* Figma shows no send button until there is something to send */
-.ph.as-on>.srch button[type=submit]{transition:opacity .16s ease-out,transform .16s ease-out,background-color .16s ease-out}
-.ph.as-on>.srch button[type=submit]:disabled{opacity:0;transform:scale(.6);pointer-events:none}
+/* Home has no send button (Figma) until there is something to send */
+.ph:not(.scr)>.srch button[type=submit]{transition:opacity .16s ease-out,transform .16s ease-out,background-color .16s ease-out}
+.ph:not(.scr)>.srch button[type=submit]:disabled{opacity:0;transform:scale(.6);pointer-events:none}
 .ph.as .sb{z-index:6}
-.as-bd{position:absolute;inset:0;z-index:5;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s ease-out}
+.as-bd{position:absolute;inset:0;z-index:5;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .16s ease-out}
 .ph.as-on .as-bd{opacity:1;pointer-events:auto;transition:opacity .16s cubic-bezier(.2,0,0,1)}
-.as-pn{position:absolute;left:0;top:100px;width:360px;z-index:6;display:flex;flex-direction:column;gap:32px;padding:24px;visibility:hidden;transition:visibility 0s .2s}
+.as-pn{position:absolute;left:0;top:100px;width:360px;z-index:6;display:flex;flex-direction:column;gap:32px;padding:32px 24px 24px;visibility:hidden;transition:visibility 0s .12s}  /* bar → section 1 = section 1 → section 2 = 32 */
 .ph.as-on .as-pn{visibility:visible;transition-delay:0s}
-.as-it{opacity:0;transform:translateY(8px);transition:opacity .12s ease-out,transform .12s ease-out}
+.as-it{opacity:0;transform:translateY(8px);transition:opacity .1s ease-out,transform .1s ease-out}
 .ph.as-on .as-it{opacity:1;transform:none;transition:opacity .24s ease-out,transform .32s cubic-bezier(.2,0,0,1);transition-delay:calc(.18s + var(--d,0s))}
 .as-sec{display:flex;flex-direction:column;gap:12px}
 .as-lb{font-size:10px;line-height:12px;letter-spacing:.04em;text-transform:uppercase;color:#0000004d}

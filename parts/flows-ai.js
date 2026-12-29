@@ -48,7 +48,7 @@ function asClose(fromPop){
   const f=ph.querySelector(':scope > .srch'), i=f.querySelector('input');
   i.value=''; f.querySelector('button[type=submit]').disabled=true; i.blur(); f.querySelector('.asbk').tabIndex=-1;
   ph.classList.remove('as-on'); root.classList.remove('as-act');
-  ph._asT=setTimeout(()=>ph.classList.remove('as'),CALM.matches?0:360);
+  ph._asT=setTimeout(()=>ph.classList.remove('as'),CALM.matches?0:240);
   if(!fromPop){ asSkipPop=true; history.back(); }
   return true;
 }
