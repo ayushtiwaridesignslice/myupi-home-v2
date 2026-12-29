@@ -130,3 +130,5 @@
 .mn-rva{padding:8px 0}
 .mn-side .mn-l{white-space:normal;overflow:visible}
 .mn-more{padding-top:0}
+/* side menu header: logo lockup centred, no New chat */
+.mn-hd{justify-content:center}
