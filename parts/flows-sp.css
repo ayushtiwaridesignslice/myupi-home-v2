@@ -134,3 +134,7 @@
 .sp-irow{display:flex;flex-direction:column;gap:4px;padding:16px 24px;letter-spacing:.02em}
 .sp-irow b{font:500 16px/24px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1)}
 .sp-irow span{font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t2)}
+/* month strip pitch 72.8: with the selected month centred, Oct's label starts at the 24 margin and Feb's ends at the other 24 margin; fade only inside the 24 gutters */
+.sp-mp{width:72.8px}
+.sp-msp{width:calc(50% - 36.4px)}
+.sp-mons{-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
