@@ -121,3 +121,12 @@
 .mn-rh{padding:8px 16px}
 .mn-rc .mn-rl{align-items:stretch}
 .mn-rva{padding:12px 0}
+/* 2026-12-29: side menu per Figma 165:4253 — cards 16 apart, 4px card padding, 36px headers, View all inside the card, rows wrap; body scrolls */
+.mn-bd{overflow-y:auto;overscroll-behavior:contain;gap:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mn-bd::-webkit-scrollbar{display:none}
+.mn-bd>*{flex:none}
+.mn-rc{margin:0 24px;padding:4px 0}
+.mn-rh{padding:12px 16px}
+.mn-rva{padding:8px 0}
+.mn-side .mn-l{white-space:normal;overflow:visible}
+.mn-more{padding-top:0}
