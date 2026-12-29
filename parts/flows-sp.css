@@ -164,21 +164,19 @@
 .sp-cmp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 /* ---------- 2026-12-29: month strip replaces the arrows; Insights button folded into an Insights card ---------- */
-/* month strip: selected month H4 primary, neighbours Body Small tertiary peeking in, edges fade out */
-.sp-mon{display:block;position:relative;padding:8px 0 0;overflow:hidden;touch-action:pan-y;-webkit-mask:linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%)}
-.sp-mt{display:flex;align-items:center;gap:24px;width:max-content;transform:translateX(calc(var(--x,0px) + var(--dx,0px)));transition:transform .36s cubic-bezier(.32,.72,0,1)}
-.sp-mt.drag{transition:none}
-.sp-mo{appearance:none;border:0;background:none;padding:10px 0;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3);white-space:nowrap;cursor:pointer;transition:color .2s}
-.sp-mo b{font-weight:inherit}
-.sp-mo span{display:none}
-.sp-mo.on{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:default}
-.sp-mo.on span{display:inline}
+/* month: H4 title + 16 chevron (tertiary) opening the month sheet */
+.sp-mon{display:flex;justify-content:center;padding:8px 24px 0}
+.sp-mb{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 12px;border:0;border-radius:100px;background:none;font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer}
+.sp-mb:active{background:var(--sub)}
+.sp-mb i{width:16px;height:16px;transform:rotate(90deg);background:var(--t3);-webkit-mask:var(--chv) center/16px 16px no-repeat;mask:var(--chv) center/16px 16px no-repeat}
+.sp-mros{margin-top:8px}
+.sp-mros .ss-ro{align-items:center;padding:16px 0;font:400 16px/24px Rubik,sans-serif}
+.sp-mros .ss-ro+.ss-ro{border-top:1px solid var(--line)}
 /* hero → readout: without the button, Display total + comparison get a 48 gap to the readout */
 .sp-read{padding-top:48px}
 /* 2026-12-29b: last month's hatch is gone from the bars */
 .sp-hatch{display:none}
 /* top rhythm, text to text: month → hero 32 · comparison → readout 32 · readout → tallest bar 20 (it titles the chart) */
-.sp-mo{padding:8px 0}
 .sp-hero{padding-top:24px}
 .sp-read{padding:32px 24px 4px}
 /* Insights card: small and flat. Line Body Small (amount Medium primary), note Caption tertiary, then a divided action row */

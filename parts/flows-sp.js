@@ -60,7 +60,7 @@ function spendsScreen(m){
   const cols=SPCAT.map((c,i)=>`<button class="sp-col" data-i="${i}" style="--c:${c.c}" aria-label="${c.n}" aria-pressed="false">
      <i class="sp-hatch"></i><span class="sp-bar"><span class="sp-ic">${spIcon(c.k)}</span></span></button>`).join('');
   return `${fTop(m)}<div class="f-body sp">
-   <div class="sp-mon" role="group" aria-label="Month. Swipe or tap a month"><div class="sp-mt">${SPMON.map((x,i)=>`<button class="sp-mo" data-mi="${i}" aria-pressed="${i===mi}"><b>${x.n}</b><span> 2026</span></button>`).join('')}</div></div>
+   <div class="sp-mon"><button class="sp-mb" aria-haspopup="dialog"><span>${SPMON[mi].n} 2026</span><i style="--chv:url(${A('light','imgInterfaceChevron')})"></i></button></div>
    <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1><div class="sp-cmp"></div></div>
    <div class="sp-read" aria-live="polite"><b></b><span></span></div>
    <div class="sp-bars" role="group" aria-label="Spends by category. Press and slide to compare">${cols}</div>
@@ -114,12 +114,14 @@ function spPace(root){
     <button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means">Excludes ${inr(SPSELF[mi])} in self transfers<span class="sp-in">${SPINFO}</span></button></div>
    <button class="sp-ins" style="--spark:url(${A('light','imgIcon1')})"><i></i><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
 }
-/* month strip: the month sits centred, its neighbours peek in from the edges; swipe or tap to move */
+/* month: the title opens a sheet of every month; picking one closes it */
 function spMonths(root){
-  const t=root.querySelector('.sp-mt'); if(!t) return;
-  t.querySelectorAll('.sp-mo').forEach((b,i)=>{ b.classList.toggle('on',i===SP.mi); b.setAttribute('aria-pressed',i===SP.mi); });
-  const b=t.children[SP.mi], w=root.querySelector('.sp-mon').clientWidth;
-  t.style.setProperty('--x',(w/2-(b.offsetLeft+b.offsetWidth/2))+'px');
+  const b=root.querySelector('.sp-mb'); if(!b) return;
+  b.querySelector('span').textContent=`${SPMON[SP.mi].n} 2026`; b.setAttribute('aria-label',`${SPMON[SP.mi].n} 2026. Change month`);
+}
+function spMonthSheet(){
+  const rows=SPMON.map((x,i)=>i).reverse().map(i=>`<button class="ss-ro sp-mrow" role="radio" aria-checked="${SP.mi===i}" data-mi="${i}"><span>${SPMON[i].n} 2026</span>${ssRadio(SP.mi===i)}</button>`).join('');
+  return `<div class="f-sb ss-sc"><h2 class="ss-st">Choose month</h2><div class="ss-ros sp-mros" role="radiogroup" aria-label="Choose month">${rows}</div></div>`;
 }
 function spSelfSheet(){
   const mi=SP.mi;
@@ -205,17 +207,11 @@ function spWire(root){
   bars.addEventListener('click',e=>{ if(e.detail!==0) return; const c=e.target.closest('.sp-col'); if(!c) return; const i=+c.dataset.i; SP.sel=SP.sel===i?-1:i; spUpdate(root,false); }); /* keyboard */
   bars.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
     const i=Math.max(0,Math.min(SPCAT.length-1,(SP.sel<0?0:SP.sel)+(e.key==='ArrowRight'?1:-1))); SP.sel=i; spUpdate(root,false); bars.children[i].focus(); });
-  { const mon=root.querySelector('.sp-mon'), t=mon.querySelector('.sp-mt'); let x0=null, dx=0;
-    mon.addEventListener('pointerdown',e=>{ x0=e.clientX; dx=0; root._monDrag=false; });
-    mon.addEventListener('pointermove',e=>{ if(x0===null) return; dx=e.clientX-x0;
-      if(Math.abs(dx)>6&&!root._monDrag){ root._monDrag=true; t.classList.add('drag'); try{mon.setPointerCapture(e.pointerId)}catch(_){} }
-      if(root._monDrag) t.style.setProperty('--dx',dx+'px'); });
-    const end=()=>{ if(x0===null) return; x0=null; t.classList.remove('drag'); t.style.setProperty('--dx','0px');
-      if(root._monDrag){ const n=Math.max(0,Math.min(SPMON.length-1,SP.mi+(dx<-40?1:dx>40?-1:0))); if(n!==SP.mi){ SP.mi=n; spUpdate(root,false); } setTimeout(()=>root._monDrag=false,0); } };
-    mon.addEventListener('pointerup',end); mon.addEventListener('pointercancel',end);
-    addEventListener('resize',()=>spMonths(root)); document.fonts?.ready.then(()=>spMonths(root)); }
   root.addEventListener('click',e=>{
-    const mo=e.target.closest('.sp-mo'); if(mo){ if(root._monDrag) return; const i=+mo.dataset.mi; if(i!==SP.mi){ SP.mi=i; spUpdate(root,false); } return; }
+    if(e.target.closest('.sp-mb')){ openFlowSheet(spMonthSheet()); return; }
+    const mr=e.target.closest('.sp-mrow'); if(mr){ const i=+mr.dataset.mi, sh=mr.closest('.f-sheet');
+      sh.querySelectorAll('.sp-mrow').forEach(r=>{ const on=r===mr; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
+      setTimeout(()=>{ closeFlowSheet(); if(i!==SP.mi){ SP.mi=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
     const row=e.target.closest('.sp-row[data-ci]'); if(row){ SP.sel=+row.dataset.ci; spUpdate(root,false); root.querySelector('.sp-read').scrollIntoView({behavior:CALMSP.matches?'auto':'smooth',block:'center'}); return; }
     if(e.target.closest('.sp-clr')){ SP.sel=-1; spUpdate(root,false); return; }
     if(e.target.closest('.sp-ins')) openFlowSheet(spInsights());

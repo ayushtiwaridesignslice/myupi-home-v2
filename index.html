@@ -592,21 +592,19 @@ img{display:block;-webkit-user-drag:none}
 .sp-cmp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 /* ---------- 2026-12-29: month strip replaces the arrows; Insights button folded into an Insights card ---------- */
-/* month strip: selected month H4 primary, neighbours Body Small tertiary peeking in, edges fade out */
-.sp-mon{display:block;position:relative;padding:8px 0 0;overflow:hidden;touch-action:pan-y;-webkit-mask:linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%)}
-.sp-mt{display:flex;align-items:center;gap:24px;width:max-content;transform:translateX(calc(var(--x,0px) + var(--dx,0px)));transition:transform .36s cubic-bezier(.32,.72,0,1)}
-.sp-mt.drag{transition:none}
-.sp-mo{appearance:none;border:0;background:none;padding:10px 0;font:400 14px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t3);white-space:nowrap;cursor:pointer;transition:color .2s}
-.sp-mo b{font-weight:inherit}
-.sp-mo span{display:none}
-.sp-mo.on{font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:default}
-.sp-mo.on span{display:inline}
+/* month: H4 title + 16 chevron (tertiary) opening the month sheet */
+.sp-mon{display:flex;justify-content:center;padding:8px 24px 0}
+.sp-mb{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 12px;border:0;border-radius:100px;background:none;font:500 16px/20px Rubik,sans-serif;letter-spacing:.02em;color:var(--t1);cursor:pointer}
+.sp-mb:active{background:var(--sub)}
+.sp-mb i{width:16px;height:16px;transform:rotate(90deg);background:var(--t3);-webkit-mask:var(--chv) center/16px 16px no-repeat;mask:var(--chv) center/16px 16px no-repeat}
+.sp-mros{margin-top:8px}
+.sp-mros .ss-ro{align-items:center;padding:16px 0;font:400 16px/24px Rubik,sans-serif}
+.sp-mros .ss-ro+.ss-ro{border-top:1px solid var(--line)}
 /* hero → readout: without the button, Display total + comparison get a 48 gap to the readout */
 .sp-read{padding-top:48px}
 /* 2026-12-29b: last month's hatch is gone from the bars */
 .sp-hatch{display:none}
 /* top rhythm, text to text: month → hero 32 · comparison → readout 32 · readout → tallest bar 20 (it titles the chart) */
-.sp-mo{padding:8px 0}
 .sp-hero{padding-top:24px}
 .sp-read{padding:32px 24px 4px}
 /* Insights card: small and flat. Line Body Small (amount Medium primary), note Caption tertiary, then a divided action row */
@@ -1366,7 +1364,7 @@ function spendsScreen(m){
   const cols=SPCAT.map((c,i)=>`<button class="sp-col" data-i="${i}" style="--c:${c.c}" aria-label="${c.n}" aria-pressed="false">
      <i class="sp-hatch"></i><span class="sp-bar"><span class="sp-ic">${spIcon(c.k)}</span></span></button>`).join('');
   return `${fTop(m)}<div class="f-body sp">
-   <div class="sp-mon" role="group" aria-label="Month. Swipe or tap a month"><div class="sp-mt">${SPMON.map((x,i)=>`<button class="sp-mo" data-mi="${i}" aria-pressed="${i===mi}"><b>${x.n}</b><span> 2026</span></button>`).join('')}</div></div>
+   <div class="sp-mon"><button class="sp-mb" aria-haspopup="dialog"><span>${SPMON[mi].n} 2026</span><i style="--chv:url(${A('light','imgInterfaceChevron')})"></i></button></div>
    <div class="sp-hero"><p>Total UPI spends</p><h1 class="sp-tot"></h1><div class="sp-cmp"></div></div>
    <div class="sp-read" aria-live="polite"><b></b><span></span></div>
    <div class="sp-bars" role="group" aria-label="Spends by category. Press and slide to compare">${cols}</div>
@@ -1420,12 +1418,14 @@ function spPace(root){
     <button class="sp-self" aria-label="Excludes ${inr(SPSELF[mi])} in self transfers. What this means">Excludes ${inr(SPSELF[mi])} in self transfers<span class="sp-in">${SPINFO}</span></button></div>
    <button class="sp-ins" style="--spark:url(${A('light','imgIcon1')})"><i></i><span>View full insights</span><img class="sp-chv" src="${A(st.m,'imgInterfaceChevron')}" alt=""></button>`;
 }
-/* month strip: the month sits centred, its neighbours peek in from the edges; swipe or tap to move */
+/* month: the title opens a sheet of every month; picking one closes it */
 function spMonths(root){
-  const t=root.querySelector('.sp-mt'); if(!t) return;
-  t.querySelectorAll('.sp-mo').forEach((b,i)=>{ b.classList.toggle('on',i===SP.mi); b.setAttribute('aria-pressed',i===SP.mi); });
-  const b=t.children[SP.mi], w=root.querySelector('.sp-mon').clientWidth;
-  t.style.setProperty('--x',(w/2-(b.offsetLeft+b.offsetWidth/2))+'px');
+  const b=root.querySelector('.sp-mb'); if(!b) return;
+  b.querySelector('span').textContent=`${SPMON[SP.mi].n} 2026`; b.setAttribute('aria-label',`${SPMON[SP.mi].n} 2026. Change month`);
+}
+function spMonthSheet(){
+  const rows=SPMON.map((x,i)=>i).reverse().map(i=>`<button class="ss-ro sp-mrow" role="radio" aria-checked="${SP.mi===i}" data-mi="${i}"><span>${SPMON[i].n} 2026</span>${ssRadio(SP.mi===i)}</button>`).join('');
+  return `<div class="f-sb ss-sc"><h2 class="ss-st">Choose month</h2><div class="ss-ros sp-mros" role="radiogroup" aria-label="Choose month">${rows}</div></div>`;
 }
 function spSelfSheet(){
   const mi=SP.mi;
@@ -1511,17 +1511,11 @@ function spWire(root){
   bars.addEventListener('click',e=>{ if(e.detail!==0) return; const c=e.target.closest('.sp-col'); if(!c) return; const i=+c.dataset.i; SP.sel=SP.sel===i?-1:i; spUpdate(root,false); }); /* keyboard */
   bars.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
     const i=Math.max(0,Math.min(SPCAT.length-1,(SP.sel<0?0:SP.sel)+(e.key==='ArrowRight'?1:-1))); SP.sel=i; spUpdate(root,false); bars.children[i].focus(); });
-  { const mon=root.querySelector('.sp-mon'), t=mon.querySelector('.sp-mt'); let x0=null, dx=0;
-    mon.addEventListener('pointerdown',e=>{ x0=e.clientX; dx=0; root._monDrag=false; });
-    mon.addEventListener('pointermove',e=>{ if(x0===null) return; dx=e.clientX-x0;
-      if(Math.abs(dx)>6&&!root._monDrag){ root._monDrag=true; t.classList.add('drag'); try{mon.setPointerCapture(e.pointerId)}catch(_){} }
-      if(root._monDrag) t.style.setProperty('--dx',dx+'px'); });
-    const end=()=>{ if(x0===null) return; x0=null; t.classList.remove('drag'); t.style.setProperty('--dx','0px');
-      if(root._monDrag){ const n=Math.max(0,Math.min(SPMON.length-1,SP.mi+(dx<-40?1:dx>40?-1:0))); if(n!==SP.mi){ SP.mi=n; spUpdate(root,false); } setTimeout(()=>root._monDrag=false,0); } };
-    mon.addEventListener('pointerup',end); mon.addEventListener('pointercancel',end);
-    addEventListener('resize',()=>spMonths(root)); document.fonts?.ready.then(()=>spMonths(root)); }
   root.addEventListener('click',e=>{
-    const mo=e.target.closest('.sp-mo'); if(mo){ if(root._monDrag) return; const i=+mo.dataset.mi; if(i!==SP.mi){ SP.mi=i; spUpdate(root,false); } return; }
+    if(e.target.closest('.sp-mb')){ openFlowSheet(spMonthSheet()); return; }
+    const mr=e.target.closest('.sp-mrow'); if(mr){ const i=+mr.dataset.mi, sh=mr.closest('.f-sheet');
+      sh.querySelectorAll('.sp-mrow').forEach(r=>{ const on=r===mr; r.setAttribute('aria-checked',on); r.querySelector('.ss-rd').outerHTML=ssRadio(on); });
+      setTimeout(()=>{ closeFlowSheet(); if(i!==SP.mi){ SP.mi=i; SP.sel=-1; spUpdate(root,false); } },160); return; }
     const row=e.target.closest('.sp-row[data-ci]'); if(row){ SP.sel=+row.dataset.ci; spUpdate(root,false); root.querySelector('.sp-read').scrollIntoView({behavior:CALMSP.matches?'auto':'smooth',block:'center'}); return; }
     if(e.target.closest('.sp-clr')){ SP.sel=-1; spUpdate(root,false); return; }
     if(e.target.closest('.sp-ins')) openFlowSheet(spInsights());
